@@ -1,0 +1,61 @@
+/*
+ * Little Zen (zen.little-window): the small window for quick lookups and short-lived
+ * links. It is the same browser.xhtml with :root[zen-little-window], so the shell's
+ * tokens, type and docked URL field already apply (02-tokens.css maps its raw tokens).
+ * This file themes the window's own chrome — the "open in space" pill, the container
+ * chip, the intro card and the download cards — onto the scheme.
+ */
+
+/* "Open in <space>": a tonal pill that unfolds its label, like the shell's toolbar. */
+:root[zen-little-window] #zen-little-window-open-in-space {
+  border: none !important;
+  border-radius: var(--m3e-r-full) !important;
+  background: var(--m3e-layer2) !important;
+  color: var(--m3-on-surface) !important;
+  transition: var(--m3e-color-motion), var(--m3e-shape-motion) !important;
+}
+:root[zen-little-window] #zen-little-window-open-button:hover,
+:root[zen-little-window] #zen-little-window-spaces-button:is(:hover, [open]) {
+  background: color-mix(in srgb, var(--m3-on-surface) var(--m3e-tint-hover), transparent) !important;
+}
+:root[zen-little-window] #zen-little-window-open-button:hover:active,
+:root[zen-little-window] #zen-little-window-spaces-button:hover:active {
+  background: color-mix(in srgb, var(--m3-on-surface) var(--m3e-tint-press), transparent) !important;
+}
+:root[zen-little-window] #zen-little-window-open-label > b {
+  font-variation-settings: var(--m3e-type-strong) !important;
+}
+:root[zen-little-window] #zen-little-window-open-shortcut {
+  font-variation-settings: var(--m3e-type-condensed) !important;
+}
+:root[zen-little-window] #zen-little-window-spaces-button > .toolbarbutton-icon {
+  opacity: 0.6;
+}
+
+/* Container chip: a field-toned pill carrying the container icon and name. */
+:root[zen-little-window] #zen-little-window-container {
+  border-radius: var(--m3e-r-full) !important;
+  font-variation-settings: var(--m3e-type-label) !important;
+  transition: var(--m3e-color-motion), var(--m3e-shape-motion) !important;
+}
+
+/* Intro card: a primary-container sheet, not white text on a primary block. */
+:root[zen-little-window] #zen-little-window-intro {
+  background: var(--m3-primary-container) !important;
+  color: var(--m3-on-primary-container) !important;
+  border-radius: var(--m3e-r-lg) !important;
+}
+:root[zen-little-window] #zen-little-window-intro-title {
+  font-variation-settings: var(--m3e-type-strong) !important;
+}
+
+/* Download cards: a sheet with no glow, told apart by tone. */
+:root[zen-little-window] .zen-little-window-download {
+  background: var(--m3e-sheet) !important;
+  color: var(--m3-on-surface) !important;
+  border-radius: var(--m3e-r-lg) !important;
+  box-shadow: none !important;
+}
+:root[zen-little-window] .zen-little-window-download-name {
+  font-variation-settings: var(--m3e-type-label) !important;
+}

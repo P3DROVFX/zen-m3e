@@ -4,15 +4,15 @@ M3 Expressive was built alongside the **ii** Quickshell shell on **Hyprland** (F
 but almost all of it is plain Zen + Sine CSS. This page says what is generic, what is
 tied to that setup, and what was actually tested.
 
-**Tested on:** Zen 1.22.x (native tarball build) with Sine, Fedora, Hyprland 0.56,
-matugen 4.1, Google Sans Flex (variable). Nothing else has been run.
+**Tested on:** Zen 1.25b (native tarball build, Firefox 161) with Sine, Fedora, Hyprland
+0.56, matugen 4.1, Google Sans Flex (variable). Nothing else has been run.
 
 ## Requirements (everyone)
 
 | Need | Why | Without it |
 |---|---|---|
 | Zen Browser + **Sine** | loads the mod, its preferences and its script | nothing works |
-| A recent Zen (1.22-era markup) | selectors target Zen's DOM, which changes between releases | parts can break after a Zen update |
+| A recent Zen (1.25-era markup) | selectors target Zen's DOM, which changes between releases | parts can break after a Zen update |
 | **matugen** (tested 4.1) | writes `colors.css` from your wallpaper | a built-in amber palette is used |
 | **Google Sans Flex**, variable | the expressive width/weight axes | fetched by the installer; with `--no-font-download` or offline: system font, plain weights |
 | `sine.allow-unsafe-js = true` (local installs) | runs `m3e.uc.js` | see "Without the script" below |
@@ -32,9 +32,15 @@ Everything visual in the browser:
   count, essentials, collapsed sidebar, new-tab chip, spaces switcher
 - search overlay, menus and app menu (with Zen icons), site panel, library, media
   player (album art from the Media Session), tooltips, find bar, toasts, no shadows
+- Little Zen (the small quick-lookup window): its "open in space" pill, container chip,
+  intro card and download cards follow the scheme, and its URL field is the docked pill
 - the SuperPins-derived options
 
 These depend only on Zen + Sine, not on the desktop.
+
+Zen's own **Settings window** (new in 1.25b) is a separate document (`zen-settings-
+window.inc.xhtml`), not `browser.xhtml`, so this mod's chrome does not reach it; it keeps
+Zen's own light/dark styling. Theming it would be a separate mod.
 
 ## Colours: matugen outside ii
 

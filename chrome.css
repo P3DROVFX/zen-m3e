@@ -501,6 +501,15 @@
   --zen-themed-toolbar-bg: var(--m3e-window) !important;
   --zen-themed-toolbar-bg-transparent: var(--m3e-window) !important;
   --zen-appcontent-border: none !important;
+  /* Little Zen (the small quick-lookup window) ships its own raw tokens; map them onto
+     the scheme so its chrome reads like the rest of the shell. */
+  --zen-little-window-container-background: var(--m3e-field) !important;
+  --zen-little-window-open-background: var(--m3e-layer2) !important;
+  --zen-little-window-open-shortcut-background: var(--m3e-field) !important;
+  --zen-little-window-open-color: var(--m3-on-surface) !important;
+  --zen-little-window-open-muted-color: var(--m3-on-surface-variant) !important;
+  --zen-little-window-open-shortcut-color: var(--m3-on-surface-variant) !important;
+  --zen-little-window-open-space-color: var(--m3-primary) !important;
   /* Page corners: the mod's setting (m3e.page-radius, exposed by Sine as a variable),
      else the ii Dynamic Page Radius mod, else the large radius. Lower it when the window
      manager's own corners are smaller, or the page corner looks larger than the window's. */
@@ -2425,7 +2434,9 @@ findbar {
 }
 #context_zenMoveToFolder > .menu-icon,
 #context_moveTabToNewGroup > .menu-icon,
-#context_moveTabToGroup > .menu-icon {
+#context_moveTabToGroup > .menu-icon,
+#context_addTabToGroupNewGroup > .menu-icon,
+#context_addTabToSavedGroup > .menu-icon {
   content: url("chrome://browser/skin/zen-icons/folder.svg") !important;
   visibility: visible !important;
   --m3e-icon-bg: color-mix(in srgb, currentColor 10%, transparent);
@@ -2519,7 +2530,10 @@ findbar {
   --m3e-icon-bg: color-mix(in srgb, currentColor 10%, transparent);
 }
 #context_closeTab > .menu-icon,
-#context_closeSelectedTabs > .menu-icon {
+#context_closeSelectedTabs > .menu-icon,
+#context_closeTabsToTheStart > .menu-icon,
+#context_closeTabsToTheEnd > .menu-icon,
+#context_closeOtherTabs > .menu-icon {
   content: url("chrome://browser/skin/zen-icons/close.svg") !important;
   visibility: visible !important;
   --m3e-icon-bg: color-mix(in srgb, currentColor 10%, transparent);
@@ -4404,4 +4418,67 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
     transition: var(--m3e-color-motion), outline-color var(--m3e-d-effects) var(--m3e-effects), scale var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
     &:not([disabled]):hover:active { scale: 0.97; }
   }
+}
+
+/* ===== 18-little-window.css ===== */
+/*
+ * Little Zen (zen.little-window): the small window for quick lookups and short-lived
+ * links. It is the same browser.xhtml with :root[zen-little-window], so the shell's
+ * tokens, type and docked URL field already apply (02-tokens.css maps its raw tokens).
+ * This file themes the window's own chrome — the "open in space" pill, the container
+ * chip, the intro card and the download cards — onto the scheme.
+ */
+
+/* "Open in <space>": a tonal pill that unfolds its label, like the shell's toolbar. */
+:root[zen-little-window] #zen-little-window-open-in-space {
+  border: none !important;
+  border-radius: var(--m3e-r-full) !important;
+  background: var(--m3e-layer2) !important;
+  color: var(--m3-on-surface) !important;
+  transition: var(--m3e-color-motion), var(--m3e-shape-motion) !important;
+}
+:root[zen-little-window] #zen-little-window-open-button:hover,
+:root[zen-little-window] #zen-little-window-spaces-button:is(:hover, [open]) {
+  background: color-mix(in srgb, var(--m3-on-surface) var(--m3e-tint-hover), transparent) !important;
+}
+:root[zen-little-window] #zen-little-window-open-button:hover:active,
+:root[zen-little-window] #zen-little-window-spaces-button:hover:active {
+  background: color-mix(in srgb, var(--m3-on-surface) var(--m3e-tint-press), transparent) !important;
+}
+:root[zen-little-window] #zen-little-window-open-label > b {
+  font-variation-settings: var(--m3e-type-strong) !important;
+}
+:root[zen-little-window] #zen-little-window-open-shortcut {
+  font-variation-settings: var(--m3e-type-condensed) !important;
+}
+:root[zen-little-window] #zen-little-window-spaces-button > .toolbarbutton-icon {
+  opacity: 0.6;
+}
+
+/* Container chip: a field-toned pill carrying the container icon and name. */
+:root[zen-little-window] #zen-little-window-container {
+  border-radius: var(--m3e-r-full) !important;
+  font-variation-settings: var(--m3e-type-label) !important;
+  transition: var(--m3e-color-motion), var(--m3e-shape-motion) !important;
+}
+
+/* Intro card: a primary-container sheet, not white text on a primary block. */
+:root[zen-little-window] #zen-little-window-intro {
+  background: var(--m3-primary-container) !important;
+  color: var(--m3-on-primary-container) !important;
+  border-radius: var(--m3e-r-lg) !important;
+}
+:root[zen-little-window] #zen-little-window-intro-title {
+  font-variation-settings: var(--m3e-type-strong) !important;
+}
+
+/* Download cards: a sheet with no glow, told apart by tone. */
+:root[zen-little-window] .zen-little-window-download {
+  background: var(--m3e-sheet) !important;
+  color: var(--m3-on-surface) !important;
+  border-radius: var(--m3e-r-lg) !important;
+  box-shadow: none !important;
+}
+:root[zen-little-window] .zen-little-window-download-name {
+  font-variation-settings: var(--m3e-type-label) !important;
 }

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.0 — 2026-12-02
+
+- Little Zen themed. The small quick-lookup window is the same browser.xhtml with
+  `:root[zen-little-window]`, so the shell's palette, type and docked URL field already
+  reach it; `18-little-window.css` adds the window's own chrome — the "open in space"
+  pill and its shortcut, the container chip, the intro card and the download cards — on
+  the scheme, and `02-tokens.css` maps Zen's raw `--zen-little-window-*` tokens onto the
+  shell.
+- Updated for Zen 1.25b (Firefox 161). Checked against 1.24.3b: the sidebar, menus and
+  URL bar markup and the base menupopup are unchanged (1.25b only refactors tokens and
+  adds context-menu items), so no selector changes were needed there. The new tab-group
+  and close-tabs items get the shell's folder / close icon badges.
+
 ## 1.2.2 — 2026-11-22
 
 - Translations panel redesigned. The two languages are tonal pills side by side — a

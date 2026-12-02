@@ -158,7 +158,7 @@ def shapes_block():
 # menu item ids onto Zen's own icon set (chrome://browser/skin/zen-icons/).
 MENU_ICONS = {
     "plus": ["context_openANewTab", "context-openlinkintab"],
-    "folder": ["context_zenMoveToFolder", "context_moveTabToNewGroup", "context_moveTabToGroup"],
+    "folder": ["context_zenMoveToFolder", "context_moveTabToNewGroup", "context_moveTabToGroup", "context_addTabToGroupNewGroup", "context_addTabToSavedGroup"],
     "split": ["context_zenSplitTabs", "context-zen-split-link"],
     "reload": ["context_reloadTab", "context_reloadSelectedTabs", "context-reload"],
     "media-mute": ["context_toggleMuteTab", "context_toggleMuteSelectedTabs"],
@@ -174,7 +174,7 @@ MENU_ICONS = {
     "move-cursor": ["context_moveTabOptions"],
     "container-tab": ["context_reopenInContainer", "context-openlinkinusercontext-menu"],
     "tab": ["context_selectAllTabs"],
-    "close": ["context_closeTab", "context_closeSelectedTabs"],
+    "close": ["context_closeTab", "context_closeSelectedTabs", "context_closeTabsToTheStart", "context_closeTabsToTheEnd", "context_closeOtherTabs"],
     "trash": ["context_closeTabOptions", "context_closeDuplicateTabs", "context-delete"],
     "u-turn-to-left": ["context_undoCloseTab"],
     "send-to-device": ["context_sendTabToDevice", "context-sendpagetodevice", "context-sendlinktodevice"],
