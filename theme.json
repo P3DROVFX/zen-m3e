@@ -1,10 +1,10 @@
 {
   "id": "m3-expressive",
   "name": "M3 Expressive",
-  "description": "Material 3 Expressive for Zen: matugen colours (light/dark), Google Sans Flex, shape morphs and spring motion. Sidebar, search overlay, menus and panels.",
+  "description": "Material 3 Expressive for Zen: matugen colours (light/dark), Google Sans Flex, shape morphs and spring motion. Sidebar, search overlay, menus, panels and Little Zen.",
   "homepage": "https://github.com/P3DROVFX/zen-m3e",
   "author": "P3DROVFX",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "tags": ["Theme", "Material", "Material 3", "Expressive", "Matugen", "Animations"],
   "fork": ["zen"],
   "style": {

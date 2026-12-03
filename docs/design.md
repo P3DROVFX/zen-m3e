@@ -100,3 +100,13 @@ foot: (◆ Space) ◇ ◇   [+] current space expands with its name; FAB
 
 SuperPins' icon grid for pinned tabs is overridden inside the pinned section (doubled-id
 selectors); essentials keep their tiles.
+
+## Little Zen
+
+Little Zen (`:root[zen-little-window]`) is the same `browser.xhtml`, so tokens, type and
+the docked URL field apply unchanged. Its own chrome is themed in `18-little-window.css`
+and the tokens file: the "open in space" control is a toolbar-group pill (tonal, unfolds
+its label, the space name in the strong face, the shortcut condensed), the container chip
+a field pill, the intro a primary-container card (not white-on-primary), and download
+cards sheets with no glow. Zen's raw `--zen-little-window-*` tokens are mapped onto the
+scheme in `02-tokens.css`, so nothing here hard-codes a colour.

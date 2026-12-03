@@ -117,6 +117,15 @@
   --zen-themed-toolbar-bg: var(--m3e-window) !important;
   --zen-themed-toolbar-bg-transparent: var(--m3e-window) !important;
   --zen-appcontent-border: none !important;
+  /* Little Zen (the small quick-lookup window) ships its own raw tokens; map them onto
+     the scheme so its chrome reads like the rest of the shell. */
+  --zen-little-window-container-background: var(--m3e-field) !important;
+  --zen-little-window-open-background: var(--m3e-layer2) !important;
+  --zen-little-window-open-shortcut-background: var(--m3e-field) !important;
+  --zen-little-window-open-color: var(--m3-on-surface) !important;
+  --zen-little-window-open-muted-color: var(--m3-on-surface-variant) !important;
+  --zen-little-window-open-shortcut-color: var(--m3-on-surface-variant) !important;
+  --zen-little-window-open-space-color: var(--m3-primary) !important;
   /* Page corners: the mod's setting (m3e.page-radius, exposed by Sine as a variable),
      else the ii Dynamic Page Radius mod, else the large radius. Lower it when the window
      manager's own corners are smaller, or the page corner looks larger than the window's. */
