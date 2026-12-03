@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 — 2026-12-02
+## 1.2.3 — 2026-12-03
 
 - Little Zen themed. The small quick-lookup window is the same browser.xhtml with
   `:root[zen-little-window]`, so the shell's palette, type and docked URL field already
@@ -12,6 +12,12 @@
   URL bar markup and the base menupopup are unchanged (1.25b only refactors tokens and
   adds context-menu items), so no selector changes were needed there. The new tab-group
   and close-tabs items get the shell's folder / close icon badges.
+- Live palette reload (`m3e.uc.js`) now also follows Quickshell's
+  `~/.local/state/quickshell/user/generated/colors.json` whenever it is newer than
+  `colors.css`, so built-in JSON themes (`defaults/themes/*.json`), user-saved themes,
+  intense surface boosts and colour overrides apply in real time instead of staying stuck
+  on the last wallpaper-generated matugen palette. `m3e.colors-path` also accepts `.json`
+  files directly.
 
 ## 1.2.2 — 2026-11-22
 

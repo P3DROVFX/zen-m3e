@@ -20,13 +20,13 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "releases"
 FONT = ROOT / "fonts" / "GoogleSansFlex.ttf"
 
-VERSION = "1.2.2"
-SUBTITLE = "Translations"
+VERSION = "1.2.3"
+SUBTITLE = "Little Zen"
 HIGHLIGHTS = [
-    "Language pills",
-    "Swap in one tap",
-    "Primary Translate",
-    "Menus grow from the click",
+    "Little Zen themed",
+    "Zen 1.25b ready",
+    "Custom JSON schemes",
+    "Context menu icons",
 ]
 FOOTER = "github.com/P3DROVFX/zen-m3e"
 CALL = "git pull and restart Zen"

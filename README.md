@@ -30,7 +30,7 @@ shell for Hyprland), but it works on any Linux desktop with Zen, Sine and matuge
   circular badges (Zen's icon set mapped onto context menus), M3 checkboxes and radios.
 - **Ctrl+Tab switcher** — the tabs as cards on a large sheet: thumbnail, favicon badge and
   title; the tab you're switching to fills with primary and its thumbnail rounds in.
-- **Site panel** (extensions popover), **Library**, **find bar**, **toasts**, **tooltips**.
+- **Site panel** (extensions popover), **Library**, **Little Zen** (quick-lookup window), **find bar**, **toasts**, **tooltips**.
 - **Translations panel** — the language pair as two pills ("From ⌄" over the language)
   around a cookie-shaped swap button; dashed *Cancel*, primary *Translate*.
 - **Media player** like Android's: album art under a scrim, a big play/pause (rounded
@@ -43,7 +43,7 @@ shell for Hyprland), but it works on any Linux desktop with Zen, Sine and matuge
 
 | | |
 |---|---|
-| **Zen Browser** with **Sine** | tested on Zen 1.22.x (native build) |
+| **Zen Browser** with **Sine** | tested on Zen 1.25b (native build) |
 | **matugen** ≥ 4 | optional — without it a built-in amber palette is used |
 | **Google Sans Flex** (variable) | installed for you if missing (SIL OFL 1.1, from google/fonts) |
 | `bash`, `python3`, `fontconfig`, `curl` | for `install.sh` (`curl` only to fetch the font) |
@@ -149,7 +149,7 @@ All in **Settings → Sine → M3 Expressive**.
 ## Limitations
 
 - **Zen updates can break parts of it.** The mod styles Zen's own markup; it was built
-  against Zen 1.22.x.
+  against Zen 1.25b.
 - **Glass needs a blurring compositor.** On KDE (KWin), GNOME, sway or niri the window
   turns translucent but unblurred — keep glass off there. Per-compositor details in
   [`docs/compatibility.md`](docs/compatibility.md).
