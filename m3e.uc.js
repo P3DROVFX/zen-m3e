@@ -2,9 +2,10 @@
 //
 // The theme works without this script: matugen writes colors.css next to chrome.css
 // and the scheme is chosen in CSS. The script only adds two things:
-//  * Live palette: when colors.css changes (new wallpaper, light/dark switch in the
-//    shell), it is loaded into the window as an author sheet at once, instead of on the
-//    next restart. A stat every few seconds, skipped while the window is hidden.
+//  * Live palette: when colors.css (matugen) or quickshell's colors.json (built-in /
+//    custom JSON themes, overrides, intense boost) changes, it is loaded into the window
+//    as an author sheet at once, instead of on the next restart. A stat every few seconds,
+//    skipped while the window is hidden.
 //  * Popup motion: popups get [m3e-open] while open so their content can spring in;
 //    context menus grow from the click point.
 //  * Translations panel: a swap button between the two languages.
@@ -26,19 +27,109 @@
 
   const utils = window.windowUtils;
   let sheetURI = null;
+  let lastSource = null;
   let lastMtime = -1;
   let timer = 0;
 
-  function colorsPath() {
-    let p = "";
+  const COLOR_ROLES = [
+    "primary", "on_primary", "primary_container", "on_primary_container",
+    "primary_fixed", "primary_fixed_dim", "on_primary_fixed", "on_primary_fixed_variant",
+    "secondary", "on_secondary", "secondary_container", "on_secondary_container",
+    "tertiary", "on_tertiary", "tertiary_container", "on_tertiary_container",
+    "error", "on_error", "error_container", "on_error_container",
+    "background", "on_background",
+    "surface", "surface_dim", "surface_bright",
+    "surface_container_lowest", "surface_container_low", "surface_container",
+    "surface_container_high", "surface_container_highest",
+    "on_surface", "surface_variant", "on_surface_variant",
+    "outline", "outline_variant",
+    "inverse_surface", "inverse_on_surface", "inverse_primary",
+    "shadow", "scrim",
+  ];
+  const HEX_RE = /^#[0-9a-f]{6}$/i;
+
+  function defaultCssPath() {
+    const chrome = Services.dirsvc.get("UChrm", Ci.nsIFile).path;
+    return PathUtils.join(chrome, "sine-mods", "m3-expressive", "colors.css");
+  }
+
+  function shellJsonPath() {
+    let state = "";
     try {
-      p = Services.prefs.getStringPref(PREF_PATH, "").trim();
+      state = Services.env.get("XDG_STATE_HOME").trim();
     } catch {}
-    if (!p) {
-      const chrome = Services.dirsvc.get("UChrm", Ci.nsIFile).path;
-      return PathUtils.join(chrome, "sine-mods", "m3-expressive", "colors.css");
+    if (!state) {
+      state = PathUtils.join(Services.dirsvc.get("Home", Ci.nsIFile).path, ".local", "state");
     }
-    return p.startsWith("~/") ? PathUtils.join(Services.dirsvc.get("Home", Ci.nsIFile).path, p.slice(2)) : p;
+    return PathUtils.join(state, "quickshell", "user", "generated", "colors.json");
+  }
+
+  async function statFile(path) {
+    try {
+      if (!(await IOUtils.exists(path))) return null;
+      const { lastModified } = await IOUtils.stat(path);
+      return { path, lastModified };
+    } catch {
+      return null;
+    }
+  }
+
+  async function pickSource() {
+    let pref = "";
+    try {
+      pref = Services.prefs.getStringPref(PREF_PATH, "").trim();
+    } catch {}
+    if (pref) {
+      const path = pref.startsWith("~/")
+        ? PathUtils.join(Services.dirsvc.get("Home", Ci.nsIFile).path, pref.slice(2))
+        : pref;
+      const info = await statFile(path);
+      return info ? { ...info, isJson: path.endsWith(".json"), isDefaultCss: false } : null;
+    }
+    const [cssInfo, jsonInfo] = await Promise.all([
+      statFile(defaultCssPath()),
+      statFile(shellJsonPath()),
+    ]);
+    // Quickshell writes colors.json for every theme (matugen wallpaper schemes, built-in
+    // defaults/themes/*.json, custom user themes, overrides and intense boost), whereas
+    // matugen only writes colors.css on wallpaper/seed runs. Use whichever is fresher.
+    if (jsonInfo && (!cssInfo || jsonInfo.lastModified > cssInfo.lastModified)) {
+      return { ...jsonInfo, isJson: true, isDefaultCss: false };
+    }
+    if (cssInfo) {
+      return { ...cssInfo, isJson: false, isDefaultCss: true };
+    }
+    return null;
+  }
+
+  function isDarkHex(hex) {
+    if (!HEX_RE.test(hex)) return true;
+    const n = parseInt(hex.slice(1), 16);
+    const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (Math.max(r, g, b) + Math.min(r, g, b)) / 510 < 0.5;
+  }
+
+  function cssFromJson(text) {
+    const data = JSON.parse(text);
+    const bg = typeof data.background === "string" ? data.background.trim()
+      : typeof data.surface === "string" ? data.surface.trim() : "";
+    const mode = typeof data.darkmode === "boolean"
+      ? (data.darkmode ? "dark" : "light")
+      : (isDarkHex(bg) ? "dark" : "light");
+    const lines = [":root {", `  --m3e-scheme: ${mode};`];
+    let count = 0;
+    for (const role of COLOR_ROLES) {
+      const val = typeof data[role] === "string" ? data[role].trim() : "";
+      if (!HEX_RE.test(val)) continue;
+      const cssRole = role.replaceAll("_", "-");
+      lines.push(`  --m3-light-${cssRole}: ${val};`);
+      lines.push(`  --m3-dark-${cssRole}: ${val};`);
+      lines.push(`  --m3-${cssRole}: ${val};`);
+      count++;
+    }
+    if (!count) return "";
+    lines.push("}");
+    return lines.join("\n");
   }
 
   function unloadSheet() {
@@ -50,25 +141,32 @@
   }
 
   async function refresh() {
-    const path = colorsPath();
     try {
-      if (!(await IOUtils.exists(path))) {
+      const src = await pickSource();
+      if (!src) {
         unloadSheet();
+        lastSource = null;
         lastMtime = -1;
         return;
       }
-      const { lastModified } = await IOUtils.stat(path);
-      if (lastModified === lastMtime) return;
-      const first = lastMtime === -1 && !Services.prefs.prefHasUserValue(PREF_PATH);
-      lastMtime = lastModified;
-      // On the first pass the file is the same one chrome.css already imported.
-      if (first) return;
+      if (src.path === lastSource && src.lastModified === lastMtime) return;
+      if (lastMtime === -1 && src.isDefaultCss) {
+        // On the first pass the file is the same one chrome.css already imported.
+        lastSource = src.path;
+        lastMtime = src.lastModified;
+        return;
+      }
 
-      const css = await IOUtils.readUTF8(path);
+      const raw = await IOUtils.readUTF8(src.path);
+      const css = src.isJson ? cssFromJson(raw) : raw;
+      if (!css) return;
+
       const next = "data:text/css;charset=utf-8," + encodeURIComponent(css);
       utils.loadSheetUsingURIString(next, utils.AUTHOR_SHEET);
       unloadSheet();
       sheetURI = next;
+      lastSource = src.path;
+      lastMtime = src.lastModified;
     } catch (e) {
       console.warn("[M3E] could not load palette:", e);
     }
@@ -333,7 +431,7 @@
     if (!mediaFrame) mediaFrame = requestAnimationFrame(updateMedia);
   };
 
-  const prefObserver = { observe: () => { lastMtime = -2; refresh(); } };
+  const prefObserver = { observe: () => { lastSource = null; lastMtime = -2; refresh(); } };
 
   function init() {
     refresh().then(schedule);
