@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.3.0 — 2026-12-12
+
+### Floating search
+
+- Search slides down from the top as a single rounded field. Typing expands the panel below it. Clearing the query collapses it, and closing reverses the slide. Both transitions respect reduced motion.
+- Results keep Zen's order and keyboard navigation. Localised headings distinguish suggestions, history, bookmarks and open tabs. Two-line links, relative history dates, site favicons (including autofill), an Enter hint and tab actions make results easier to scan.
+- The clear button, scroll fades and three-dot menu have been redesigned. The menu now pairs actions with icons. The oversized first result and dark backing around the panel are gone.
+- Only the active Zen window blurs while search is open. Enable `m3e.search-dim-background` to dim it instead. The backdrop fades out smoothly even if you close search immediately.
+- Enable `m3e.search-show-suggestions` to see suggestions as soon as search opens. Both switches are in the mod's Sine settings.
+
+### Sidebar and find in page
+
+- Compact mode now opens a floating sidebar with rounded corners, an inset from the window edge and tighter horizontal spacing.
+- Space icons and their chips share the primary palette. Folder icons sit closer to their labels, nested tabs use less indentation and the pinned tab reset action sits at the trailing edge.
+- **Ctrl+F** opens a top-right popup with a match count, visible focus and options that wrap on narrow windows.
+
+### Windows support
+
+- The new PowerShell installer discovers Zen profiles, accepts an explicit `-ProfilePath`, registers the mod with Sine and supports backups, updates and removal. Updates preserve the local font, colour scheme and enabled state. No administrator privileges or Quickshell required.
+- The Windows ZIP includes a checksum-verified copy of Google Sans Flex and its OFL licence. Optional matugen palettes can be generated from a seed colour or an image.
+- On Windows 11, glass uses Zen's native backdrop settings for Mica, Mica Alt or Acrylic, with a solid fallback. The Windows script skips Linux shell polling.
+- Added Windows installation, update and compatibility guides and an offline installer test. Native Windows 11 backdrop rendering still needs visual verification.
+
+### New identity
+
+- The new Zen M3E asterisk and dot appear on an orange squircle in the README and release banner. The logo set includes transparent, circular, squircle and monochrome variants in SVG and PNG.
+
 ## 1.2.3 — 2026-12-03
 
 - Little Zen themed. The small quick-lookup window is the same browser.xhtml with

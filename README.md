@@ -1,6 +1,6 @@
-# <img src="assets/logo/zen-m3e-squircle.svg" width="40" alt=""> zen-m3e
+# <img src="assets/logo/zen-m3e-orange-squircle.svg" width="40" alt=""> zen-m3e
 
-![zen-m3e — Material 3 Expressive for Zen Browser](assets/hero-banner.jpg)
+[![zen-m3e 1.3.0 — Material 3 Expressive for Zen Browser](assets/releases/zen-m3e-1.3.0.png)](https://github.com/P3DROVFX/zen-m3e/releases/tag/v1.3.0)
 
 **Material 3 Expressive for [Zen Browser](https://zen-browser.app)**, as a
 [Sine](https://github.com/CosmoCreeper/Sine) mod. Colours come live from
@@ -61,7 +61,7 @@ Sine rewrites `mods.json` while Zen runs.
 Use **Windows PowerShell 5.1** or **PowerShell 7** as your regular user. The installer
 runs without administrator rights, Bash, Python or Quickshell.
 
-1. On [GitHub](https://github.com/P3DROVFX/zen-m3e), choose **Code → Download ZIP**
+1. Download [zen-m3e-windows.zip](https://github.com/P3DROVFX/zen-m3e/releases/latest/download/zen-m3e-windows.zip) (includes Google Sans Flex)
    and extract the entire archive. A Git checkout works too.
 2. With Zen closed, open the folder containing `install.ps1` in File Explorer.
    Type `powershell` in the address bar and press **Enter**.
