@@ -1,11 +1,4 @@
-/*
- * URL bar. Docked: a filled pill in the sidebar. Floating (the search overlay): a sheet
- * with a shape badge that morphs while you type, a compact "top result" hero in primary
- * container with a clipped ornament, and the other results as a grouped list with the
- * shell's dynamic radius (joins, outer corners, a pill for the current row with its
- * neighbours rounding in). Group headings in the wide display face.
- */
-
+/* Docked URL field and floating search. */
 /* ---------- Docked ---------- */
 #urlbar:not([breakout-extend]) {
   & > .urlbar-background {
@@ -47,344 +40,431 @@
   font-variation-settings: var(--m3e-type-condensed) !important;
 }
 
-/* ---------- Floating: the search overlay ---------- */
-#urlbar[breakout-extend] {
-  --m3e-overlay-pad: 10px;
-  --m3e-row-inline: 10px;     /* shared start padding: hero and rows line up */
-  --m3e-row-icon: 36px;
+/* The floating sheet and its non-interactive exit frame share the same geometry. */
+:root:has(#urlbar[zen-floating-urlbar="true"]) #zen-urlbar-underlay,
+.m3e-clear {
+  display: none !important;
+}
+
+/* Keep both effects behind the popover and its exit frame. */
+@media not -moz-pref("m3e.search-dim-background") {
+  #zen-main-app-wrapper {
+    transition: filter min(var(--m3e-search-exit), var(--m3e-d-effects)) var(--m3e-effects) !important;
+  }
+  #main-window:not(:-moz-window-inactive):has(#urlbar[zen-floating-urlbar="true"][open]) #zen-main-app-wrapper {
+    filter: blur(6px) !important;
+    transition-duration: min(var(--m3e-search-enter), var(--m3e-d-fast)) !important;
+  }
+}
+@media -moz-pref("m3e.search-dim-background") {
+  /* One persistent layer lets a quick close reverse the fade without flashing. */
+  #main-window::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--m3-scrim) 28%, transparent);
+    opacity: 0;
+    transition: opacity var(--m3e-d-effects) var(--m3e-effects);
+  }
+  #main-window:not(:-moz-window-inactive):has(#urlbar[zen-floating-urlbar="true"][open])::after {
+    opacity: 1;
+  }
+}
+
+/* ii Overview's smooth slide: OutCubic on entry, InCubic on exit.
+   Keep the travel independent of the list growing while the user types. */
+@keyframes m3e-search-enter {
+  from { opacity: 0; transform: translateY(calc(-80px - var(--m3e-search-top))); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes m3e-search-exit {
+  to { opacity: 0; transform: translateY(calc(-100% - var(--m3e-search-top))); }
+}
+
+:is(#urlbar[zen-floating-urlbar="true"][breakout-extend][open], .m3e-search-exit) {
+  --m3e-search-top: min(64px, 10vh);
+  --m3e-out-cubic: cubic-bezier(0.333333, 1, 0.666667, 1);
+  --m3e-in-cubic: cubic-bezier(0.333333, 0, 0.666667, 0);
+  --zen-urlbar-results-max-height: min(560px, 100vh - var(--m3e-search-top) - 112px);
   --urlbar-height: 56px !important;
+  box-sizing: border-box !important;
+  top: var(--m3e-search-top) !important;
+  min-width: 0 !important;
+  width: min(640px, 100vw - 24px) !important;
+  /* Half the collapsed height keeps the ends round as the sheet grows. */
+  border-radius: calc(var(--urlbar-height) / 2 + 8px) !important;
+  corner-shape: round !important;
+  background: var(--m3-surface) !important;
+  color: var(--m3-on-surface) !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 8px !important;
+  animation: m3e-search-enter var(--m3e-search-enter) var(--m3e-out-cubic) !important;
+
+  &.m3e-search-exit {
+    position: fixed;
+    left: 50%;
+    translate: -50% 0;
+    z-index: 2147483647;
+    pointer-events: none;
+    overflow: clip;
+    animation: m3e-search-exit var(--m3e-search-exit) var(--m3e-in-cubic) both !important;
+  }
 
   & > .urlbar-background {
-    background: var(--m3e-sheet) !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
     border: none !important;
     outline: none !important;
-    border-radius: var(--m3e-r-xl) !important;
+    border-radius: inherit !important;
     box-shadow: none !important;
   }
 
   & > .urlbar-input-container {
-    min-height: 60px !important;
-    padding: var(--m3e-overlay-pad) !important;
-    gap: 10px;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    padding: 0 !important;
+    padding-inline: 20px 8px !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    background: var(--m3-surface-container-high) !important;
+    color: var(--m3-on-surface-variant) !important;
     border: none !important;
-  }
-
-  /* Query field: a pill on the field layer, like the shell's search. */
-  & .urlbar-input-box {
-    margin-inline: 8px 0 !important;   /* Zen adds ~8px on both sides; end flush with the list */
-    background: var(--m3e-field) !important;
     border-radius: var(--m3e-r-full) !important;
-    padding-inline: 18px !important;
-    min-height: 44px !important;
+    corner-shape: round !important;
   }
-  & .urlbar-input {
-    font-size: 17px !important;
-    font-variation-settings: var(--m3e-type-input) !important;
-    color: var(--m3-on-surface) !important;
-  }
-
-  /* Shape badge: Clover4Leaf at rest, Sunny while typing — a morph, never a spin. */
-  & #identity-icon-box {
-    width: 44px !important;
-    height: 44px !important;
+  & .urlbar-input-box {
+    flex: 1;
+    min-width: 0;
     padding: 0 !important;
     margin: 0 !important;
-    justify-content: center !important;
-    align-items: center !important;
-    background: var(--m3-primary) !important;
-    border-radius: 0 !important;
-    clip-path: var(--m3e-shape-clover-4);
-    transition: clip-path var(--m3e-d) var(--m3e-spatial), var(--m3e-color-motion) !important;
   }
-  & #identity-icon {
-    fill: var(--m3-on-primary) !important;
-    -moz-context-properties: fill !important;
-    width: 18px !important;
-    height: 18px !important;
-  }
-  &[usertyping] #identity-icon-box {
-    clip-path: var(--m3e-shape-sunny);
-  }
-  & #identity-icon-box:hover {
-    background: color-mix(in srgb, var(--m3-on-primary) 12%, var(--m3-primary)) !important;
-  }
-  & #identity-box {
-    margin-inline-end: 0 !important;
-  }
-  & .searchmode-switcher {
-    border-radius: var(--m3e-r-full) !important;
-    background: var(--m3-secondary-container) !important;
-    color: var(--m3-on-secondary-container) !important;
-  }
-}
-
-/* The overlay scales up from its centre-top with the emphasized-decelerate ease (no
-   bounce: it is a surface entering, not a control reacting). Its contents scale with it
-   but never fade: a delayed opacity-0 animation can stay pending in the popover and
-   leave the field invisible. */
-@keyframes m3e-overlay-in {
-  from { opacity: 0; transform: scale(0.86); }
-  to { opacity: 1; transform: none; }
-}
-#urlbar[zen-floating-urlbar][breakout-extend][open] {
-  & > .urlbar-background {
-    animation: m3e-overlay-in var(--m3e-d-enter) var(--m3e-decel) both;
-    transform-origin: 50% 30%;
-  }
-}
-
-/* ---------- Results ---------- */
-#urlbar .urlbarView {
-  border: none !important;
-}
-#urlbar .urlbarView-body-inner {
-  border-top: none !important;
-}
-#urlbar[breakout-extend] .urlbarView-body-outer {
-  padding-inline: 2px !important;
-}
-#urlbar-results {
-  padding-block: 0 8px !important;
-}
-/* The results scroll: round the scroller so rows are clipped by a radius, not cut square,
-   and fade the bottom edge while there is more below (the shell's scroll fade). */
-#urlbar[breakout-extend] #urlbar-results {
-  border-radius: var(--m3e-r-lg) !important;
-  margin-block-end: 8px !important;
-  padding-block-end: 0 !important;
-}
-
-.urlbarView-row {
-  padding-block: 0 !important;
-  margin-block: 0 !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-
-  & > .urlbarView-row-inner {
-    box-sizing: border-box !important;
-    min-height: 48px !important;
-    padding-block: 6px !important;
-    padding-inline: var(--m3e-row-inline, 10px) 14px !important;
-    border-radius: inherit !important;
-    background: transparent !important;
-    align-items: center !important;
-    outline: none !important;
-    color: inherit !important;
-  }
-
-  & .urlbarView-no-wrap {
-    position: static !important;
-    align-items: center !important;
-  }
-
-  /* Favicon in a rounded-square tile; same size in every row so text columns align. */
-  & .urlbarView-favicon {
-    box-sizing: border-box !important;
-    width: var(--m3e-row-icon, 36px) !important;
-    height: var(--m3e-row-icon, 36px) !important;
-    min-width: var(--m3e-row-icon, 36px) !important;
-    padding: 10px !important;
-    margin-inline: 0 12px !important;
-    border-radius: var(--m3e-r-sm) !important;
-    background-color: color-mix(in srgb, var(--m3-on-surface) 7%, transparent) !important;
-    fill: var(--m3-on-surface-variant) !important;
-    -moz-context-properties: fill, fill-opacity !important;
-  }
-  & .urlbarView-type-icon {
-    margin-inline-start: calc(var(--m3e-row-icon, 36px) - 12px) !important;
-  }
-
-  & .urlbarView-title {
-    font-size: 14px !important;
+  & .urlbar-input {
+    color: var(--m3-on-surface) !important;
+    font-size: 16px !important;
     font-variation-settings: var(--m3e-type-label) !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
-  & :is(.urlbarView-title, .urlbarView-url) strong {
-    color: inherit !important;
-    font-variation-settings: var(--m3e-type-strong) !important;
+  & .m3e-exit-value:empty::before {
+    content: attr(data-placeholder);
+    color: var(--m3-on-surface-variant);
+    opacity: 0.8;
   }
-  /* Secondary text: condensed, so it contrasts with the title by width, not just size. */
-  & .urlbarView-url,
-  & .urlbarView-action {
-    font-size: 12.5px !important;
-    font-variation-settings: var(--m3e-type-condensed) !important;
-    color: var(--m3-on-surface-variant) !important;
+  & .m3e-exit-value {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
   }
-  & .urlbarView-title-separator {
-    color: var(--m3-on-surface-variant) !important;
-    opacity: 0.6;
+  & #identity-icon-box {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
   }
-}
+  & #identity-box { margin: 0 !important; }
+  & #identity-icon, & .m3e-exit-icon {
+    list-style-image: url("chrome://global/skin/icons/search-glass.svg") !important;
+    width: 20px !important;
+    height: 20px !important;
+    fill: var(--m3-on-surface-variant) !important;
+    -moz-context-properties: fill !important;
+  }
+  & .m3e-exit-icon {
+    background: currentColor;
+    mask: url("chrome://global/skin/icons/search-glass.svg") center / contain no-repeat;
+  }
+  & .m3e-clear {
+    display: grid !important;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    order: 99;
+    margin: 0;
+    padding: 0;
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: inherit;
+    cursor: pointer;
+    &::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      background: currentColor;
+      mask: url("chrome://global/skin/icons/close.svg") center / contain no-repeat;
+    }
+    &:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  }
 
-/* ---------- Grouped list: every row after the hero ---------- */
-#urlbar[breakout-extend] #urlbar-results > .urlbarView-row:not(:first-child) {
-  margin-block-start: 2px !important;
-  background: var(--m3e-row-on-sheet) !important;
-  border-radius: var(--res-r-top, var(--m3e-r-join)) var(--res-r-top, var(--m3e-r-join))
-                 var(--res-r-bottom, var(--m3e-r-join)) var(--res-r-bottom, var(--m3e-r-join)) !important;
-  transition: border-radius var(--m3e-d) var(--m3e-morph), var(--m3e-color-motion) !important;
-
-  &:hover:not([selected]) {
-    background: color-mix(in srgb, var(--m3-on-surface) 7%, var(--m3e-row-on-sheet)) !important;
+  & .urlbarView {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    border: none !important;
+    overflow: clip !important;
+    max-height: var(--m3e-list-height, var(--zen-urlbar-results-max-height)) !important;
+    transition: max-height min(var(--m3e-search-enter), var(--m3e-d-effects)) var(--m3e-out-cubic) !important;
+  }
+  @media not -moz-pref("m3e.search-show-suggestions") {
+    &:not([usertyping]) .urlbarView,
+    &[m3e-quiet] .urlbarView {
+      max-height: 0 !important;
+      pointer-events: none;
+    }
+  }
+  & :is(.urlbarView-body-outer, .urlbarView-body-inner) {
+    padding: 0 !important;
+    border: none !important;
+    flex-shrink: 0 !important;
+  }
+  & .urlbarView-results {
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-height: var(--zen-urlbar-results-max-height) !important;
+    overflow-y: auto;
+    scrollbar-width: none;
+    scroll-padding-block: 34px 12px;
+    border-radius: 0 0 var(--m3e-r-lg) var(--m3e-r-lg);
+    --fade-start: 0px;
+    --fade-end: 0px;
+    &[m3e-scrolled]:not([m3e-at-start]) { --fade-start: 14px; }
+    &[m3e-scrolled]:not([m3e-at-end]) { --fade-end: 20px; }
+    mask-image: linear-gradient(transparent, black var(--fade-start),
+      black calc(100% - var(--fade-end)), transparent);
   }
 
-  /* Group edges: after the hero, at each heading, and at the end. */
-  &:nth-child(2),
-  &[label] {
-    --res-r-top: var(--m3e-r-lg);
-  }
-  &:last-child,
-  &:has(+ .urlbarView-row[label]) {
-    --res-r-bottom: var(--m3e-r-lg);
-  }
-  /* Neighbours of the current row round towards it. */
-  &:has(+ .urlbarView-row[selected]) {
-    --res-r-bottom: var(--m3e-r-md);
-  }
-  &[selected] + .urlbarView-row {
-    --res-r-top: var(--m3e-r-md);
-  }
-
-  &[selected] {
-    --res-r-top: 24px;
-    --res-r-bottom: 24px;
-    background: var(--m3-secondary-container) !important;
-    color: var(--m3-on-secondary-container) !important;
-    & :is(.urlbarView-url, .urlbarView-action, .urlbarView-title-separator) {
+  & .urlbarView-row {
+    position: relative;
+    margin: 2px 0 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: var(--m3-on-surface) !important;
+    border-radius: var(--m3e-r-sm) !important;
+    min-height: 48px !important;
+    &:hover, &[menu-trigger] { background: var(--m3-surface-container) !important; }
+    &[selected] {
+      background: var(--m3-secondary-container) !important;
       color: var(--m3-on-secondary-container) !important;
     }
-    & .urlbarView-favicon {
-      background-color: color-mix(in srgb, var(--m3-on-secondary-container) 12%, transparent) !important;
-      fill: var(--m3-on-secondary-container) !important;
+    &[m3e-heading], &:not([m3e-kind])[label] {
+      margin-top: 36px !important;
+      &::before {
+        content: attr(m3e-heading);
+        position: absolute;
+        top: -20px !important;
+        inset-inline-start: 16px;
+        margin: 0 !important;
+        font-size: 12px !important;
+        line-height: 16px;
+        letter-spacing: 0.2px;
+        font-variation-settings: var(--m3e-type-strong);
+        color: var(--m3-on-surface-variant) !important;
+        opacity: 1 !important;
+        pointer-events: none;
+      }
     }
+    &:not([m3e-kind])[label]::before { content: attr(label); }
+    &[m3e-kind]:not([m3e-heading])::before { content: none !important; }
+    & > .urlbarView-row-inner {
+      box-sizing: border-box !important;
+      padding: 0 16px !important;
+      min-height: 48px !important;
+      min-width: 0;
+      align-items: center !important;
+      color: inherit !important;
+      background: transparent !important;
+      outline: none !important;
+    }
+    & .urlbarView-no-wrap { color: inherit !important; }
     & .urlbarView-title {
-      font-variation-settings: var(--m3e-type-strong) !important;
+      font-size: 15px !important;
+      line-height: 20px;
+      font-variation-settings: var(--m3e-type-label) !important;
+      color: inherit !important;
+    }
+    & .urlbarView-title strong { font-variation-settings: var(--m3e-type-strong) !important; }
+    & .urlbarView-url {
+      font-size: 13px !important;
+      line-height: 18px;
+      color: var(--m3-on-surface-variant) !important;
+    }
+    &[selected] .urlbarView-url { color: inherit !important; }
+
+    /* Keep Zen's action and result-menu hit targets. Only standard results
+       get the two-line grid. Rich results own their internal layout. */
+    &[m3e-kind] {
+      --result-icon: url("chrome://global/skin/icons/search-glass.svg");
+      &[m3e-kind="history"] { --result-icon: url("chrome://browser/skin/history.svg"); }
+      &[m3e-kind="tabs"] { --result-icon: url("chrome://browser/skin/tab.svg"); }
+      &[m3e-kind="bookmarks"] { --result-icon: url("chrome://browser/skin/bookmark.svg"); }
+      & > .urlbarView-row-inner {
+        display: grid !important;
+        grid-template-columns: 20px minmax(0, 1fr) auto;
+        column-gap: 16px;
+        grid-template-rows: auto auto;
+        align-content: center;
+        &::before {
+          content: "";
+          grid-area: 1 / 1 / 3 / 2;
+          width: 20px;
+          height: 20px;
+          background: var(--m3-on-surface-variant);
+          mask: var(--result-icon) center / contain no-repeat;
+        }
+      }
+      &[selected] > .urlbarView-row-inner::before { background: currentColor; }
+      /* An autofilled site can be the heuristic search row. Use its URL
+         flag rather than the section heading to choose the native favicon. */
+      &[has-url]:has(.urlbarView-favicon[src]:not([src=""])) {
+        & > .urlbarView-row-inner::before { content: none; }
+        & .urlbarView-favicon {
+          display: block !important;
+          grid-area: 1 / 1 / 3 / 2;
+          width: 20px !important;
+          height: 20px !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          background: transparent !important;
+          border-radius: 4px !important;
+          object-fit: contain;
+          fill: currentColor !important;
+        }
+      }
+      & .urlbarView-no-wrap { display: contents !important; }
+      & :is(.urlbarView-favicon, .urlbarView-type-icon, .urlbarView-title-separator,
+            .urlbarView-tags, .urlbarView-explanation, .urlbarView-action) { display: none !important; }
+
+      & .urlbarView-title {
+        grid-area: 1 / 2;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      &[has-url] > .urlbarView-row-inner { min-height: 56px !important; }
+      & .urlbarView-url {
+        grid-area: 2 / 2;
+        visibility: visible !important;
+        display: block !important;
+        max-width: 100% !important;
+        min-width: 0;
+        margin: 0 !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      &[m3e-kind="tabs"] .urlbarView-action {
+        grid-area: 1 / 3 / 3 / 4;
+        position: static !important;
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        opacity: 1 !important;
+        color: var(--m3-primary) !important;
+        font-size: 14px !important;
+        scale: none !important;
+        transform: none !important;
+        &::after { content: none !important; }
+      }
+      &[m3e-when]::after, &[selected][m3e-enter]::after {
+        content: attr(m3e-when);
+        margin-inline-end: 16px;
+        flex: none;
+        font-size: 13px;
+        color: var(--m3-on-surface-variant);
+        pointer-events: none;
+      }
+      &[selected][m3e-enter]::after {
+        content: attr(m3e-enter);
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: var(--m3-surface);
+        color: var(--m3-on-surface);
+        font-size: 12px;
+        font-variation-settings: var(--m3e-type-strong);
+      }
+      @media (max-width: 500px) {
+        &[m3e-when]::after, &[selected][m3e-enter]::after { content: none; }
+        &[m3e-kind="tabs"] .urlbarView-action { display: none !important; }
+      }
     }
   }
-
-  /* A heading starts a new group: leave room for its label above the row. */
-  &[label] {
-    margin-block-start: calc(1.6em + 14px) !important;
-  }
 }
 
-.urlbarView-row[label]::before {
-  font-size: 15px !important;
-  font-variation-settings: var(--m3e-type-display) !important;
-  color: var(--m3-on-surface) !important;
-  opacity: 1 !important;
-  padding-inline-start: 6px !important;
-}
-
-/* ---------- Hero: the first result, in primary container ---------- */
-#urlbar[breakout-extend] #urlbar-results > .urlbarView-row:first-child:not([label]) {
-  position: relative;
-  overflow: clip;
-  margin-block: 0 8px !important;
-  border-radius: var(--m3e-r-lg) !important;
-  background: var(--m3-primary-container) !important;
-  color: var(--m3-on-primary-container) !important;
-
-  & > .urlbarView-row-inner {
-    min-height: 64px !important;
-    padding-block: 10px !important;
-    padding-inline-end: 112px !important;   /* room for the action pill */
-    position: relative;
-    z-index: 1;
+/* More actions: leave Zen in charge of visibility and keyboard selection.
+   Centre the button in the row with the same inset as the favicon. */
+#urlbar-results .urlbarView-button-result-menu {
+  margin-inline: 0 10px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  background-color: color-mix(in srgb, currentColor 10%, transparent) !important;
+  color: inherit !important;
+  fill: currentColor !important;
+  transition: var(--m3e-color-motion), var(--m3e-shape-motion) !important;
+  &:empty {
+    background-size: 20px !important;
+    border-radius: 17px !important;
   }
-
-  /* Title column: the caption over the value (forms vocabulary). */
-  & .urlbarView-no-wrap {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-  & .urlbarView-title {
-    font-size: 19px !important;
-    line-height: 1.2 !important;
-    font-variation-settings: var(--m3e-type-title) !important;
-    color: var(--m3-on-primary-container) !important;
-  }
-  & .urlbarView-title::before {
-    content: "Top result";
-    display: block;
-    font-size: 10px;
-    line-height: 1.4;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-variation-settings: var(--m3e-type-caption);
-    opacity: 0.78;
-  }
-  & .urlbarView-favicon {
-    background-color: color-mix(in srgb, var(--m3-on-primary-container) 13%, transparent) !important;
-    fill: var(--m3-on-primary-container) !important;
-  }
-  & :is(.urlbarView-title-separator, .urlbarView-url, .urlbarView-tags) {
-    display: none !important;
-  }
-
-  /* Action as the "Open ↵" pill on the right; it springs in when the hero is current. */
-  & .urlbarView-action {
-    position: absolute !important;
-    inset-inline-end: 12px;
-    inset-block: 0;
-    height: max-content;
-    margin-block: auto !important;
-    margin-inline: 0 !important;
-    padding: 9px 16px !important;
-    border-radius: var(--m3e-r-full) !important;
-    background: var(--m3-primary) !important;
+  &:is(:hover, [selected], [aria-expanded="true"]) {
     color: var(--m3-on-primary) !important;
-    font-size: 13.5px !important;
-    font-variation-settings: var(--m3e-type-strong) !important;
-    transform: none !important;
-    opacity: 0;
-    scale: 0.7;
-    transition: opacity var(--m3e-d-effects) var(--m3e-effects), scale var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
-  }
-  & .urlbarView-action:empty::before {
-    content: "Open";
-  }
-  & .urlbarView-action::after {
-    content: "  \21B5";
-  }
-  &[selected] .urlbarView-action {
-    opacity: 1;
-    scale: 1;
-  }
-
-  /* The ornament: a big scallop off the right edge, clipped by the card. */
-  &::after {
-    content: "";
-    position: absolute;
-    inset-inline-end: -42px;
-    top: 50%;
-    width: 150px;
-    height: 150px;
-    translate: 0 -50%;
-    background: var(--m3-on-primary-container);
-    opacity: 0.09;
-    mask: var(--m3e-ornament-soft-burst) center / contain no-repeat;
-    pointer-events: none;
-  }
-
-  &[selected] {
-    background: var(--m3-primary-container) !important;
+    background-color: var(--m3-primary) !important;
+    border-radius: 12px !important;
   }
 }
 
-/* First reveal only: rows rise in, staggered. Typing never replays it. */
-@keyframes m3e-row-in {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
-}
-#urlbar[zen-floating-urlbar][open]:not([usertyping]) #urlbar-results > .urlbarView-row {
-  animation: m3e-row-in var(--m3e-d-enter) var(--m3e-decel) both;
-  &:nth-child(2) { animation-delay: 30ms; }
-  &:nth-child(3) { animation-delay: 60ms; }
-  &:nth-child(4) { animation-delay: 90ms; }
-  &:nth-child(5) { animation-delay: 120ms; }
-  &:nth-child(6) { animation-delay: 150ms; }
-  &:nth-child(n + 7) { animation-delay: 180ms; }
+/* The result menu is an HTML popover, separate from XUL menupopups.
+   Style its shadow buttons through the panel-item tokens. */
+#urlbar .urlbarView-result-menu {
+  padding: 6px !important;
+  border: none !important;
+  border-radius: 24px !important;
+  box-shadow: none !important;
+  background: var(--m3-surface-container) !important;
+  color: var(--m3-on-surface) !important;
+  font-family: var(--m3e-font) !important;
+  font-size: 13px !important;
+  font-variation-settings: var(--m3e-type-label) !important;
+
+  &[valign="bottom"] { translate: 0 5px; }
+  &[valign="top"] { translate: 0 -5px; }
+
+  & .urlbarView-result-menuitem {
+    --panel-item-button-margin: 0 !important;
+    --panel-item-button-padding: 11px 16px 11px 42px !important;
+    --panel-item-button-border-radius: inherit !important;
+    --panel-menuitem-padding-inline: 14px !important;
+    --panel-item-fill: currentColor !important;
+    --button-background-color-menu-hover: var(--m3-primary-container) !important;
+    --button-text-color-menu-hover: var(--m3-on-primary-container) !important;
+    --panel-item-icon: url("chrome://global/skin/icons/info.svg") !important;
+    background: var(--m3-surface-container-highest) !important;
+    border-radius: var(--m3e-r-join) !important;
+    transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
+
+    & + & { margin-block-start: 3px !important; }
+    &:first-child { border-start-start-radius: 18px !important; border-start-end-radius: 18px !important; }
+    &:last-child { border-end-start-radius: 18px !important; border-end-end-radius: 18px !important; }
+    &:is(:hover, :focus-within) {
+      background: var(--m3-primary-container) !important;
+      color: var(--m3-on-primary-container) !important;
+      border-radius: 20px !important;
+    }
+    &[data-command="dismiss"] { --panel-item-icon: url("chrome://global/skin/icons/minus.svg") !important; }
+    &[data-l10n-id^="urlbar-result-menu-remove-from-history"] { --panel-item-icon: url("chrome://global/skin/icons/delete.svg") !important; }
+    &[data-command="help"] { --panel-item-icon: url("chrome://global/skin/icons/help.svg") !important; }
+  }
 }
 
 /* ---------- One-off engines: chips ---------- */

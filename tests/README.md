@@ -32,3 +32,14 @@ never touches the browser you are using.
 don't resolve in the sandbox, so `shots.py` labels menu items from their ids. Without a
 compositor on `:97`, popups show a black frame instead of transparent corners and some
 repaints lag a frame; neither happens on a real desktop.
+
+## Windows installer
+
+Run `pwsh -NoProfile -File tests/windows.ps1` or use Windows PowerShell 5.1.
+The test redirects APPDATA to a temporary tree and simulates Zen process detection.
+It exercises discovery, multiple profiles, updates, missing and damaged registries,
+preservation of other mods, backups and removal. It needs neither network nor Zen.
+
+On a Windows 11 machine also verify native caption controls, window dragging, compact
+mode and the search overlay with each Zen backdrop. Toggle Windows transparency,
+check the opaque fallback and confirm the page stays opaque with glass enabled.

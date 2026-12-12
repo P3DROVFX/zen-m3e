@@ -10,11 +10,12 @@ fonts/GoogleSansFlex.ttf (put there by install.sh).
 
     python3 tools/release-banner.py
 """
-import math
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+from logo import HONEY, INK, LIGHT, OUT as LOGOS
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "releases"
@@ -36,11 +37,8 @@ S = 2  # drawn at twice the size, then scaled down: smooth curves and round dots
 
 DEEP = np.array((16, 10, 5), float)      # near-black, warm
 EMBER = np.array((74, 40, 8), float)     # the base gradient's warm end
-HONEY = np.array((214, 128, 24), float)  # dark orange / honey: the glows
 DOT = np.array((255, 196, 112), float)   # the halftone's light honey
-LIGHT = (255, 205, 130)                  # shapes and the version
 CREAM = (255, 240, 220)
-INK = (40, 22, 4)
 
 rng = np.random.default_rng(7)
 
@@ -134,38 +132,12 @@ def background():
     return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 
 
-def shape(cx, cy, r, fn, rot=0.0, n=720):
-    pts = []
-    for i in range(n):
-        th = 2 * math.pi * i / n
-        rr = r * fn(th)
-        pts.append((cx + rr * math.cos(th + rot), cy + rr * math.sin(th + rot)))
-    return pts
-
-
-def cookie(lobes, depth):  # the same shape functions as build.py
-    return lambda t: (1 - depth) + depth * (0.5 + 0.5 * math.cos(lobes * t))
-
-
-def clover(lobes, depth):
-    return lambda t: (1 - depth) + depth * abs(math.cos(lobes / 2 * t)) ** 0.6
-
-
-def mark(img, cx, cy, r):
-    """The mod's identity: a honey Cookie-12 holding the search badge's Clover-4."""
-    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    d.polygon(shape(cx, cy, r, cookie(12, 0.08), -math.pi / 2), fill=LIGHT + (255,))
-    d.polygon(shape(cx, cy, r * 0.62, clover(4, 0.32), math.pi / 4), fill=INK + (255,))
-    # The magnifier the badge carries, in honey.
-    ring, lw = r * 0.17, int(r * 0.075)
-    ox, oy = cx - r * 0.05, cy - r * 0.05
-    d.ellipse((ox - ring, oy - ring, ox + ring, oy + ring), outline=LIGHT + (255,), width=lw)
-    k = ring / math.sqrt(2)
-    d.line((ox + k, oy + k, ox + k + r * 0.15, oy + k + r * 0.15), fill=LIGHT + (255,), width=lw)
-    for px, py in ((ox + k + r * 0.15, oy + k + r * 0.15),):
-        d.ellipse((px - lw / 2, py - lw / 2, px + lw / 2, py + lw / 2), fill=LIGHT + (255,))
-    img.alpha_composite(layer)
+def mark(img, cx, cy, r, variant="honey"):
+    """Place the same circular mark at both banner sizes."""
+    size = round(2 * r)
+    with Image.open(LOGOS / f"zen-m3e-{variant}-circle.png") as icon:
+        img.alpha_composite(icon.resize((size, size), Image.LANCZOS),
+                            (round(cx - r), round(cy - r)))
 
 
 def chip_row(draw, x0, y0, max_x, label_font, chip_font):
@@ -204,12 +176,8 @@ def main():
     foot = face(36 * S, wdth=125, wght=560)
     fw = fh + 24 * S + draw.textlength(FOOTER, font=foot) + 44 * S
     draw.rounded_rectangle((m - 20 * S, fy, m - 20 * S + fw, fy + fh), fh / 2, fill=CREAM)
-    small = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    sd = ImageDraw.Draw(small)
-    scx, scy, sr = m - 10 * S + (fh - 20 * S) / 2, fy + fh / 2, (fh - 20 * S) / 2
-    sd.polygon(shape(scx, scy, sr, cookie(12, 0.08), -math.pi / 2), fill=tuple(int(c) for c in HONEY) + (255,))
-    sd.polygon(shape(scx, scy, sr * 0.6, clover(4, 0.32), math.pi / 4), fill=INK + (255,))
-    img.alpha_composite(small)
+    sr = (fh - 20 * S) / 2
+    mark(img, m - 10 * S + sr, fy + fh / 2, sr, "orange")
     draw.text((m - 10 * S + fh + 14 * S, fy + fh / 2), FOOTER, font=foot, fill=(150, 82, 8), anchor="lm")
 
     # The version, big in the bottom right, and its line.

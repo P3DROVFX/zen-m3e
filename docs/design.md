@@ -25,22 +25,21 @@ The guide asks not to repeat a technique. Where each one lives:
 
 | Technique | Where | Why there |
 |---|---|---|
-| Grouped list (joins + notch around the selection) | sidebar tabs, pinned rows and folders, search results | the browser's rail, and the list under the hero (asked for explicitly) |
+| Grouped list (joins + notch around the selection) | sidebar tabs, pinned rows and folders | groups the browser rail |
 | Separate rows with a gap + icon badge | menus, app menu | the shell's own menu style |
 | Section caption (caption face, no surface) | PINNED, TABS (the + is the new-tab button) | sections split by type and space, not panes |
 | Expanding chip | the current space in the foot | names the space without a header block |
 | Toolbar group (icon buttons; the current one a tonal pill that unfolds its label) | library destinations | the shell's toolbar; frees the rail's column for content |
 | Edge fade on scroll | the tab list, library history | shell technique; replaces divider lines |
 | Shape is state (circle ↔ rounded square) | essentials, icon buttons, create FAB | small, frequent state changes |
-| Polygon morph (equal-vertex `clip-path`) | search badge (Clover-4 → Sunny while typing), space mark in the foot chip (Cookie-9 → 12 on hover) | the two identity marks of the window |
-| Clipped ornament | the search overlay's top-result card | the one hero on screen |
+| Polygon morph (equal-vertex `clip-path`) | space mark in the foot chip (Cookie-9 → 12 on hover) | identifies the current space |
+| Flat result rows | floating search | native ranking and keyboard order, with a heading when the source changes |
 | Language pair (caption-over-value pills around a tertiary cookie swap) | translations panel | the shell's translator; the swap is the panel's one expressive shape |
 | Dashed unselected chip | "New tab", secondary buttons, library filters | an action that is not a state |
-| Wide display face (`wdth 140`) | space name, result group headings, panel titles | headings only, never body text |
-| Caption over value | "TOP RESULT" | forms vocabulary from the timetable rail |
-| Pill selection | menu items, results, subview buttons | keyboard/hover target |
-| Weight change on selection (animated `wght`) | tabs, results, menu rows | "animate weight, don't swap it" |
-| Staggered entrance | search results, first reveal only | never replayed while typing |
+| Wide display face (`wdth 140`) | space name, panel titles | headings only, never body text |
+| Pill selection | menu items, subview buttons | keyboard/hover target |
+| Weight change on selection (animated `wght`) | tabs, menu rows | "animate weight, don't swap it" |
+| Slide from the top | floating search sheet, first reveal only | never replayed while typing |
 
 ## Type
 
@@ -63,7 +62,12 @@ field) and by gaps; popups by their own surface colour.
 
 - Springs (`--m3e-spatial*`) only for shape and position; colour and opacity use the
   effects curve.
-- The overlay springs from 0.94 with a 10 px lift; menus spring from 0.92 towards their
+- The floating field (640 × 72 px) slides to a 64 px inset, reduced on short windows.
+  The ii overview's smooth slide uses OutCubic over 420 ms and InCubic over 260 ms.
+  The results expand separately so typing never restarts the sheet's entrance.
+  Zen closes its popover synchronously. An inert copy handles the exit while focus
+  and navigation return immediately to the browser.
+- Menus spring from 0.92 towards their
   anchor side. On Linux the popup *window* can only fade, so the content animates inside it.
 - Context menus (opened at the pointer) grow from 0.8 out of the click point, with a
   short 0.5 → 1 fade; the script computes the origin once the popup is laid out, so a

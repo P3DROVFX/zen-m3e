@@ -5,7 +5,10 @@ but almost all of it is plain Zen + Sine CSS. This page says what is generic, wh
 tied to that setup, and what was actually tested.
 
 **Tested on:** Zen 1.25b (native tarball build, Firefox 161) with Sine, Fedora, Hyprland
-0.56, matugen 4.1, Google Sans Flex (variable). Nothing else has been run.
+0.56, matugen 4.1, Google Sans Flex (variable). Zen 1.26b was also checked headlessly on Linux.
+The [Windows installer](windows.md) was tested with PowerShell 7 on Linux using temporary
+profiles. Native Windows rendering, Windows PowerShell 5.1 and DWM backdrops still need
+a Windows test.
 
 ## Requirements (everyone)
 
@@ -66,6 +69,12 @@ ii. What differs is *who runs matugen*:
 
 ## Glass (translucent window)
 
+On Windows, Zen's `(-moz-windows-mica)` controls whether the glass theme can apply.
+The window uses the material selected in Zen. The separate popup material requires
+`(-moz-windows-mica-popups)`. See [Windows setup](windows.md).
+
+### Linux
+
 The browser side is generic: `zen.widget.linux.transparency` gives the window alpha, the
 mod paints one translucent layer and keeps pages opaque. **Whether you see blur is up to
 your compositor**, which must blur behind translucent windows on its own:
@@ -117,6 +126,7 @@ Zen Internet works the same everywhere once transparent pages are allowed.
 Sine runs scripts of locally installed mods only with `sine.allow-unsafe-js`. Without it
 everything above still works except:
 
+- search section headings, relative dates, clear button and slide-out
 - live palette reload — the palette updates on restart instead
 - closed-folder favicon preview and count
 - album art in the media player

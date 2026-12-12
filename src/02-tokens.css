@@ -6,7 +6,7 @@
 /*
  * The variable font has to come in through @font-face: with the system (fontconfig)
  * face Gecko ignores font-variation-settings in chrome, so every axis below would be a
- * no-op. install.sh copies the font next to this file; the Fedora path is a fallback.
+ * no-op. Both installers copy the font next to this file; the Fedora path is a fallback.
  */
 @font-face {
   font-family: "M3E Flex";
@@ -44,13 +44,15 @@
   --m3e-d: 500ms;
   --m3e-d-slow: 650ms;
   --m3e-d-effects: 200ms;
+  --m3e-search-enter: 420ms;
+  --m3e-search-exit: 260ms;
   --m3e-d-enter: 400ms;
   --m3e-d-exit: 200ms;
   --m3e-shape-motion: border-radius var(--m3e-d-fast) var(--m3e-morph);
   --m3e-color-motion: background-color var(--m3e-d-effects) var(--m3e-effects), color var(--m3e-d-effects) var(--m3e-effects);
 
   /* Type. Every role names all three axes in the same order so weights interpolate. */
-  --m3e-font: "M3E Flex", "Google Sans Flex", "Google Sans", "Roboto Flex", system-ui, sans-serif;
+  --m3e-font: "M3E Flex", "Google Sans Flex", "Google Sans", "Roboto Flex", "Segoe UI Variable Text", system-ui, sans-serif;
   --m3e-type-body: "wght" 440, "wdth" 100, "ROND" 100;
   --m3e-type-label: "wght" 560, "wdth" 100, "ROND" 100;
   --m3e-type-strong: "wght" 760, "wdth" 104, "ROND" 100;     /* selected / current */
@@ -80,12 +82,14 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --m3e-d-fast: 0ms; --m3e-d: 0ms; --m3e-d-slow: 0ms;
+    --m3e-search-enter: 0ms; --m3e-search-exit: 0ms;
     --m3e-d-enter: 0ms; --m3e-d-exit: 0ms; --m3e-d-effects: 80ms;
   }
 }
 @media -moz-pref("m3e.reduced-motion") {
   :root {
     --m3e-d-fast: 0ms; --m3e-d: 0ms; --m3e-d-slow: 0ms;
+    --m3e-search-enter: 0ms; --m3e-search-exit: 0ms;
     --m3e-d-enter: 0ms; --m3e-d-exit: 0ms; --m3e-d-effects: 80ms;
   }
 }

@@ -20,9 +20,8 @@
   to { opacity: 1; transform: none; }
 }
 
-/* A tab, essential or result that becomes current settles in with a small spring. */
+/* A tab or essential that becomes current settles in with a small spring. */
 #tabbrowser-tabs .tabbrowser-tab[selected] > .tab-stack > .tab-background,
-.urlbarView-row[selected]:not(:first-child),
 #zen-workspaces-button toolbarbutton[active="true"] {
   animation: m3e-pop var(--m3e-d-fast) var(--m3e-spatial-fast);
 }

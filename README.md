@@ -1,4 +1,4 @@
-# zen-m3e
+# <img src="assets/logo/zen-m3e-squircle.svg" width="40" alt=""> zen-m3e
 
 ![zen-m3e — Material 3 Expressive for Zen Browser](assets/hero-banner.jpg)
 
@@ -6,12 +6,12 @@
 [Sine](https://github.com/CosmoCreeper/Sine) mod. Colours come live from
 **[matugen](https://github.com/InioX/matugen)** (light and dark), type is
 **Google Sans Flex** with its variable axes, shapes morph instead of spinning, motion uses
-the M3E spring curves — and on Linux the window can be **glass** (compositor blur) while
-pages and video stay opaque, like Zen's Mica on Windows.
+the M3E spring curves. Optional **glass** uses compositor blur on Linux or Zen's native
+Windows 11 backdrop. Pages and video stay opaque by default.
 
 It is the browser half of the design language of
 [ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx) (an illogical-impulse Quickshell
-shell for Hyprland), but it works on any Linux desktop with Zen, Sine and matugen.
+shell for Hyprland). Quickshell is optional on Linux and unused on Windows.
 
 ---
 
@@ -22,15 +22,16 @@ shell for Hyprland), but it works on any Linux desktop with Zen, Sine and matuge
   with a favicon preview and a count) · **TABS**. Every list is a grouped shape whose
   current row becomes a primary pill while its neighbours round towards it. The current
   space is a chip in the foot that expands with its name. Lists fade at their edges
-  instead of drawing lines. A collapsed (icons-only) variant keeps every icon centred.
-- **Search overlay** — a Clover-4 badge that morphs into Sunny while you type, a *top
-  result* hero card with an "Open ↵" pill and a clipped ornament, the other results as a
-  grouped list, wide display-face headings.
+  instead of drawing lines. Compact mode floats the sidebar inside the window edge. A collapsed
+  (icons-only) variant keeps every icon centred.
+- **Search overlay** — a single field slides down from the top. Typing expands the
+  sheet with localised section headings, two-line links, relative history dates and
+  native tab actions. Clear the query to collapse it or press Escape to slide it away.
 - **Menus and the app menu** in the shell's style: separate rounded rows, icons in
   circular badges (Zen's icon set mapped onto context menus), M3 checkboxes and radios.
 - **Ctrl+Tab switcher** — the tabs as cards on a large sheet: thumbnail, favicon badge and
   title; the tab you're switching to fills with primary and its thumbnail rounds in.
-- **Site panel** (extensions popover), **Library**, **Little Zen** (quick-lookup window), **find bar**, **toasts**, **tooltips**.
+- **Site panel** (extensions popover), **Library**, **Little Zen** (quick-lookup window), **top-right find popup**, **toasts**, **tooltips**.
 - **Translations panel** — the language pair as two pills ("From ⌄" over the language)
   around a cookie-shaped swap button; dashed *Cancel*, primary *Translate*.
 - **Media player** like Android's: album art under a scrim, a big play/pause (rounded
@@ -43,15 +44,85 @@ shell for Hyprland), but it works on any Linux desktop with Zen, Sine and matuge
 
 | | |
 |---|---|
-| **Zen Browser** with **Sine** | tested on Zen 1.25b (native build) |
+| **Zen Browser** with **Sine** | tested on Linux with Zen 1.25b and 1.26b |
 | **matugen** ≥ 4 | optional — without it a built-in amber palette is used |
 | **Google Sans Flex** (variable) | installed for you if missing (SIL OFL 1.1, from google/fonts) |
 | `bash`, `python3`, `fontconfig`, `curl` | for `install.sh` (`curl` only to fetch the font) |
-| A compositor that blurs translucent windows | only for *glass* (Hyprland tested) |
+| Windows PowerShell 5.1 or PowerShell 7 | for `install.ps1` |
+| Linux compositor with blur or Windows 11 with transparency | only for *glass* |
 
 ## Install
 
-One installer for everyone. Close Zen first (Sine rewrites `mods.json` while it runs):
+Install [Sine](https://github.com/CosmoCreeper/Sine), open Zen once, then close it.
+Sine rewrites `mods.json` while Zen runs.
+
+### Windows
+
+Use **Windows PowerShell 5.1** or **PowerShell 7** as your regular user. The installer
+runs without administrator rights, Bash, Python or Quickshell.
+
+1. On [GitHub](https://github.com/P3DROVFX/zen-m3e), choose **Code → Download ZIP**
+   and extract the entire archive. A Git checkout works too.
+2. With Zen closed, open the folder containing `install.ps1` in File Explorer.
+   Type `powershell` in the address bar and press **Enter**.
+3. Run the installation command. For PowerShell 7, replace `powershell.exe` with `pwsh`.
+
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1
+   ```
+
+   If Windows blocks the downloaded script, review it before running
+   `Unblock-File .\install.ps1`, then retry the command.
+
+4. Reopen Zen and go to **Settings → Sine → M3 Expressive**. Disable conflicting
+   themes such as SuperPins, MatugenZen and Transparent Zen.
+
+**Multiple profiles or portable Zen.** The installer reads `%APPDATA%\zen\profiles.ini`
+and scans `%APPDATA%\zen\Profiles`. If it finds multiple Sine profiles or misses yours,
+copy **Profile Folder** from `about:support`, close Zen and substitute that path below.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -ProfilePath 'D:\Zen Profiles\Work'
+```
+
+**Optional features.** Append these arguments to the installation command as needed.
+
+| Argument | Effect |
+|---|---|
+| `-NoFontDownload` | Install offline using the existing or bundled Google Sans Flex, or the system fallback. |
+| `-Source '#6750a4'` | Generate a palette from a colour using matugen 4 on PATH. |
+| `-Source 'C:\Pictures\wallpaper.jpg'` | Generate a palette from an image using matugen 4 on PATH. |
+
+The built-in palette follows the system on a fresh Windows install. For live palette
+reload, folder previews and media artwork, set `sine.allow-unsafe-js` to `true` in
+`about:config` and restart Zen. This allows scripts from **all local Sine mods**,
+so enable it only if you trust them.
+
+#### Glass on Windows 11
+
+1. Enable **Windows Settings → Personalization → Colors → Transparency effects**.
+2. In **Zen Settings → Appearance → Window backdrop**, choose **Mica**, **Mica Alt**
+   or **Acrylic** when available.
+3. In **Settings → Sine → M3 Expressive**, enable **Show the Windows 11 backdrop**.
+   Choose **Light** under **Glass tint** for more transparency.
+
+#### Update or uninstall on Windows
+
+The installer copies the mod into `<profile>\chrome\sine-mods\m3-expressive`.
+To **update**, extract the latest ZIP into a fresh folder or run `git pull --ff-only`
+in your checkout. Close Zen and rerun the installation command from the updated
+folder. Omit `-Source` to keep your palette.
+
+To **uninstall**, close Zen and run the following, adding `-ProfilePath` if needed.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -Uninstall
+```
+
+Previous files and Sine registry backups stay in `<profile>\m3e-backups`.
+See the [Windows guide](docs/windows.md) for backup recovery and backdrop limitations.
+
+### Linux
 
 ```sh
 git clone https://github.com/P3DROVFX/zen-m3e ~/Projects/zen-m3e
@@ -108,7 +179,9 @@ If your desktop switches light/dark without re-running matugen, set **Light / da
 
 ## Glass (Transparent Zen)
 
-Glass replaces [Transparent Zen](https://github.com/sameerasw/zen-themes/tree/main/TransparentZen):
+For Windows, see [Windows 11 backdrops](docs/windows.md#glass-on-windows-11).
+
+On Linux, glass replaces [Transparent Zen](https://github.com/sameerasw/zen-themes/tree/main/TransparentZen):
 the browser UI turns translucent and your compositor's blur shows through the sidebar,
 top bar, gaps and empty tabs, while web pages and video stay opaque. With Zen closed:
 
@@ -138,6 +211,8 @@ All in **Settings → Sine → M3 Expressive**.
 | `m3e.scheme` | light/dark: follow the shell (matugen's mode), the system, or force one |
 | `m3e.colors-path` | another palette file (empty = the mod's `colors.css`) |
 | `m3e.translucent`, `m3e.translucent-strength`, `m3e.translucent-popups` | glass |
+| `m3e.search-dim-background` | replace the default search blur with a 28% dim layer |
+| `m3e.search-show-suggestions` | show Zen’s suggestions immediately on open and after clearing the field (off by default) |
 | `m3e.page-radius` | page corner radius (0–32 px); keep it ≤ your WM's corner radius minus the gap |
 | `m3e.media-expanded` | always show the full media card |
 | `m3e.essentials.width` / `.gap` / `.no-grow` / `.transparent` | essentials tiles |
@@ -161,7 +236,9 @@ All in **Settings → Sine → M3 Expressive**.
   compact mode with a separate top toolbar Zen moves that bar out of the sidebar, so the
   library stays in the sidebar's foot.
 - **Without the script** there is no live reload, folder preview, album art, scroll-edge
-  fades, hidden scrollbar, popup motion or translations swap button.
+  fades, hidden scrollbar, popup motion or translations swap button. The floating
+  field still opens and expands on input. Its extra headings, dates, clear button
+  and exit animation require `m3e.uc.js`.
 
 ## Documentation
 
@@ -179,6 +256,7 @@ src/           the stylesheet, one file per area (tokens, sidebar, urlbar, menus
 m3e.uc.js      the optional runtime script
 matugen/       the matugen template
 build.py       src/*.css → chrome.css; generates the palette, shapes and menu icons
+tools/logo.py  regenerate the SVG and PNG marks in assets/logo/ with rsvg-convert
 tools/         banner.py (this README's banner), release-banner.py (release announcement cards)
 tests/         Marionette client and screenshot scenes
 ```

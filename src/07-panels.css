@@ -192,11 +192,61 @@ button.primary {
 
 /* ---------- Find bar ---------- */
 findbar {
+  /* Zen's named grid row is below the page, even with absolute positioning. */
+  grid-area: auto !important;
+  position: absolute !important;
+  inset: 10px 10px auto auto !important;
+  z-index: 5;
+  box-sizing: border-box;
+  width: min(510px, 100% - 20px) !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  align-items: flex-start !important;
+  color: var(--m3-on-surface) !important;
+  color-scheme: var(--m3e-scheme) !important;
   background: var(--m3e-sheet) !important;
   border: none !important;
-  border-radius: var(--m3e-r-xl) !important;
+  border-radius: var(--m3e-r-lg) !important;
+  &:not([hidden]) {
+    animation: m3e-drop-in var(--m3e-d-fast) var(--m3e-decel);
+  }
+  & .findbar-container {
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-wrap: wrap !important;
+    align-items: center;
+    row-gap: 6px;
+  }
+  & [anonid="findbar-textbox-wrapper"] {
+    flex: 1 0 100%;
+    min-width: 0;
+  }
+  & checkbox {
+    margin: 0 0 0 8px !important;
+    font-size: 12px !important;
+  }
+  & .findbar-closebutton {
+    margin: 1px 0 0 4px !important;
+  }
+  & .findbar-label,
+  & .findbar-find-status {
+    font-size: 12px !important;
+    color: var(--m3-on-surface-variant) !important;
+  }
   & .findbar-textbox {
-    background: var(--m3e-field) !important;
+    flex: 1;
+    min-width: 0 !important;
+    width: 0 !important;
+    background: var(--m3-surface-container-low) !important;
+    color: var(--m3-on-surface) !important;
+    box-shadow: none !important;
+    &::placeholder { color: var(--m3-on-surface-variant) !important; }
+    &:focus-visible {
+      outline: 2px solid var(--m3-primary) !important;
+      outline-offset: -2px;
+    }
     border: none !important;
     outline: none !important;
     border-radius: var(--m3e-r-full) !important;

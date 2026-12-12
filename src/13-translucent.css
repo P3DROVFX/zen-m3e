@@ -1,7 +1,7 @@
 /*
- * Translucent mode (m3e.translucent) — Windows-Mica-like glass on Linux.
+ * Translucent mode (m3e.translucent) — Linux alpha or the native Windows backdrop.
  *
- * The window gets an alpha channel (zen.widget.linux.transparency) and only the browser
+ * On Linux the window gets an alpha channel (zen.widget.linux.transparency). The browser
  * UI paints translucent surfaces, so the compositor's blur (Hyprland) shows through the
  * sidebar, top bar, gaps and empty tabs. Web pages and video stay opaque: nothing here
  * touches the content process. With browser.tabs.allow_transparent_browser on, a page
@@ -17,7 +17,10 @@
  * One rule: exactly one translucent layer paints the window. Stacked translucent
  * backgrounds would darken unevenly, so every other window-level layer is transparent.
  */
-@media -moz-pref("m3e.translucent") {
+/* Zen exposes Mica, Mica Alt and Acrylic through the same media query.
+   Keep the opaque base theme on Windows when the system has no backdrop. */
+@media -moz-pref("m3e.translucent") and ((not (-moz-platform: windows)) or
+    ((-moz-windows-mica) and (not (prefers-reduced-transparency: reduce)) and (not (forced-colors: active)))) {
   :root {
     --m3e-glass: 76%;                                   /* window tint strength */
     --m3e-window: color-mix(in srgb, var(--m3-surface) var(--m3e-glass), transparent);
@@ -37,7 +40,17 @@
   @media -moz-pref("m3e.translucent-strength", "strong") {
     :root { --m3e-glass: 88%; }
   }
-  @media -moz-pref("m3e.translucent-popups") {
+  /* Windows already tints the wallpaper. Leave more of that material visible. */
+  @media (-moz-platform: windows) {
+    :root { --m3e-glass: 46%; }
+    @media -moz-pref("m3e.translucent-strength", "light") {
+      :root { --m3e-glass: 26%; }
+    }
+    @media -moz-pref("m3e.translucent-strength", "strong") {
+      :root { --m3e-glass: 70%; }
+    }
+  }
+  @media -moz-pref("m3e.translucent-popups") and ((not (-moz-platform: windows)) or (-moz-windows-mica-popups)) {
     :root {
       --m3e-popup: color-mix(in srgb, var(--m3-surface-container) 70%, transparent);
       --m3e-row: color-mix(in srgb, var(--m3-surface-container-high) 60%, transparent);
@@ -92,13 +105,6 @@
   }
 
   /* ---------- What floats over the page: nearly opaque ---------- */
-  #urlbar[zen-floating-urlbar][breakout-extend] > .urlbar-background {
-    background: color-mix(in srgb, var(--m3-surface-container-high) 96%, transparent) !important;
-  }
-  /* Compact mode: the sidebar slides over the page, so it carries its own surface. */
-  :root[zen-compact-mode="true"] #navigator-toolbox:is([zen-has-hover], [zen-user-show], [has-popup-menu], [movingtab]) {
-    background: color-mix(in srgb, var(--m3-surface) 94%, transparent) !important;
-  }
   findbar {
     background: color-mix(in srgb, var(--m3-surface-container-high) 96%, transparent) !important;
   }

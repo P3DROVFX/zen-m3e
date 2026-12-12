@@ -1,7 +1,8 @@
 // M3 Expressive for Zen — optional runtime helper.
 //
 // The theme works without this script: matugen writes colors.css next to chrome.css
-// and the scheme is chosen in CSS. The script only adds two things:
+// and the scheme is chosen in CSS. The script adds:
+//  * Floating search: localised sections, last visit dates, clear and slide-out.
 //  * Live palette: when colors.css (matugen) or quickshell's colors.json (built-in /
 //    custom JSON themes, overrides, intense boost) changes, it is loaded into the window
 //    as an author sheet at once, instead of on the next restart. A stat every few seconds,
@@ -9,7 +10,7 @@
 //  * Popup motion: popups get [m3e-open] while open so their content can spring in;
 //    context menus grow from the click point.
 //  * Translations panel: a swap button between the two languages.
-//  * Scroll edges: the tab list gets [m3e-at-start]/[m3e-at-end]/[m3e-scrolled] so its
+//  * Scroll edges: tab and search lists get [m3e-at-start]/[m3e-at-end]/[m3e-scrolled] so its
 //    edges fade only where there is something hidden (the shell's top/bottom gradient).
 //  * Media cards: the Media Session artwork of each playing tab becomes its card's
 //    background (--m3e-media-art), like Android's media player.
@@ -22,6 +23,7 @@
   if (window.__m3eLoaded) return;
   window.__m3eLoaded = true;
 
+  const isWindows = Services.appinfo.OS === "WINNT";
   const PREF_PATH = "m3e.colors-path";
   const POLL_MS = 2500;
 
@@ -80,15 +82,15 @@
       pref = Services.prefs.getStringPref(PREF_PATH, "").trim();
     } catch {}
     if (pref) {
-      const path = pref.startsWith("~/")
+      const path = /^~[\\/]/.test(pref)
         ? PathUtils.join(Services.dirsvc.get("Home", Ci.nsIFile).path, pref.slice(2))
         : pref;
       const info = await statFile(path);
-      return info ? { ...info, isJson: path.endsWith(".json"), isDefaultCss: false } : null;
+      return info ? { ...info, isJson: /\.json$/i.test(path), isDefaultCss: false } : null;
     }
     const [cssInfo, jsonInfo] = await Promise.all([
       statFile(defaultCssPath()),
-      statFile(shellJsonPath()),
+      isWindows ? null : statFile(shellJsonPath()),
     ]);
     // Quickshell writes colors.json for every theme (matugen wallpaper schemes, built-in
     // defaults/themes/*.json, custom user themes, overrides and intense boost), whereas
@@ -299,7 +301,7 @@
     swap.toggleAttribute("m3e-swapped");
   }
 
-  // Scroll edges of the spaces' tab lists. One rAF per burst of scroll events, and an
+  // Scroll edges of the tab and search lists. One rAF per burst of scroll events, and an
   // attribute write only when a state flips.
   const EDGE = 2;
   let edgeFrame = 0;
@@ -320,6 +322,10 @@
     } else if (sb.style.scrollbarWidth) {
       sb.style.removeProperty("scrollbar-width");
     }
+    markEdges(box, sb);
+  }
+
+  function markEdges(box, sb) {
     const top = sb.scrollTop <= EDGE;
     const end = sb.scrollTop + sb.clientHeight >= sb.scrollHeight - EDGE;
     box.toggleAttribute("m3e-at-start", top);
@@ -328,12 +334,15 @@
   }
 
   function queueEdges(box) {
-    if (!box?.classList?.contains("workspace-arrowscrollbox")) return;
+    if (box?.id !== "urlbar-results" && !box?.classList?.contains("workspace-arrowscrollbox")) return;
     pendingEdges.add(box);
     if (edgeFrame) return;
     edgeFrame = requestAnimationFrame(() => {
       edgeFrame = 0;
-      for (const b of pendingEdges) updateEdges(b);
+      for (const b of pendingEdges) {
+        if (b.id === "urlbar-results") markEdges(b, b);
+        else updateEdges(b);
+      }
       pendingEdges.clear();
     });
   }
@@ -433,6 +442,172 @@
 
   const prefObserver = { observe: () => { lastSource = null; lastMtime = -2; refresh(); } };
 
+  // Keep Zen's live rows, result indices, keyboard focus and popup ownership.
+  function setupSearch(results) {
+    const showSuggestions = "m3e.search-show-suggestions";
+    const bar = document.getElementById("urlbar");
+    const field = bar.inputField;
+    const view = results.closest(".urlbarView");
+    const input = bar.querySelector(".urlbar-input-container");
+    const clear = document.createElementNS("http://www.w3.org/1999/xhtml", "button");
+    clear.className = "m3e-clear";
+    clear.type = "button";
+    clear.tabIndex = -1;
+    input.append(clear);
+    clear.addEventListener("mousedown", e => e.preventDefault());
+    clear.addEventListener("click", e => {
+      e.stopPropagation();
+      if (field.value) bar.search("");
+      else bar.view.close();
+    });
+
+    const locale = Services.locale.appLocaleAsBCP47;
+    const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+    const date = new Intl.DateTimeFormat(locale, { dateStyle: "short" });
+    function visited(value) {
+      const then = new Date(value);
+      if (!Number.isFinite(then.getTime())) return "";
+      const today = new Date();
+      const days = Math.round((then.setHours(0, 0, 0, 0) - today.setHours(0, 0, 0, 0)) / 86400000);
+      return days < -30 ? date.format(then) : relative.format(days, "day");
+    }
+
+    const labels = {};
+    let enter = "↵";
+    try {
+      enter = Services.strings.createBundle("chrome://global-platform/locale/platformKeys.properties")
+        .GetStringFromName("VK_RETURN");
+    } catch {}
+    const strings = {
+      history: "urlbar-search-mode-history",
+      bookmarks: "urlbar-search-mode-bookmarks", tabs: "sidebar-opentabs-title",
+      clear: "trustpanel-clear-cookies-subview-button-clear", close: "urlbar-searchmode-exit-button2",
+    };
+    document.l10n.formatMessages(Object.values(strings).map(id => ({ id }))).then(messages => {
+      Object.keys(strings).forEach((key, i) => {
+        labels[key] = messages[i]?.value || messages[i]?.attributes?.[0]?.value;
+      });
+      update();
+    });
+
+    let active = false, expanded = false, value = "", scroll = 0, exit, engine;
+    function updateSearchLabel(name) {
+      if (!name || name === engine) return;
+      engine = name;
+      document.l10n.formatMessages([{ id: "urlbar-group-search-suggestions", args: { engine } }])
+        .then(([message]) => {
+          if (name !== engine) return;
+          labels.search = message?.attributes?.[0]?.value;
+          update();
+        });
+    }
+    // Do not let the arrows pick invisible top sites before the first query.
+    window.addEventListener("keydown", e => {
+      if (active && !expanded && e.target === field && !e.isComposing &&
+          !e.altKey && !e.ctrlKey && !e.metaKey && ["ArrowDown", "ArrowUp"].includes(e.key)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    function annotate(row, attr, text) {
+      if (!text) row.removeAttribute(attr);
+      else if (row.getAttribute(attr) !== text) row.setAttribute(attr, text);
+    }
+
+    function update() {
+      active = bar.matches('[zen-floating-urlbar="true"][open]');
+      if (!active) {
+        value = "";
+        scroll = 0;
+        view.inert = false;
+        bar.removeAttribute("m3e-quiet");
+        return;
+      }
+      value = field.value;
+      expanded = Services.prefs.getBoolPref(showSuggestions, false) ||
+        !!(bar.hasAttribute("usertyping") && bar.view.queryContext?.searchString?.trim());
+      view.inert = !expanded;
+      bar.toggleAttribute("m3e-quiet", !expanded);
+      const title = value ? labels.clear : labels.close;
+      if (title && title !== clear.title) clear.title = title;
+      if (!expanded) return;
+      updateSearchLabel(results.firstElementChild?.result?.payload?.engine ||
+        bar.controller?.engineStore?.default?.name);
+      let last = "";
+      for (const row of results.children) {
+        if (row.hidden) continue;
+        const type = row.getAttribute("type");
+        const kind = row.hasAttribute("rich-suggestion") ? ""
+          : type === "switchtab" ? "tabs" : type === "bookmark" ? "bookmarks"
+          : type === "search" || row.result?.heuristic ? "search"
+          : ["history", "adaptive-history", "semantic-history"].includes(type) ? "history" : "";
+        const stamp = row.result?.payload?.lastVisit;
+        annotate(row, "m3e-kind", kind);
+        annotate(row, "m3e-heading", kind !== last && labels[kind]);
+        annotate(row, "m3e-enter", kind === "search" && enter);
+        annotate(row, "m3e-when", kind === "history" && stamp && visited(stamp));
+        last = kind;
+      }
+      queueEdges(results);
+    }
+
+    // Zen resets the input and removes [open] before hiding its popover.
+    // Animate a short-lived, inert frame instead of delaying focus or navigation.
+    bar.addEventListener("beforetoggle", e => {
+      if (e.target !== bar) return;
+      exit?.remove();
+      if (e.newState !== "closed" || !active || matchMedia("(prefers-reduced-motion: reduce)").matches ||
+          Services.prefs.getBoolPref("m3e.reduced-motion", false)) return;
+      const make = (name, parent) => {
+        const node = document.createElementNS("http://www.w3.org/1999/xhtml", "div");
+        node.className = name;
+        parent.append(node);
+        return node;
+      };
+      const frame = exit = make("m3e-search-exit", document.documentElement);
+      frame.inert = true;
+      frame.setAttribute("aria-hidden", "true");
+      const line = make("urlbar-input-container", frame);
+      make("m3e-exit-icon", line);
+      const text = make("urlbar-input m3e-exit-value", line);
+      text.textContent = value;
+      text.dataset.placeholder = field.placeholder;
+      make("m3e-clear", line);
+      if (expanded) {
+        const list = results.cloneNode(true);
+        list.removeAttribute("id");
+        for (const node of list.querySelectorAll("[id]")) node.removeAttribute("id");
+        for (const node of list.querySelectorAll("img:not([src^='page-icon:'], [src^='chrome:'], [src^='data:'])")) node.removeAttribute("src");
+        frame.append(list);
+        list.scrollTop = scroll;
+      }
+      const remove = () => {
+        frame.remove();
+        if (exit === frame) exit = null;
+      };
+      frame.addEventListener("animationend", event => {
+        if (event.target === frame) remove();
+      });
+      // Also clean up when a preference change cancels the animation.
+      setTimeout(remove, 350);
+    });
+    results.addEventListener("scroll", () => { scroll = results.scrollTop; }, { passive: true });
+    new ResizeObserver(([entry]) => {
+      bar.style.setProperty("--m3e-list-height", entry.contentRect.height + "px");
+      queueEdges(results);
+    }).observe(results);
+    const observer = new MutationObserver(update);
+    observer.observe(bar, { attributes: true, attributeFilter: ["open", "zen-floating-urlbar", "usertyping"] });
+    observer.observe(results, { subtree: true, childList: true, attributes: true,
+      attributeFilter: ["type", "hidden", "stale", "selected", "has-url"] });
+    field.addEventListener("input", update);
+    const prefObserver = { observe: update };
+    Services.prefs.addObserver(showSuggestions, prefObserver);
+    window.addEventListener("unload", () => Services.prefs.removeObserver(showSuggestions, prefObserver), { once: true });
+    update();
+  }
+
   function init() {
     refresh().then(schedule);
     document.addEventListener("visibilitychange", () => {
@@ -440,6 +615,10 @@
     });
     window.addEventListener("popupshowing", onPopupShowing, true);
     window.addEventListener("popuphidden", onPopupHidden, true);
+    const results = document.getElementById("urlbar-results");
+    if (results) {
+      try { setupSearch(results); } catch (e) { console.warn("[M3E] Search unavailable", e); }
+    }
     window.addEventListener("scroll", onScroll, { capture: true, passive: true });
     window.addEventListener("overflow", onOverflow, true);
     window.addEventListener("underflow", onOverflow, true);

@@ -37,6 +37,22 @@
   },
   {
     "type": "separator",
+    "label": "Search"
+  },
+  {
+    "type": "checkbox",
+    "property": "m3e.search-dim-background",
+    "label": "Dim the background instead of blurring it",
+    "defaultValue": false
+  },
+  {
+    "type": "checkbox",
+    "property": "m3e.search-show-suggestions",
+    "label": "Show suggestions when opening the search bar",
+    "defaultValue": false
+  },
+  {
+    "type": "separator",
     "label": "Page"
   },
   {
