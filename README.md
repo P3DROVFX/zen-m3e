@@ -1,6 +1,6 @@
 # <img src="assets/logo/zen-m3e-orange-squircle.svg" width="40" alt=""> zen-m3e
 
-[![zen-m3e 1.3.0 — Material 3 Expressive for Zen Browser](assets/releases/zen-m3e-1.3.0.png)](https://github.com/P3DROVFX/zen-m3e/releases/tag/v1.3.0)
+[![zen-m3e 1.3.1 — Material 3 Expressive for Zen Browser](assets/releases/zen-m3e-1.3.1.png)](https://github.com/P3DROVFX/zen-m3e/releases/tag/v1.3.1)
 
 **Material 3 Expressive for [Zen Browser](https://zen-browser.app)**, as a
 [Sine](https://github.com/CosmoCreeper/Sine) mod. Colours come live from

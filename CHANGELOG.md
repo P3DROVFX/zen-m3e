@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.1 — 2026-12-18
+
+### Fixes
+
+- **Collapsed folders with active tabs (#2):** collapsing a folder or nested subfolder while it holds an active tab no longer leaves empty gaps above the active tab or hides rows at full height.
+  - Stopped overriding Zen's inline `height: 0` on pinned rows inside collapsed folders (`src/04-sidebar.css`), zeroed padding/margin on hidden rows and nested subfolder headers, clipped overflow, and zeroed nested folder bottom margins while an ancestor folder is collapsed.
+  - Respected `[hidden]` on `.tab-group-container` so empty collapsed subfolders stay hidden (`display: none`).
+  - Changed the folder deal-in animation (`m3e-drop-in`) from `both` to `backwards` and excluded open subfolders inside collapsed parent folders (`src/12-motion.css`), so inactive rows no longer stay pinned at `opacity: 1`.
+
 ## 1.3.0 — 2026-12-12
 
 ### Floating search

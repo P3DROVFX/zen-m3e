@@ -20,10 +20,9 @@ W, H, S = 1920, 1000, 2
 CREAM = (255, 240, 220)
 # Material Symbols code points keep the icons independent of ligature support.
 ROWS = [
-    [("e30c", "Windows installer"), ("e53b", "Mica & Acrylic"), ("e8b6", "Floating search")],
-    [("e8ef", "Grouped results"), ("e894", "Site icons"), ("e5d3", "More actions")],
-    [("e8b8", "Search settings"), ("e3a5", "Window blur"), ("e425", "Slide motion")],
-    [("e8f1", "Compact sidebar"), ("e2c7", "Folders"), ("e40a", "Spaces"), ("e880", "Find in page")],
+    [("e2c7", "Collapsed folders"), ("e94d", "No empty gaps")],
+    [("ebbd", "Nested subfolders"), ("e8f5", "Hidden state fix")],
+    [("e71c", "Clean motion"), ("e86c", "Fix #2")],
 ]
 
 
