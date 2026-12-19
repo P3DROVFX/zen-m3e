@@ -176,7 +176,7 @@ zen-folder > .tab-group-container > .tabbrowser-tab:nth-last-child(1 of .tabbrow
   & .tabbrowser-tab[pinned]:not([zen-essential]) {
     width: auto !important;
     max-width: none !important;
-    height: auto !important;          /* SuperPins: uc.pinned.height */
+    height: auto;                     /* SuperPins: uc.pinned.height (keep un-important for folder collapse) */
     grid-column: auto !important;
     & .tab-label-container {
       display: flex !important;
@@ -192,8 +192,7 @@ zen-folder > .tab-group-container > .tabbrowser-tab:nth-last-child(1 of .tabbrow
       margin-inline: 0 10px !important;
     }
   }
-  & zen-folder > .tab-group-container,
-  & zen-folder:not([collapsed]) > .tab-group-container {
+  & zen-folder > .tab-group-container:not([hidden]) {
     display: flex !important;
     flex-direction: column !important;
     grid-template-columns: none !important;
@@ -227,6 +226,26 @@ zen-folder > .tab-group-container > .tabbrowser-tab:nth-last-child(1 of .tabbrow
     padding: 0 4px !important;
     border-radius: var(--m3e-r-sm) !important;
     &::after { content: none !important; }
+  }
+  /* Collapsed folders with active tabs keep .tab-group-container visible and hide
+     inactive rows / nested folder headers with inline opacity: 0; height: 0px.
+     Drop row padding, header height/margin, nested folder gap and clip overflow so
+     collapsed items leave zero blank space while active tabs stay visible. */
+  & zen-folder[collapsed] .tabbrowser-tab[style*="height: 0"] {
+    height: 0 !important;
+    padding-block: 0 !important;
+    overflow: clip !important;
+  }
+  & zen-folder[collapsed] zen-folder {
+    margin-block: 0 !important;
+  }
+  & zen-folder[collapsed] zen-folder > .tab-group-label-container {
+    min-height: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding-block: 0 !important;
+    opacity: 0 !important;
+    overflow: clip !important;
   }
 }
 /* Same box as the tab list: no extra side margin, no 25px hole before the TABS caption. */

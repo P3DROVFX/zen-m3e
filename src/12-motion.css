@@ -31,9 +31,10 @@
   animation: m3e-pop-in var(--m3e-d) var(--m3e-spatial-fast) both;
 }
 
-/* Opening a folder deals its rows in, top to bottom. */
-zen-folder:not([collapsed]) > .tab-group-container > .tabbrowser-tab:not([zen-empty-tab]) {
-  animation: m3e-drop-in var(--m3e-d-fast) var(--m3e-decel) both;
+/* Opening a folder deals its rows in, top to bottom. Use backwards (not both) so
+   Zen's inline opacity: 0 can still hide rows when an ancestor folder collapses. */
+zen-folder:not([collapsed]):not(zen-folder[collapsed] zen-folder) > .tab-group-container > .tabbrowser-tab:not([zen-empty-tab]) {
+  animation: m3e-drop-in var(--m3e-d-fast) var(--m3e-decel) backwards;
   &:nth-child(3) { animation-delay: 25ms; }
   &:nth-child(4) { animation-delay: 50ms; }
   &:nth-child(5) { animation-delay: 75ms; }
