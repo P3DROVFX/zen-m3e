@@ -7,6 +7,8 @@
 //    custom JSON themes, overrides, intense boost) changes, it is loaded into the window
 //    as an author sheet at once, instead of on the next restart. A stat every few seconds,
 //    skipped while the window is hidden.
+//  * Browser pages: about: pages and selected text everywhere take the window's palette,
+//    light/dark and glass (content.css), live.
 //  * Popup motion: popups get [m3e-open] while open so their content can spring in;
 //    context menus grow from the click point.
 //  * Translations panel: a swap button between the two languages.
@@ -174,11 +176,62 @@
     }
   }
 
+  // Pages. The window's computed tokens already account for the palette file, the scheme
+  // preference, the system's light/dark and glass, so they are copied as they are. One
+  // sheet serves every window and content process; it is replaced only when it changes.
+  const sheets = Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService);
+  const PAGE_TOKENS = [
+    ...COLOR_ROLES.map((r) => "--m3-" + r.replaceAll("_", "-")),
+    "--m3e-scheme", "--m3e-page", "--m3e-page-card", "--m3e-page-field", "--m3e-page-header",
+  ];
+  // Never about:blank or about:srcdoc: those are frames inside websites. Same list as
+  // src/content/pages.css.
+  const PAGES = 'regexp("about:(?!blank|srcdoc|reader|devtools|debugging|privatebrowsing|welcome|mozilla).*")';
+  let pageRules = null;
+  let pageSheet = null;
+
+  function dropPageSheet(uri) {
+    if (uri && sheets.sheetRegistered(uri, sheets.USER_SHEET)) sheets.unregisterSheet(uri, sheets.USER_SHEET);
+  }
+
+  async function syncPages() {
+    try {
+      if (pageRules === null) {
+        pageRules = await IOUtils.readUTF8(PathUtils.join(PathUtils.parent(defaultCssPath()), "content.css"));
+      }
+      const style = getComputedStyle(document.documentElement);
+      const value = (name) => style.getPropertyValue(name).trim();
+      const primary = value("--m3-primary");
+      if (!primary) return;
+      const tokens = PAGE_TOKENS.map((name) => `${name}: ${value(name)};`).join("\n");
+      // Websites only get the highlight colour, as a plain value and without !important: a
+      // site's own ::selection wins and no variable of ours is visible to it. It is a tint
+      // that leaves the text colour alone, so it reads on light and dark sites, and on
+      // sites that set only the background.
+      const css = `@media not (forced-colors: active) {
+::selection { background-color: color-mix(in srgb, ${primary} 45%, transparent); }
+@-moz-document ${PAGES}, url-prefix("chrome://browser/content/preferences/dialogs/") {
+:root {
+${tokens}
+}
+}
+}
+${pageRules}`;
+      const uri = Services.io.newURI("data:text/css;charset=utf-8," + encodeURIComponent(css));
+      if (pageSheet?.equals(uri)) return;
+      if (!sheets.sheetRegistered(uri, sheets.USER_SHEET)) sheets.loadAndRegisterSheet(uri, sheets.USER_SHEET);
+      dropPageSheet(pageSheet);
+      pageSheet = uri;
+    } catch (e) {
+      console.warn("[M3E] could not theme browser pages:", e);
+    }
+  }
+
   function schedule() {
     clearTimeout(timer);
     // A hidden window skips the stat but keeps the (idle) timer: some compositors map
     // the window without ever sending visibilitychange.
-    timer = setTimeout(() => (document.hidden ? Promise.resolve() : refresh()).then(schedule), POLL_MS);
+    timer = setTimeout(() => (document.hidden ? Promise.resolve() : refresh().then(syncPages)).then(schedule), POLL_MS);
   }
 
   const isPopup = (el) => el?.localName === "menupopup" || el?.localName === "panel";
@@ -440,7 +493,7 @@
     if (!mediaFrame) mediaFrame = requestAnimationFrame(updateMedia);
   };
 
-  const prefObserver = { observe: () => { lastSource = null; lastMtime = -2; refresh(); } };
+  const prefObserver = { observe: () => { lastSource = null; lastMtime = -2; refresh().then(syncPages); } };
 
   // Keep Zen's live rows, result indices, keyboard focus and popup ownership.
   function setupSearch(results) {
@@ -609,9 +662,9 @@
   }
 
   function init() {
-    refresh().then(schedule);
+    refresh().then(syncPages).then(schedule);
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) refresh().then(schedule);
+      if (!document.hidden) refresh().then(syncPages).then(schedule);
     });
     window.addEventListener("popupshowing", onPopupShowing, true);
     window.addEventListener("popuphidden", onPopupHidden, true);
@@ -644,6 +697,7 @@
       clearTimeout(timer);
       Services.prefs.removeObserver(PREF_PATH, prefObserver);
       Services.prefs.removeObserver("m3e.show-sidebar-scrollbar", onTabsChanged);
+      if (![...Services.wm.getEnumerator("navigator:browser")].some((w) => w !== window)) dropPageSheet(pageSheet);
     }, { once: true });
   }
 

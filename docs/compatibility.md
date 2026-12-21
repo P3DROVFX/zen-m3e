@@ -128,6 +128,7 @@ everything above still works except:
 
 - search section headings, relative dates, clear button and slide-out
 - live palette reload — the palette updates on restart instead
+- colours and glass on `about:` pages, and the selected-text colour on websites
 - closed-folder favicon preview and count
 - album art in the media player
 - scroll-edge fades that react to the scroll position (a fixed small fade remains), and

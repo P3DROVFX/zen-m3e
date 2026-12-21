@@ -36,6 +36,8 @@ shell for Hyprland). Quickshell is optional on Linux and unused on Windows.
   around a cookie-shaped swap button; dashed *Cancel*, primary *Translate*.
 - **Media player** like Android's: album art under a scrim, a big play/pause (rounded
   square ↔ circle), wavy progress; contracted by default, full on hover.
+- **Browser pages** — Settings, Add-ons, `about:config` and most other `about:` pages use the
+  palette, light/dark mode and glass; selected text follows the primary colour, on websites too.
 - **Motion** — springs on shape and position, selection pops, folders dealing in,
   context menus growing out of the click;
   nothing loops; reduced motion honoured. **No shadows**: surfaces separate by tone.
@@ -183,7 +185,8 @@ For Windows, see [Windows 11 backdrops](docs/windows.md#glass-on-windows-11).
 
 On Linux, glass replaces [Transparent Zen](https://github.com/sameerasw/zen-themes/tree/main/TransparentZen):
 the browser UI turns translucent and your compositor's blur shows through the sidebar,
-top bar, gaps and empty tabs, while web pages and video stay opaque. With Zen closed:
+top bar, gaps, empty tabs and the browser's own `about:` pages, while web pages and video
+stay opaque. With Zen closed:
 
 ```sh
 ./install.sh --glass
@@ -211,6 +214,7 @@ All in **Settings → Sine → M3 Expressive**.
 | `m3e.scheme` | light/dark: follow the shell (matugen's mode), the system, or force one |
 | `m3e.colors-path` | another palette file (empty = the mod's `colors.css`) |
 | `m3e.translucent`, `m3e.translucent-strength`, `m3e.translucent-popups` | glass |
+| `zen.urlbar.behavior` | when search floats: on shortcuts and new tabs (Zen's default), always (also when clicking the address bar), or never |
 | `m3e.search-dim-background` | replace the default search blur with a 28% dim layer |
 | `m3e.search-show-suggestions` | show Zen’s suggestions immediately on open and after clearing the field (off by default) |
 | `m3e.page-radius` | page corner radius (0–32 px); keep it ≤ your WM's corner radius minus the gap |
@@ -235,7 +239,7 @@ All in **Settings → Sine → M3 Expressive**.
   bar's last button; its recent-downloads hover stack is off while it's up there. In
   compact mode with a separate top toolbar Zen moves that bar out of the sidebar, so the
   library stays in the sidebar's foot.
-- **Without the script** there is no live reload, folder preview, album art, scroll-edge
+- **Without the script** there is no live reload, page theming (`about:` pages, selected text on websites), folder preview, album art, scroll-edge
   fades, hidden scrollbar, popup motion or translations swap button. The floating
   field still opens and expands on input. Its extra headings, dates, clear button
   and exit animation require `m3e.uc.js`.
@@ -253,15 +257,16 @@ All in **Settings → Sine → M3 Expressive**.
 
 ```
 src/           the stylesheet, one file per area (tokens, sidebar, urlbar, menus, …)
+src/content/   styles for about: pages
 m3e.uc.js      the optional runtime script
 matugen/       the matugen template
-build.py       src/*.css → chrome.css; generates the palette, shapes and menu icons
+build.py       src/*.css → chrome.css, src/content/*.css → content.css; generates the palette, shapes and menu icons
 tools/logo.py  regenerate the SVG and PNG marks in assets/logo/ with rsvg-convert
 tools/         banner.py (this README's banner), release-banner.py (release announcement cards)
 tests/         Marionette client and screenshot scenes
 ```
 
-Edit `src/`, then run `./build.py` — never edit `chrome.css`. With the default symlink
+Edit `src/`, then run `./build.py` — never edit `chrome.css` or `content.css`. With the default symlink
 install, restart Zen to see changes. Visual checks run in a sandboxed, headless Zen so
 they never touch your own browser ([`tests/README.md`](tests/README.md)). Keep to the
 rules in [`docs/design.md`](docs/design.md): tokens only, no lines or shadows, one

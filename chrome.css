@@ -460,6 +460,12 @@
   --m3e-popup: var(--m3-surface-container);
   --m3e-row: var(--m3-surface-container-high);       /* rows on a popup */
   --m3e-row-on-sheet: var(--m3-surface-container-highest);
+  /* Browser pages (about:*), handed over by m3e.uc.js: canvas, cards,
+     fields, and the headers content scrolls under. */
+  --m3e-page: var(--m3-surface);
+  --m3e-page-card: var(--m3-surface-container);
+  --m3e-page-field: var(--m3-surface-container-highest);
+  --m3e-page-header: var(--m3-surface);
 }
 
 /* Reduced motion: from the OS, or forced by the mod preference. */
@@ -606,6 +612,12 @@
   menuitem, menu, menucaption, toolbarbutton, label, description, tab, .tab-label {
     font-family: inherit !important;
   }
+}
+
+/* ---------- Selected text ---------- */
+::selection {
+  background-color: var(--m3-primary) !important;
+  color: var(--m3-on-primary) !important;
 }
 
 /* ---------- Window ---------- */
@@ -3774,6 +3786,13 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
   @media -moz-pref("browser.tabs.allow_transparent_browser") {
     .browserStack > browser {
       background-color: transparent !important;
+    }
+    /* The browser's own pages (about:*) do the same, with tinted cards (src/content/). */
+    :root {
+      --m3e-page: transparent;
+      --m3e-page-card: color-mix(in srgb, var(--m3-surface-container-high) 60%, transparent);
+      --m3e-page-field: color-mix(in srgb, var(--m3-on-surface) 10%, transparent);
+      --m3e-page-header: var(--m3-surface-container-high);
     }
   }
   /* An empty tab shows the glass (like Mica's new-tab surface): its about:blank would

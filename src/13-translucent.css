@@ -91,6 +91,13 @@
     .browserStack > browser {
       background-color: transparent !important;
     }
+    /* The browser's own pages (about:*) do the same, with tinted cards (src/content/). */
+    :root {
+      --m3e-page: transparent;
+      --m3e-page-card: color-mix(in srgb, var(--m3-surface-container-high) 60%, transparent);
+      --m3e-page-field: color-mix(in srgb, var(--m3-on-surface) 10%, transparent);
+      --m3e-page-header: var(--m3-surface-container-high);
+    }
   }
   /* An empty tab shows the glass (like Mica's new-tab surface): its about:blank would
      paint an opaque canvas, so it isn't drawn while the empty tab is current. A page

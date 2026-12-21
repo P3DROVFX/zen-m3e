@@ -40,6 +40,27 @@
     "label": "Search"
   },
   {
+    "type": "dropdown",
+    "property": "zen.urlbar.behavior",
+    "label": "Floating search",
+    "defaultValue": "floating-on-type",
+    "placeholder": false,
+    "options": [
+      {
+        "label": "On shortcuts and new tabs (Zen's default)",
+        "value": "floating-on-type"
+      },
+      {
+        "label": "Always, also when clicking the address bar",
+        "value": "float"
+      },
+      {
+        "label": "Never (stay in the address bar)",
+        "value": "default"
+      }
+    ]
+  },
+  {
     "type": "checkbox",
     "property": "m3e.search-dim-background",
     "label": "Dim the background instead of blurring it",

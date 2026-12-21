@@ -23,6 +23,12 @@
   }
 }
 
+/* ---------- Selected text ---------- */
+::selection {
+  background-color: var(--m3-primary) !important;
+  color: var(--m3-on-primary) !important;
+}
+
 /* ---------- Window ---------- */
 #main-window,
 #zen-main-app-wrapper,

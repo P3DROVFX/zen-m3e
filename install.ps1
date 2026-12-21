@@ -153,7 +153,7 @@ try {
     if (!$Uninstall) {
         $fonts = Join-Path $stage 'fonts'
         [void][IO.Directory]::CreateDirectory($fonts)
-        foreach ($name in 'theme.json','chrome.css','m3e.uc.js','README.md','LICENSE','NOTICE','matugen') {
+        foreach ($name in 'theme.json','chrome.css','content.css','m3e.uc.js','README.md','LICENSE','NOTICE','matugen') {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination $stage -Recurse
         }
         $prefs = Read-JsonFile (Join-Path $PSScriptRoot 'preferences.json')

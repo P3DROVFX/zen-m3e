@@ -86,7 +86,20 @@ wallpaper ─ matugen ─▶ sine-mods/m3-expressive/colors.css  (both schemes +
 chrome.css ── @import ───┘   unlayered: wins over the fallback palette (@layer)
            └─ -moz-pref("m3e.scheme", …) blocks (!important) force light/dark/system
 m3e.uc.js  ── reloads colors.css as an author sheet when it changes (optional)
+           └─ copies the window's computed tokens + content.css into one user sheet for
+              about: pages (global, so it reaches content processes)
 ```
+
+## Browser pages
+
+`src/content/pages.css` maps Firefox's design tokens onto the scheme for `about:` pages. It
+is registered by the script and not listed as Sine's `content` style: Sine adds that style to
+every website, where a page could read the palette's variables. For the same reason
+`about:blank` and `about:srcdoc` (frames inside websites) are left out. Websites only get a
+`::selection` background, as a tint, so the text keeps its own colour.
+
+On glass the canvas (`--m3e-page`) is transparent and cards are tinted. What floats is opaque,
+and sticky headers turn solid once the page scrolls (a scroll-driven animation).
 
 ## Sidebar order
 

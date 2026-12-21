@@ -31,7 +31,7 @@ try {
     $prefs = [IO.File]::ReadAllText((Join-Path $target 'preferences.json')) | ConvertFrom-Json
     Assert-True ($prefs.property -notcontains 'zen.widget.linux.transparency') 'Linux option leaked'
     Assert-True (($prefs | Where-Object property -eq 'm3e.scheme').defaultValue -eq 'system') 'Wrong scheme'
-    foreach ($name in 'm3e.uc.js','chrome.css','matugen/zen-m3e.css') {
+    foreach ($name in 'm3e.uc.js','chrome.css','content.css','matugen/zen-m3e.css') {
         Assert-True ([IO.File]::Exists((Join-Path $target $name))) "Missing $name"
     }
     $palette = Join-Path $target 'colors.css'

@@ -76,6 +76,12 @@
   --m3e-popup: var(--m3-surface-container);
   --m3e-row: var(--m3-surface-container-high);       /* rows on a popup */
   --m3e-row-on-sheet: var(--m3-surface-container-highest);
+  /* Browser pages (about:*), handed over by m3e.uc.js: canvas, cards,
+     fields, and the headers content scrolls under. */
+  --m3e-page: var(--m3-surface);
+  --m3e-page-card: var(--m3-surface-container);
+  --m3e-page-field: var(--m3-surface-container-highest);
+  --m3e-page-header: var(--m3-surface);
 }
 
 /* Reduced motion: from the OS, or forced by the mod preference. */

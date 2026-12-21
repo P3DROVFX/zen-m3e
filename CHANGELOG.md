@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Floating search on open pages (#3):** a new *Floating search* setting exposes Zen's `zen.urlbar.behavior`. Choose *Always* to float the search when clicking the address bar with a page open. The default is unchanged.
+- **Browser pages follow the palette (#3):** Settings, Add-ons, `about:config`, `about:support` and most other `about:` pages use the mod's colours and light/dark mode, with live updates. Dialogs in Settings match too.
+- **Glass on browser pages (#3):** with glass and transparent pages both on, `about:` pages show the glass behind tinted cards. Menus, dialogs and headers with content scrolling under them stay opaque.
+- **Selected text (#3):** solid primary in the browser and its pages, and a primary tint on websites. A site's own selection colour wins, and websites can't read the palette's variables.
+- These page styles live in the new `content.css` and need the mod's script (`sine.allow-unsafe-js`). Copy installs need to run the installer again.
+
 ## 1.3.1 — 2026-12-18
 
 ### Fixes
