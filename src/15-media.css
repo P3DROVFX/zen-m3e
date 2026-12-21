@@ -88,7 +88,7 @@
 
   & .toolbarbutton-1 {
     margin: 0 !important;
-    border-radius: 16px !important;
+    border-radius: calc(16px * var(--m3e-rs)) !important;
     transition: var(--m3e-shape-motion), var(--m3e-color-motion), scale var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
     & > .toolbarbutton-icon {
       width: 32px !important;
@@ -98,7 +98,7 @@
       background: transparent !important;
     }
     &:hover {
-      border-radius: 10px !important;
+      border-radius: calc(10px * var(--m3e-rs)) !important;
       background: color-mix(in srgb, currentColor var(--m3e-tint-hover), transparent) !important;
     }
     &:hover:active {
@@ -114,7 +114,7 @@
       width: 30px !important;
       height: 30px !important;
       padding: 6px !important;
-      border-radius: 50% !important;
+      border-radius: var(--m3e-r-circle) !important;
       background: color-mix(in srgb, currentColor 12%, transparent) !important;
     }
   }
@@ -171,7 +171,7 @@
     width: 56px !important;
     height: 56px !important;
     justify-content: center !important;
-    border-radius: 28px !important;
+    border-radius: calc(28px * var(--m3e-rs)) !important;
     background: var(--m3-primary) !important;
     color: var(--m3-on-primary) !important;
     fill: var(--m3-on-primary) !important;
@@ -181,14 +181,14 @@
       padding: 18px !important;
     }
     &:hover {
-      border-radius: 20px !important;
+      border-radius: calc(20px * var(--m3e-rs)) !important;
       background: color-mix(in srgb, var(--m3-on-primary) 10%, var(--m3-primary)) !important;
     }
   }
   & .zen-media-card.playing .zen-media-playpause-button {
-    border-radius: 18px !important;
+    border-radius: calc(18px * var(--m3e-rs)) !important;
     &:hover {
-      border-radius: 24px !important;
+      border-radius: calc(24px * var(--m3e-rs)) !important;
     }
   }
 
@@ -210,18 +210,18 @@
 
     &::-moz-range-track {
       height: 4px !important;
-      border-radius: 2px !important;
+      border-radius: calc(2px * var(--m3e-rs)) !important;
       background: color-mix(in srgb, currentColor 22%, transparent) !important;
     }
     &::-moz-range-progress {
       height: 4px !important;
-      border-radius: 2px !important;
+      border-radius: calc(2px * var(--m3e-rs)) !important;
       background: var(--m3-primary) !important;
     }
     &::-moz-range-thumb {
       width: 4px !important;
       height: 16px !important;
-      border-radius: 2px !important;
+      border-radius: calc(2px * var(--m3e-rs)) !important;
       background: var(--m3-primary) !important;
       transform: none !important;
     }

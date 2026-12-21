@@ -42,7 +42,7 @@
       border: none !important;
       box-shadow: none !important;
       background: var(--m3-surface-container-highest) !important;
-      border-radius: 20px !important;
+      border-radius: calc(20px * var(--m3e-rs)) !important;
       transform: none !important;
       transition: border-radius var(--m3e-d-fast) var(--m3e-morph), var(--m3e-color-motion), scale var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
     }
@@ -82,14 +82,14 @@
   & > label:nth-child(2) {
     opacity: 1 !important;
     padding: 3px 10px !important;
-    border-radius: 12px !important;
+    border-radius: calc(12px * var(--m3e-rs)) !important;
     background: var(--m3-secondary-container) !important;
     color: var(--m3-on-secondary-container) !important;
     font-size: 11px !important;
     font-variation-settings: var(--m3e-type-strong) !important;
     transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
     &:hover {
-      border-radius: 6px !important;
+      border-radius: calc(6px * var(--m3e-rs)) !important;
       background: color-mix(in srgb, var(--m3-on-secondary-container) 10%, var(--m3-secondary-container)) !important;
     }
   }
@@ -102,7 +102,7 @@
   & :is(#overflowed-extensions-list, #unified-extensions-area, .unified-extensions-list, #zen-site-data-new-addon-button-container) > * {
     width: 44px !important;
     height: 44px !important;
-    border-radius: 22px !important;
+    border-radius: calc(22px * var(--m3e-rs)) !important;
     background-color: var(--m3-surface-container-highest) !important;
     transform: none !important;
     transition: border-radius var(--m3e-d-fast) var(--m3e-morph), var(--m3e-color-motion), scale var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
@@ -111,7 +111,7 @@
       border-radius: inherit !important;
     }
     &:hover {
-      border-radius: 14px !important;
+      border-radius: calc(14px * var(--m3e-rs)) !important;
       background-color: color-mix(in srgb, var(--m3-on-surface) 8%, var(--m3-surface-container-highest)) !important;
     }
     &:hover:active {
@@ -136,11 +136,11 @@
 #zen-site-data-settings-list .permission-popup-permission-item {
   min-height: 46px;
   padding: 6px 12px 6px 6px !important;
-  border-radius: 16px !important;
+  border-radius: calc(16px * var(--m3e-rs)) !important;
   background: var(--m3e-row) !important;
   transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
   &:hover {
-    border-radius: 21px !important;
+    border-radius: calc(21px * var(--m3e-rs)) !important;
     background: var(--m3-secondary-container) !important;
     color: var(--m3-on-secondary-container) !important;
   }
@@ -151,7 +151,7 @@
     min-width: 30px !important;
     padding: 7px !important;
     margin-inline-end: 10px !important;
-    border-radius: 50% !important;
+    border-radius: var(--m3e-r-circle) !important;
     background: color-mix(in srgb, currentColor 10%, transparent) !important;
   }
   & .permission-popup-permission-label {
@@ -185,7 +185,7 @@
       background: none !important;
     }
     justify-content: center !important;
-    border-radius: 21px !important;
+    border-radius: calc(21px * var(--m3e-rs)) !important;
     background: var(--m3-surface-container-highest) !important;
     transition: var(--m3e-shape-motion), var(--m3e-color-motion), scale var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
     &:hover {

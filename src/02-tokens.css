@@ -20,14 +20,20 @@
 
 :root {
   /* Shape scale (shell: small 12, normal 17, large 23, verylarge 32). */
-  --m3e-r-xs: 4px;
-  --m3e-r-sm: 12px;
-  --m3e-r-md: 17px;
-  --m3e-r-lg: 23px;
-  --m3e-r-xl: 32px;
-  --m3e-r-full: 999px;        /* static pills only: never animate to or from it */
-  --m3e-r-pill: 22px;         /* animated pills: half of the tallest morphing control */
-  --m3e-r-join: 5px;          /* joins inside a grouped list */
+  /* One factor for every corner (m3e.radius, a variable set by Sine and live by the script).
+     1 is the design; 0 squares everything. Pills and circles stay full from 1 up and
+     flatten with the rest below it. */
+  --m3e-rs: var(--m3e-radius, 1);
+  --m3e-r-xs: calc(4px * var(--m3e-rs));
+  --m3e-r-sm: calc(12px * var(--m3e-rs));
+  --m3e-r-md: calc(17px * var(--m3e-rs));
+  --m3e-r-lg: calc(23px * var(--m3e-rs));
+  --m3e-r-xl: calc(32px * var(--m3e-rs));
+  /* Static pills only: never animate to or from it. */
+  --m3e-r-full: calc(22px * var(--m3e-rs) + max(0, var(--m3e-rs) - 0.99) * 99999px);
+  --m3e-r-circle: calc(50% * min(1, var(--m3e-rs)));
+  --m3e-r-pill: calc(22px * var(--m3e-rs));   /* animated pills: half of the tallest morphing control */
+  --m3e-r-join: calc(5px * var(--m3e-rs));    /* joins inside a grouped list */
 
   /* Motion (shell Appearance.animationCurves). */
   --m3e-spatial-fast: cubic-bezier(0.42, 1.67, 0.21, 0.90);
@@ -82,6 +88,13 @@
   --m3e-page-card: var(--m3-surface-container);
   --m3e-page-field: var(--m3-surface-container-highest);
   --m3e-page-header: var(--m3-surface);
+}
+
+/* Zen draws squarer superellipse corners on Windows (2.3); use the Linux value there. */
+@media (-moz-platform: windows) {
+  :root {
+    --zen-squircle-value: 1.3 !important;
+  }
 }
 
 /* Reduced motion: from the OS, or forced by the mod preference. */
@@ -139,7 +152,7 @@
   /* Page corners: the mod's setting (m3e.page-radius, exposed by Sine as a variable),
      else the ii Dynamic Page Radius mod, else the large radius. Lower it when the window
      manager's own corners are smaller, or the page corner looks larger than the window's. */
-  --zen-webview-border-radius: var(--m3e-page-radius, var(--ii-page-radius, var(--m3e-r-lg))) !important;
+  --zen-webview-border-radius: calc(var(--m3e-page-radius, var(--ii-page-radius, 23px)) * var(--m3e-rs)) !important;
 
   --toolbar-bgcolor: var(--m3e-window) !important;
   --toolbar-color: var(--m3-on-surface) !important;
@@ -194,7 +207,11 @@
   --button-primary-hover-bgcolor: color-mix(in srgb, var(--m3-on-primary) 10%, var(--m3-primary)) !important;
   --button-primary-active-bgcolor: color-mix(in srgb, var(--m3-on-primary) 18%, var(--m3-primary)) !important;
   --button-border-radius: var(--m3e-r-full) !important;
+  --border-radius-xsmall: calc(2px * var(--m3e-rs)) !important;
+  --border-radius-small: var(--m3e-r-xs) !important;
   --border-radius-medium: var(--m3e-r-sm) !important;
+  --border-radius-large: var(--m3e-r-md) !important;
+  --border-radius-circle: var(--m3e-r-full) !important;
   --input-bgcolor: var(--m3e-field) !important;
   --input-border-color: transparent !important;
 }

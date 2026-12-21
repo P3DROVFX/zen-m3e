@@ -19,7 +19,7 @@
   --m3e-ct-pad: 8px;
   --m3e-ct-card: var(--m3e-r-lg);
   /* Concentric with the card: its radius minus its padding. */
-  --m3e-ct-thumb: calc(var(--m3e-ct-card) - var(--m3e-ct-pad));
+  --m3e-ct-thumb: max(0px, var(--m3e-ct-card) - var(--m3e-ct-pad));
   --m3e-ct-badge: 30px;
   font-family: var(--m3e-font) !important;
   font-weight: normal !important;
@@ -80,7 +80,7 @@
   align-items: center;
   width: var(--m3e-ct-badge);
   height: var(--m3e-ct-badge);
-  border-radius: 50%;
+  border-radius: var(--m3e-r-circle);
   background-color: var(--m3e-row);
   transition: var(--m3e-color-motion);
 }

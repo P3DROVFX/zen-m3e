@@ -13,7 +13,7 @@
   --m3e-tab-height: 38px;
   --m3e-tab-gap: 2px;
   --m3e-tab-outer: var(--m3e-r-lg);
-  --m3e-tab-pill: 19px;
+  --m3e-tab-pill: calc(19px * var(--m3e-rs));
   --tab-block-margin: 0px !important;
 }
 
@@ -87,7 +87,7 @@
   }
 
   & .tab-icon-image {
-    border-radius: 4px;
+    border-radius: calc(4px * var(--m3e-rs));
   }
 
   & .zen-tab-sublabel {
@@ -151,10 +151,10 @@ zen-folder > .tab-group-container > .tabbrowser-tab:nth-last-child(1 of .tabbrow
 
 /* Close / reset: a circle tinted with the row's content colour. */
 .tabbrowser-tab :is(.tab-close-button, .tab-reset-button) {
-  border-radius: 12px !important;
+  border-radius: calc(12px * var(--m3e-rs)) !important;
   transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
   &:hover {
-    border-radius: 7px !important;
+    border-radius: calc(7px * var(--m3e-rs)) !important;
     background-color: color-mix(in srgb, currentColor var(--m3e-tint-hover), transparent) !important;
   }
   &:hover:active {
@@ -397,7 +397,7 @@ zen-folder {
       box-sizing: border-box;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
+      border-radius: calc(10px * var(--m3e-rs));
       background: var(--m3-tertiary-container);
       color: var(--m3-on-tertiary-container);
       font-size: 11px;
@@ -533,7 +533,7 @@ tab-group {
   padding: 0 12px !important;
   justify-content: center !important;
   gap: 8px;
-  border-radius: 19px !important;
+  border-radius: calc(19px * var(--m3e-rs)) !important;
   outline: 1.5px dashed color-mix(in srgb, var(--m3-outline) 70%, transparent) !important;
   outline-offset: -1.5px !important;
   background: transparent !important;
@@ -591,13 +591,13 @@ tab-group {
     justify-content: center !important;
     align-items: center !important;
     gap: 0;
-    border-radius: 16px !important;
+    border-radius: calc(16px * var(--m3e-rs)) !important;
     background: transparent !important;
     transition: var(--m3e-shape-motion), var(--m3e-color-motion), padding var(--m3e-d) var(--m3e-spatial) !important;
   }
   & toolbarbutton:hover {
     background: var(--toolbarbutton-hover-background) !important;
-    border-radius: 10px !important;
+    border-radius: calc(10px * var(--m3e-rs)) !important;
   }
   & .zen-workspace-icon {
     margin: 0 !important;
@@ -622,7 +622,7 @@ tab-group {
     padding: 0 12px 0 3px !important;
     background: var(--m3-primary-container) !important;
     color: var(--m3-on-primary-container) !important;
-    border-radius: 16px !important;
+    border-radius: calc(16px * var(--m3e-rs)) !important;
 
     &::after {
       max-width: 72px;
@@ -656,6 +656,84 @@ tab-group {
       clip-path: var(--m3e-shape-cookie-12);
     }
   }
+}
+
+/* Many spaces, narrow sidebar: Zen marks the strip [icons-overflow], hides every icon and
+   draws a dot in ::after, which here holds the name. Same idea in the mod's terms: the
+   others shrink to dots that open into their icon on hover; the current one is always its
+   mark, and tells its name on hover. */
+#zen-workspaces-button#zen-workspaces-button[icons-overflow] {
+  gap: 0 !important;
+
+  & toolbarbutton {
+    transition: var(--m3e-shape-motion), var(--m3e-color-motion),
+      min-width var(--m3e-d-fast) var(--m3e-decel), width var(--m3e-d-fast) var(--m3e-decel),
+      padding var(--m3e-d) var(--m3e-spatial) !important;
+  }
+  & toolbarbutton:not([active="true"]) {
+    width: 32px !important;
+
+    &::after {
+      content: "" !important;
+      position: absolute !important;
+      inset: 0 !important;
+      width: 6px !important;
+      height: 6px !important;
+      max-width: none !important;
+      margin: auto !important;
+      border-radius: var(--m3e-r-circle) !important;
+      background: var(--m3-on-surface-variant) !important;
+      filter: none !important;
+      transform: none !important;
+      opacity: 0 !important;
+      transition: opacity var(--m3e-d-effects) var(--m3e-effects) !important;
+    }
+    & .zen-workspace-icon {
+      transition: opacity var(--m3e-d-effects) var(--m3e-effects), transform var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
+    }
+    &:not(:hover, [dragged="true"]) {
+      width: 12px !important;
+      min-width: 12px !important;
+      background: transparent !important;
+      &::after { opacity: 1 !important; }
+      & .zen-workspace-icon { opacity: 0 !important; transform: scale(0) !important; }
+    }
+  }
+  & toolbarbutton[active="true"] {
+    min-width: 32px !important;
+    background: var(--m3-primary-container) !important;
+
+    &::after {
+      position: static !important;
+      width: auto !important;
+      height: auto !important;
+      background: none !important;
+      filter: none !important;
+      transform: none !important;
+    }
+    & .zen-workspace-icon {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    &:not(:hover) {
+      padding: 0 3px !important;
+      &::after {
+        max-width: 0 !important;
+        opacity: 0 !important;
+        margin-inline-start: 0 !important;
+      }
+    }
+  }
+}
+
+/* Windows gives XUL buttons a native face and hover fill; the strip is only a container. */
+#zen-workspaces-button#zen-workspaces-button,
+#zen-workspaces-button#zen-workspaces-button:hover,
+#zen-sidebar-foot-buttons {
+  appearance: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 /* ---------- Library: up to the top bar, next to the compact-mode toggle ---------- */
@@ -740,7 +818,7 @@ tab-group {
     transition: var(--m3e-shape-motion), var(--m3e-color-motion), transform var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
   }
   &:hover > .toolbarbutton-icon {
-    border-radius: 18px !important;
+    border-radius: calc(18px * var(--m3e-rs)) !important;
     background: color-mix(in srgb, var(--m3-on-primary-container) 8%, var(--m3-primary-container)) !important;
   }
   &:hover:active > .toolbarbutton-icon,

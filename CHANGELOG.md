@@ -7,6 +7,10 @@
 - **Glass on browser pages (#3):** with glass and transparent pages both on, `about:` pages show the glass behind tinted cards. Menus, dialogs and headers with content scrolling under them stay opaque.
 - **Selected text (#3):** solid primary in the browser and its pages, and a primary tint on websites. A site's own selection colour wins, and websites can't read the palette's variables.
 - These page styles live in the new `content.css` and need the mod's script (`sine.allow-unsafe-js`). Copy installs need to run the installer again.
+- **Palettes:** a picker with 51 ready-made palettes (Catppuccin, Gruvbox, Nord, Dracula, Tokyo Night…), light/dark and corners. Open it from the app menu (*Palettes and corners*) or the mod's settings. Add your own from a colour, a JSON file or the clipboard; they live in `chrome/m3e-palettes` in the profile and survive updates. *Automatic* keeps following matugen or the shell. Needs the script.
+- **Corner radius of every component:** `m3e.radius` scales every corner from square to 150%, in the browser and its `about:` pages. The default looks as before. The page's own radius setting is multiplied by it.
+- **Spaces:** with many spaces in a narrow sidebar, the others shrink to dots that open into their icon on hover, and the current one keeps its mark. The strip no longer accepts a native background.
+- **Album art:** cards also match by site icon and update when a site sends its artwork late. On Windows, art was usually missing because Sine doesn't run local mods' scripts by default: `install.ps1` now says so, and `-EnableScript` turns them on.
 
 ## 1.3.1 — 2026-12-18
 

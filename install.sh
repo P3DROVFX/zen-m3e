@@ -316,7 +316,7 @@ if [[ $mode == symlink ]]; then
     ln -s "$REPO" "$target"
 else
     mkdir -p "$target"
-    cp -r "$REPO"/{theme.json,preferences.json,chrome.css,content.css,m3e.uc.js,README.md,matugen} "$target"/
+    cp -r "$REPO"/{theme.json,preferences.json,chrome.css,content.css,palettes.json,m3e.uc.js,README.md,matugen} "$target"/
 fi
 edit_mods_json add
 

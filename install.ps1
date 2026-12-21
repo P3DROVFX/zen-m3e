@@ -5,6 +5,10 @@ Install or refresh M3 Expressive in a closed Zen profile with Sine.
 .EXAMPLE
 .\install.ps1 -ProfilePath "$env:APPDATA\zen\Profiles\example" -Source '#8c4a00'
 .EXAMPLE
+.\install.ps1 -EnableScript
+Also turns on Sine's sine.allow-unsafe-js, which the palette picker, album art and folder
+previews need. It lets the scripts of ALL local Sine mods run, with full browser access.
+.EXAMPLE
 .\install.ps1 -Uninstall
 #>
 [CmdletBinding()]
@@ -12,6 +16,7 @@ param(
     [Alias('Profile')][string]$ProfilePath,
     [string]$Source,
     [switch]$NoFontDownload,
+    [switch]$EnableScript,
     [switch]$Uninstall
 )
 $ErrorActionPreference = 'Stop'
@@ -153,7 +158,7 @@ try {
     if (!$Uninstall) {
         $fonts = Join-Path $stage 'fonts'
         [void][IO.Directory]::CreateDirectory($fonts)
-        foreach ($name in 'theme.json','chrome.css','content.css','m3e.uc.js','README.md','LICENSE','NOTICE','matugen') {
+        foreach ($name in 'theme.json','chrome.css','content.css','palettes.json','m3e.uc.js','README.md','LICENSE','NOTICE','matugen') {
             Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination $stage -Recurse
         }
         $prefs = Read-JsonFile (Join-Path $PSScriptRoot 'preferences.json')
@@ -164,7 +169,7 @@ try {
                     $pref.defaultValue = 'system'
                     $pref.options[0].label = 'Follow the generated palette'
                 }
-                'm3e.page-radius' { $pref.label = 'Page corner radius' }
+                'm3e.page-radius' { $pref.label = 'Page corner radius, multiplied by the setting above' }
                 'm3e.translucent' { $pref.label = 'Show the Windows 11 backdrop (choose Mica, Mica Alt or Acrylic in Zen Appearance)' }
                 'm3e.translucent-popups' { $pref.label = 'Translucent menus when native popup backdrops are available' }
             }
@@ -198,5 +203,21 @@ try {
     if (![IO.Directory]::GetFileSystemEntries($backup).Length) { [IO.Directory]::Delete($backup) }
 }
 if ($Uninstall) { Write-Host "Removed $id from $ProfilePath" }
-else { Write-Host "Installed $id in $ProfilePath. Open Settings > Sine > M3 Expressive." }
+else {
+    Write-Host "Installed $id in $ProfilePath. Open Settings > Sine > M3 Expressive."
+    # Sine only runs the scripts of local mods, like this one, with this preference on.
+    $prefs = Join-Path $ProfilePath 'prefs.js'
+    $scriptOn = $false
+    foreach ($file in $prefs, (Join-Path $ProfilePath 'user.js')) {
+        if (![IO.File]::Exists($file)) { continue }
+        $found = [regex]::Matches([IO.File]::ReadAllText($file), '(?m)^\s*user_pref\("sine\.allow-unsafe-js",\s*(true|false)\);')
+        if ($found.Count) { $scriptOn = $found[$found.Count - 1].Groups[1].Value -eq 'true' }
+    }
+    if (!$scriptOn -and $EnableScript) {
+        [IO.File]::AppendAllText($prefs, "`nuser_pref(`"sine.allow-unsafe-js`", true);`n", $utf8)
+        Write-Host 'Scripts of all local Sine mods are now allowed (sine.allow-unsafe-js).'
+    } elseif (!$scriptOn) {
+        Write-Warning 'The mod script is off: no palette picker, album art or folder previews. Run again with -EnableScript to allow the scripts of ALL local Sine mods.'
+    }
+}
 if ([IO.Directory]::Exists($backup)) { Write-Host "Backup: $backup" }

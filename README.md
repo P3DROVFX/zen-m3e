@@ -205,6 +205,23 @@ as `*.bak-zen-m3e`).
   popups (Hyprland: `decoration { blur { popups = true } }`); then tick *Translucent
   menus too*.
 
+## Palettes and corners
+
+App menu → **Palettes and corners** (or its checkbox in the mod's settings). It needs the
+mod's script. Choose one of 51 palettes, light or dark, and the corners of every component.
+*Automatic* goes back to matugen or the shell. Palettes with a single mode set light or
+dark themselves.
+
+Add your own with *Create from colour*, *Import JSON* or *Paste JSON*, or put files in
+`<profile>/chrome/m3e-palettes`. Only `primary` is required; missing roles are generated:
+
+```json
+{ "name": "Mine", "primary": "#8bd5ca", "surface": "#1e2030", "on_surface": "#cad3f5" }
+```
+
+Use `{"name": "Mine", "light": {…}, "dark": {…}}` for both modes. Role names are matugen's
+(snake_case); its `--json hex` output works as it is.
+
 ## Preferences
 
 All in **Settings → Sine → M3 Expressive**.
@@ -212,6 +229,8 @@ All in **Settings → Sine → M3 Expressive**.
 | Preference | |
 |---|---|
 | `m3e.scheme` | light/dark: follow the shell (matugen's mode), the system, or force one |
+| `m3e.palette` | set by the picker: a preset, your own, or empty for automatic |
+| `m3e.radius` | corners of every component, 0 to 1.5 (default 1) |
 | `m3e.colors-path` | another palette file (empty = the mod's `colors.css`) |
 | `m3e.translucent`, `m3e.translucent-strength`, `m3e.translucent-popups` | glass |
 | `zen.urlbar.behavior` | when search floats: on shortcuts and new tabs (Zen's default), always (also when clicking the address bar), or never |
@@ -239,7 +258,7 @@ All in **Settings → Sine → M3 Expressive**.
   bar's last button; its recent-downloads hover stack is off while it's up there. In
   compact mode with a separate top toolbar Zen moves that bar out of the sidebar, so the
   library stays in the sidebar's foot.
-- **Without the script** there is no live reload, page theming (`about:` pages, selected text on websites), folder preview, album art, scroll-edge
+- **Without the script** there is no palette picker, live reload, page theming (`about:` pages, selected text on websites), folder preview, album art, scroll-edge
   fades, hidden scrollbar, popup motion or translations swap button. The floating
   field still opens and expands on input. Its extra headings, dates, clear button
   and exit animation require `m3e.uc.js`.
@@ -260,7 +279,8 @@ src/           the stylesheet, one file per area (tokens, sidebar, urlbar, menus
 src/content/   styles for about: pages
 m3e.uc.js      the optional runtime script
 matugen/       the matugen template
-build.py       src/*.css → chrome.css, src/content/*.css → content.css; generates the palette, shapes and menu icons
+palettes/      the picker's presets (JSON) → palettes.json
+build.py       src/*.css → chrome.css, src/content/*.css → content.css, palettes/ → palettes.json; generates the palette, shapes and menu icons
 tools/logo.py  regenerate the SVG and PNG marks in assets/logo/ with rsvg-convert
 tools/         banner.py (this README's banner), release-banner.py (release announcement cards)
 tests/         Marionette client and screenshot scenes
@@ -281,6 +301,9 @@ technique per place, nothing that loops.
 - **[Transparent Zen](https://github.com/sameerasw/zen-themes/tree/main/TransparentZen)**
   and **Zen Internet** by [sameerasw](https://github.com/sameerasw) — glass builds on the
   same Zen prefs and works hand in hand with Zen Internet's site styles.
+- **ii Quickshell shell** — the palette presets are its default themes, by P3DROVFX and
+  vaguesyntax. They recreate schemes by their own authors, such as Catppuccin, Gruvbox,
+  Nord, Dracula and Rosé Pine.
 - **[matugen](https://github.com/InioX/matugen)** by InioX.
 - **Google Sans Flex** and **Material 3 Expressive** by Google.
 - **[illogical-impulse](https://github.com/end-4/dots-hyprland)** by end-4, the shell

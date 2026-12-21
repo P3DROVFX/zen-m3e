@@ -31,7 +31,7 @@ try {
     $prefs = [IO.File]::ReadAllText((Join-Path $target 'preferences.json')) | ConvertFrom-Json
     Assert-True ($prefs.property -notcontains 'zen.widget.linux.transparency') 'Linux option leaked'
     Assert-True (($prefs | Where-Object property -eq 'm3e.scheme').defaultValue -eq 'system') 'Wrong scheme'
-    foreach ($name in 'm3e.uc.js','chrome.css','content.css','matugen/zen-m3e.css') {
+    foreach ($name in 'm3e.uc.js','chrome.css','content.css','palettes.json','matugen/zen-m3e.css') {
         Assert-True ([IO.File]::Exists((Join-Path $target $name))) "Missing $name"
     }
     $palette = Join-Path $target 'colors.css'
@@ -57,6 +57,11 @@ try {
     Assert-Fails { & $installer -NoFontDownload }
     & $installer -ProfilePath $second -NoFontDownload
     Assert-True ([IO.File]::Exists((Join-Path $second 'chrome/sine-mods/mods.json'))) 'New registry missing'
+    $prefs = Join-Path $first 'prefs.js'
+    Assert-True (![IO.File]::Exists($prefs) -or [IO.File]::ReadAllText($prefs) -notmatch 'allow-unsafe-js') 'Script enabled without asking'
+    & $installer -ProfilePath $first -NoFontDownload -EnableScript
+    & $installer -ProfilePath $first -NoFontDownload -EnableScript
+    Assert-True ([regex]::Matches([IO.File]::ReadAllText($prefs), 'user_pref\("sine\.allow-unsafe-js", true\);').Count -eq 1) 'Script preference wrong'
     & $installer -ProfilePath $first -Uninstall
     $removed = [IO.File]::ReadAllText($registry) | ConvertFrom-Json
     Assert-True ($removed.other.enabled -and !$removed.'m3-expressive' -and ![IO.Directory]::Exists($target)) 'Uninstall failed'

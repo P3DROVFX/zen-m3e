@@ -4,6 +4,12 @@
     "label": "Colour"
   },
   {
+    "type": "checkbox",
+    "property": "m3e.open-designer",
+    "label": "Palettes and corners: click to open the picker (also in the app menu; needs the mod's script)",
+    "defaultValue": false
+  },
+  {
     "type": "dropdown",
     "property": "m3e.scheme",
     "label": "Light / dark",
@@ -74,6 +80,49 @@
   },
   {
     "type": "separator",
+    "label": "Shape"
+  },
+  {
+    "type": "dropdown",
+    "property": "m3e.radius",
+    "processAs": "var",
+    "value": "string",
+    "label": "Corner radius of every component",
+    "defaultValue": "1",
+    "placeholder": false,
+    "options": [
+      {
+        "label": "Square",
+        "value": "0"
+      },
+      {
+        "label": "Very small (25%)",
+        "value": "0.25"
+      },
+      {
+        "label": "Small (50%)",
+        "value": "0.5"
+      },
+      {
+        "label": "Medium (75%)",
+        "value": "0.75"
+      },
+      {
+        "label": "Default (100%)",
+        "value": "1"
+      },
+      {
+        "label": "Large (125%)",
+        "value": "1.25"
+      },
+      {
+        "label": "Very large (150%)",
+        "value": "1.5"
+      }
+    ]
+  },
+  {
+    "type": "separator",
     "label": "Page"
   },
   {
@@ -81,7 +130,7 @@
     "property": "m3e.page-radius",
     "processAs": "var",
     "value": "string",
-    "label": "Page corner radius — keep it at or below your window manager's corner radius minus the gap around the page (Hyprland: decoration:rounding − 8)",
+    "label": "Page corner radius, multiplied by the setting above — keep it at or below your window manager's corner radius minus the gap around the page (Hyprland: decoration:rounding − 8)",
     "defaultValue": "23px",
     "placeholder": false,
     "options": [

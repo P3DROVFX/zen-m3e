@@ -26,14 +26,28 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -Pro
 ```
 
 Files go into `<profile>\chrome\sine-mods\m3-expressive`. Sine's `mods.json` registers
-the copy as a local mod. The installer leaves `prefs.js`, `user.js`, other chrome rules
-and Windows settings alone. Start Zen and open **Settings → Sine → M3 Expressive**.
+the copy as a local mod. The installer leaves `user.js`, other chrome rules and Windows
+settings alone, and `prefs.js` too unless you pass `-EnableScript`. Start Zen and open **Settings → Sine → M3 Expressive**.
 Disable conflicting themes such as SuperPins, MatugenZen and Transparent Zen.
 
-**Optional script.** Live palette reload, folder previews, media artwork and adaptive
-scroll fades use `m3e.uc.js`. Sine's `sine.allow-unsafe-js` preference permits scripts
-from local mods, including other installed mods. Enable it in `about:config` only if
-you trust them, then restart Zen. The CSS also works on its own.
+**Script.** The palette picker, live palette reload, folder previews, album art and
+adaptive scroll fades use `m3e.uc.js`, which is off until you allow it. Sine's `sine.allow-unsafe-js` preference permits scripts
+from local mods, including other installed mods. If you trust them all, set it to `true`
+in `about:config` and restart Zen, or run the installer with `-EnableScript`. The CSS
+also works on its own.
+
+## Colours and corners
+
+With the script on, open the app menu and choose **Palettes and corners**. Pick a palette,
+create one from a colour, or import or paste JSON; choose light or dark; drag *Corners*.
+Everything applies at once. Without the script, **Corner radius of every component** in
+**Sine → M3 Expressive** still works.
+
+Your own palettes are JSON files in `<profile>\chrome\m3e-palettes`; updates don't touch
+them. See [the format](../README.md#palettes-and-corners).
+
+If the sidebar doesn't animate, check **Windows Settings → Accessibility → Visual effects →
+Animation effects**: Zen and this mod follow it.
 
 ## Glass on Windows 11
 

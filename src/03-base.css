@@ -68,7 +68,7 @@
   > .toolbarbutton-icon,
   > .toolbarbutton-badge-stack,
   > .toolbarbutton-text {
-    border-radius: 16px !important;
+    border-radius: calc(16px * var(--m3e-rs)) !important;
     transition:
       var(--m3e-shape-motion),
       var(--m3e-color-motion),
@@ -76,7 +76,7 @@
   }
 
   &:not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, .toolbarbutton-text) {
-    border-radius: 10px !important;
+    border-radius: calc(10px * var(--m3e-rs)) !important;
     background-color: var(--toolbarbutton-hover-background) !important;
   }
 

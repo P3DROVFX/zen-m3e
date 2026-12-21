@@ -6,7 +6,7 @@
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
-    border-radius: 20px !important;
+    border-radius: calc(20px * var(--m3e-rs)) !important;
     transition: var(--m3e-color-motion), var(--m3e-shape-motion) !important;
   }
   &:hover > .urlbar-background {
@@ -94,7 +94,7 @@
   min-width: 0 !important;
   width: min(640px, 100vw - 24px) !important;
   /* Half the collapsed height keeps the ends round as the sheet grows. */
-  border-radius: calc(var(--urlbar-height) / 2 + 8px) !important;
+  border-radius: calc((var(--urlbar-height) / 2 + 8px) * var(--m3e-rs)) !important;
   corner-shape: round !important;
   background: var(--m3-surface) !important;
   color: var(--m3-on-surface) !important;
@@ -189,7 +189,7 @@
     appearance: none;
     background: transparent;
     border: none;
-    border-radius: 50%;
+    border-radius: var(--m3e-r-circle);
     color: inherit;
     cursor: pointer;
     &::before {
@@ -337,7 +337,7 @@
           margin: 0 !important;
           padding: 0 !important;
           background: transparent !important;
-          border-radius: 4px !important;
+          border-radius: calc(4px * var(--m3e-rs)) !important;
           object-fit: contain;
           fill: currentColor !important;
         }
@@ -389,7 +389,7 @@
       &[selected][m3e-enter]::after {
         content: attr(m3e-enter);
         padding: 2px 8px;
-        border-radius: 6px;
+        border-radius: calc(6px * var(--m3e-rs));
         background: var(--m3-surface);
         color: var(--m3-on-surface);
         font-size: 12px;
@@ -415,12 +415,12 @@
   transition: var(--m3e-color-motion), var(--m3e-shape-motion) !important;
   &:empty {
     background-size: 20px !important;
-    border-radius: 17px !important;
+    border-radius: calc(17px * var(--m3e-rs)) !important;
   }
   &:is(:hover, [selected], [aria-expanded="true"]) {
     color: var(--m3-on-primary) !important;
     background-color: var(--m3-primary) !important;
-    border-radius: 12px !important;
+    border-radius: calc(12px * var(--m3e-rs)) !important;
   }
 }
 
@@ -429,7 +429,7 @@
 #urlbar .urlbarView-result-menu {
   padding: 6px !important;
   border: none !important;
-  border-radius: 24px !important;
+  border-radius: calc(24px * var(--m3e-rs)) !important;
   box-shadow: none !important;
   background: var(--m3-surface-container) !important;
   color: var(--m3-on-surface) !important;
@@ -454,12 +454,12 @@
     transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
 
     & + & { margin-block-start: 3px !important; }
-    &:first-child { border-start-start-radius: 18px !important; border-start-end-radius: 18px !important; }
-    &:last-child { border-end-start-radius: 18px !important; border-end-end-radius: 18px !important; }
+    &:first-child { border-start-start-radius: calc(18px * var(--m3e-rs)) !important; border-start-end-radius: calc(18px * var(--m3e-rs)) !important; }
+    &:last-child { border-end-start-radius: calc(18px * var(--m3e-rs)) !important; border-end-end-radius: calc(18px * var(--m3e-rs)) !important; }
     &:is(:hover, :focus-within) {
       background: var(--m3-primary-container) !important;
       color: var(--m3-on-primary-container) !important;
-      border-radius: 20px !important;
+      border-radius: calc(20px * var(--m3e-rs)) !important;
     }
     &[data-command="dismiss"] { --panel-item-icon: url("chrome://global/skin/icons/minus.svg") !important; }
     &[data-l10n-id^="urlbar-result-menu-remove-from-history"] { --panel-item-icon: url("chrome://global/skin/icons/delete.svg") !important; }
@@ -482,12 +482,12 @@
 #urlbar .searchbar-engine-one-off-item {
   min-width: 40px !important;
   height: 32px !important;
-  border-radius: 16px !important;
+  border-radius: calc(16px * var(--m3e-rs)) !important;
   background: var(--m3e-field) !important;
   margin-inline-end: 4px !important;
   transition: var(--m3e-color-motion), var(--m3e-shape-motion) !important;
   &:hover {
-    border-radius: 10px !important;
+    border-radius: calc(10px * var(--m3e-rs)) !important;
     background: color-mix(in srgb, var(--m3-on-surface) 10%, var(--m3-surface-container-highest)) !important;
   }
   &[selected] {

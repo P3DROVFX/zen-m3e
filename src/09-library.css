@@ -69,7 +69,7 @@ zen-library {
     font-variation-settings var(--m3e-d) var(--m3e-spatial);
 
   &::before {
-    border-radius: 20px !important;
+    border-radius: calc(20px * var(--m3e-rs)) !important;
     transition:
       background-color var(--m3e-d-effects) var(--m3e-effects),
       transform var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
@@ -137,7 +137,7 @@ zen-library[customizing] .zen-library-tab {
   outline-style: dashed !important;
   outline-width: 1.5px !important;
   outline-offset: -1.5px !important;
-  border-radius: 20px !important;
+  border-radius: calc(20px * var(--m3e-rs)) !important;
 }
 .zen-library-tab-toggle {
   top: -1px !important;
@@ -159,7 +159,7 @@ zen-library[customizing] .zen-library-tab {
   -moz-window-dragging: no-drag;
   & > .toolbarbutton-icon {
     padding: 12px !important;              /* 16 + 24: a 40 px circle */
-    border-radius: 20px !important;
+    border-radius: calc(20px * var(--m3e-rs)) !important;
   }
   &:hover > .toolbarbutton-icon {
     border-radius: var(--m3e-r-sm) !important;
@@ -199,7 +199,7 @@ zen-library[customizing] .zen-library-tab {
 /* ---------- Search and filters ---------- */
 .zen-library-search-box {
   height: 40px !important;
-  border-radius: 20px !important;
+  border-radius: calc(20px * var(--m3e-rs)) !important;
   padding-inline: 14px !important;
   & input {
     font-variation-settings: var(--m3e-type-label) !important;
@@ -207,7 +207,7 @@ zen-library[customizing] .zen-library-tab {
 }
 .zen-library-filter-button {
   height: 40px !important;
-  border-radius: 20px !important;
+  border-radius: calc(20px * var(--m3e-rs)) !important;
   background: var(--m3-secondary-container) !important;
   color: var(--m3-on-secondary-container) !important;
   font-variation-settings: var(--m3e-type-strong) !important;
@@ -221,7 +221,7 @@ zen-library[customizing] .zen-library-tab {
   font-variation-settings: var(--m3e-type-display) !important;
 }
 .zen-library-filter-done {
-  border-radius: 18px !important;
+  border-radius: calc(18px * var(--m3e-rs)) !important;
   background: var(--m3-primary) !important;
   color: var(--m3-on-primary) !important;
   font-variation-settings: var(--m3e-type-strong) !important;
@@ -235,7 +235,7 @@ zen-library[customizing] .zen-library-tab {
   opacity: 1 !important;
 }
 .zen-library-filter-chip {
-  border-radius: 18px !important;
+  border-radius: calc(18px * var(--m3e-rs)) !important;
   background: transparent !important;
   outline: 1.5px dashed color-mix(in srgb, var(--m3-outline) 70%, transparent);
   outline-offset: -1.5px;
@@ -276,7 +276,7 @@ zen-library[customizing] .zen-library-tab {
   transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
   &:hover {
     background: var(--m3-surface-container-high) !important;
-    border-radius: 24px !important;
+    border-radius: calc(24px * var(--m3e-rs)) !important;
   }
   &:hover:active {
     background: var(--m3-secondary-container) !important;
@@ -336,17 +336,17 @@ zen-library[customizing] .zen-library-tab {
   border-radius: var(--m3e-r-md) !important;
 }
 .zen-library-media-opt-in-button {
-  border-radius: 20px !important;
+  border-radius: calc(20px * var(--m3e-rs)) !important;
   background: var(--m3-primary) !important;
   color: var(--m3-on-primary) !important;
 }
 
 /* ---------- Footer icon buttons ---------- */
 #zen-library-footer .toolbarbutton-1 > .toolbarbutton-icon {
-  border-radius: 16px !important;
+  border-radius: calc(16px * var(--m3e-rs)) !important;
   transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
 }
 #zen-library-footer .toolbarbutton-1:hover > .toolbarbutton-icon {
-  border-radius: 10px !important;
+  border-radius: calc(10px * var(--m3e-rs)) !important;
   background-color: var(--toolbarbutton-hover-background) !important;
 }

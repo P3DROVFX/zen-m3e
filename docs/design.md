@@ -19,6 +19,9 @@ How the ii shell's Material 3 Expressive guide maps onto Zen. Read the shell's
 
 Nothing outside the tokens file hard-codes a colour, radius or duration.
 
+Every corner is multiplied by `--m3e-rs` (`m3e.radius`, default 1). Use the `--m3e-r-*`
+tokens, or `calc(Npx * var(--m3e-rs))` for a one-off; `--m3e-r-circle` instead of 50%.
+
 ## One technique, one place
 
 The guide asks not to repeat a technique. Where each one lives:

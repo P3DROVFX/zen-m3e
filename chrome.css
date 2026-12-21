@@ -404,14 +404,20 @@
 
 :root {
   /* Shape scale (shell: small 12, normal 17, large 23, verylarge 32). */
-  --m3e-r-xs: 4px;
-  --m3e-r-sm: 12px;
-  --m3e-r-md: 17px;
-  --m3e-r-lg: 23px;
-  --m3e-r-xl: 32px;
-  --m3e-r-full: 999px;        /* static pills only: never animate to or from it */
-  --m3e-r-pill: 22px;         /* animated pills: half of the tallest morphing control */
-  --m3e-r-join: 5px;          /* joins inside a grouped list */
+  /* One factor for every corner (m3e.radius, a variable set by Sine and live by the script).
+     1 is the design; 0 squares everything. Pills and circles stay full from 1 up and
+     flatten with the rest below it. */
+  --m3e-rs: var(--m3e-radius, 1);
+  --m3e-r-xs: calc(4px * var(--m3e-rs));
+  --m3e-r-sm: calc(12px * var(--m3e-rs));
+  --m3e-r-md: calc(17px * var(--m3e-rs));
+  --m3e-r-lg: calc(23px * var(--m3e-rs));
+  --m3e-r-xl: calc(32px * var(--m3e-rs));
+  /* Static pills only: never animate to or from it. */
+  --m3e-r-full: calc(22px * var(--m3e-rs) + max(0, var(--m3e-rs) - 0.99) * 99999px);
+  --m3e-r-circle: calc(50% * min(1, var(--m3e-rs)));
+  --m3e-r-pill: calc(22px * var(--m3e-rs));   /* animated pills: half of the tallest morphing control */
+  --m3e-r-join: calc(5px * var(--m3e-rs));    /* joins inside a grouped list */
 
   /* Motion (shell Appearance.animationCurves). */
   --m3e-spatial-fast: cubic-bezier(0.42, 1.67, 0.21, 0.90);
@@ -466,6 +472,13 @@
   --m3e-page-card: var(--m3-surface-container);
   --m3e-page-field: var(--m3-surface-container-highest);
   --m3e-page-header: var(--m3-surface);
+}
+
+/* Zen draws squarer superellipse corners on Windows (2.3); use the Linux value there. */
+@media (-moz-platform: windows) {
+  :root {
+    --zen-squircle-value: 1.3 !important;
+  }
 }
 
 /* Reduced motion: from the OS, or forced by the mod preference. */
@@ -523,7 +536,7 @@
   /* Page corners: the mod's setting (m3e.page-radius, exposed by Sine as a variable),
      else the ii Dynamic Page Radius mod, else the large radius. Lower it when the window
      manager's own corners are smaller, or the page corner looks larger than the window's. */
-  --zen-webview-border-radius: var(--m3e-page-radius, var(--ii-page-radius, var(--m3e-r-lg))) !important;
+  --zen-webview-border-radius: calc(var(--m3e-page-radius, var(--ii-page-radius, 23px)) * var(--m3e-rs)) !important;
 
   --toolbar-bgcolor: var(--m3e-window) !important;
   --toolbar-color: var(--m3-on-surface) !important;
@@ -578,7 +591,11 @@
   --button-primary-hover-bgcolor: color-mix(in srgb, var(--m3-on-primary) 10%, var(--m3-primary)) !important;
   --button-primary-active-bgcolor: color-mix(in srgb, var(--m3-on-primary) 18%, var(--m3-primary)) !important;
   --button-border-radius: var(--m3e-r-full) !important;
+  --border-radius-xsmall: calc(2px * var(--m3e-rs)) !important;
+  --border-radius-small: var(--m3e-r-xs) !important;
   --border-radius-medium: var(--m3e-r-sm) !important;
+  --border-radius-large: var(--m3e-r-md) !important;
+  --border-radius-circle: var(--m3e-r-full) !important;
   --input-bgcolor: var(--m3e-field) !important;
   --input-border-color: transparent !important;
 }
@@ -659,7 +676,7 @@
   > .toolbarbutton-icon,
   > .toolbarbutton-badge-stack,
   > .toolbarbutton-text {
-    border-radius: 16px !important;
+    border-radius: calc(16px * var(--m3e-rs)) !important;
     transition:
       var(--m3e-shape-motion),
       var(--m3e-color-motion),
@@ -667,7 +684,7 @@
   }
 
   &:not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, .toolbarbutton-text) {
-    border-radius: 10px !important;
+    border-radius: calc(10px * var(--m3e-rs)) !important;
     background-color: var(--toolbarbutton-hover-background) !important;
   }
 
@@ -791,7 +808,7 @@ findbar,
   --m3e-tab-height: 38px;
   --m3e-tab-gap: 2px;
   --m3e-tab-outer: var(--m3e-r-lg);
-  --m3e-tab-pill: 19px;
+  --m3e-tab-pill: calc(19px * var(--m3e-rs));
   --tab-block-margin: 0px !important;
 }
 
@@ -865,7 +882,7 @@ findbar,
   }
 
   & .tab-icon-image {
-    border-radius: 4px;
+    border-radius: calc(4px * var(--m3e-rs));
   }
 
   & .zen-tab-sublabel {
@@ -929,10 +946,10 @@ zen-folder > .tab-group-container > .tabbrowser-tab:nth-last-child(1 of .tabbrow
 
 /* Close / reset: a circle tinted with the row's content colour. */
 .tabbrowser-tab :is(.tab-close-button, .tab-reset-button) {
-  border-radius: 12px !important;
+  border-radius: calc(12px * var(--m3e-rs)) !important;
   transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
   &:hover {
-    border-radius: 7px !important;
+    border-radius: calc(7px * var(--m3e-rs)) !important;
     background-color: color-mix(in srgb, currentColor var(--m3e-tint-hover), transparent) !important;
   }
   &:hover:active {
@@ -1175,7 +1192,7 @@ zen-folder {
       box-sizing: border-box;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
+      border-radius: calc(10px * var(--m3e-rs));
       background: var(--m3-tertiary-container);
       color: var(--m3-on-tertiary-container);
       font-size: 11px;
@@ -1311,7 +1328,7 @@ tab-group {
   padding: 0 12px !important;
   justify-content: center !important;
   gap: 8px;
-  border-radius: 19px !important;
+  border-radius: calc(19px * var(--m3e-rs)) !important;
   outline: 1.5px dashed color-mix(in srgb, var(--m3-outline) 70%, transparent) !important;
   outline-offset: -1.5px !important;
   background: transparent !important;
@@ -1369,13 +1386,13 @@ tab-group {
     justify-content: center !important;
     align-items: center !important;
     gap: 0;
-    border-radius: 16px !important;
+    border-radius: calc(16px * var(--m3e-rs)) !important;
     background: transparent !important;
     transition: var(--m3e-shape-motion), var(--m3e-color-motion), padding var(--m3e-d) var(--m3e-spatial) !important;
   }
   & toolbarbutton:hover {
     background: var(--toolbarbutton-hover-background) !important;
-    border-radius: 10px !important;
+    border-radius: calc(10px * var(--m3e-rs)) !important;
   }
   & .zen-workspace-icon {
     margin: 0 !important;
@@ -1400,7 +1417,7 @@ tab-group {
     padding: 0 12px 0 3px !important;
     background: var(--m3-primary-container) !important;
     color: var(--m3-on-primary-container) !important;
-    border-radius: 16px !important;
+    border-radius: calc(16px * var(--m3e-rs)) !important;
 
     &::after {
       max-width: 72px;
@@ -1434,6 +1451,84 @@ tab-group {
       clip-path: var(--m3e-shape-cookie-12);
     }
   }
+}
+
+/* Many spaces, narrow sidebar: Zen marks the strip [icons-overflow], hides every icon and
+   draws a dot in ::after, which here holds the name. Same idea in the mod's terms: the
+   others shrink to dots that open into their icon on hover; the current one is always its
+   mark, and tells its name on hover. */
+#zen-workspaces-button#zen-workspaces-button[icons-overflow] {
+  gap: 0 !important;
+
+  & toolbarbutton {
+    transition: var(--m3e-shape-motion), var(--m3e-color-motion),
+      min-width var(--m3e-d-fast) var(--m3e-decel), width var(--m3e-d-fast) var(--m3e-decel),
+      padding var(--m3e-d) var(--m3e-spatial) !important;
+  }
+  & toolbarbutton:not([active="true"]) {
+    width: 32px !important;
+
+    &::after {
+      content: "" !important;
+      position: absolute !important;
+      inset: 0 !important;
+      width: 6px !important;
+      height: 6px !important;
+      max-width: none !important;
+      margin: auto !important;
+      border-radius: var(--m3e-r-circle) !important;
+      background: var(--m3-on-surface-variant) !important;
+      filter: none !important;
+      transform: none !important;
+      opacity: 0 !important;
+      transition: opacity var(--m3e-d-effects) var(--m3e-effects) !important;
+    }
+    & .zen-workspace-icon {
+      transition: opacity var(--m3e-d-effects) var(--m3e-effects), transform var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
+    }
+    &:not(:hover, [dragged="true"]) {
+      width: 12px !important;
+      min-width: 12px !important;
+      background: transparent !important;
+      &::after { opacity: 1 !important; }
+      & .zen-workspace-icon { opacity: 0 !important; transform: scale(0) !important; }
+    }
+  }
+  & toolbarbutton[active="true"] {
+    min-width: 32px !important;
+    background: var(--m3-primary-container) !important;
+
+    &::after {
+      position: static !important;
+      width: auto !important;
+      height: auto !important;
+      background: none !important;
+      filter: none !important;
+      transform: none !important;
+    }
+    & .zen-workspace-icon {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    &:not(:hover) {
+      padding: 0 3px !important;
+      &::after {
+        max-width: 0 !important;
+        opacity: 0 !important;
+        margin-inline-start: 0 !important;
+      }
+    }
+  }
+}
+
+/* Windows gives XUL buttons a native face and hover fill; the strip is only a container. */
+#zen-workspaces-button#zen-workspaces-button,
+#zen-workspaces-button#zen-workspaces-button:hover,
+#zen-sidebar-foot-buttons {
+  appearance: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 /* ---------- Library: up to the top bar, next to the compact-mode toggle ---------- */
@@ -1518,7 +1613,7 @@ tab-group {
     transition: var(--m3e-shape-motion), var(--m3e-color-motion), transform var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
   }
   &:hover > .toolbarbutton-icon {
-    border-radius: 18px !important;
+    border-radius: calc(18px * var(--m3e-rs)) !important;
     background: color-mix(in srgb, var(--m3-on-primary-container) 8%, var(--m3-primary-container)) !important;
   }
   &:hover:active > .toolbarbutton-icon,
@@ -1552,7 +1647,7 @@ tab-group {
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
-    border-radius: 20px !important;
+    border-radius: calc(20px * var(--m3e-rs)) !important;
     transition: var(--m3e-color-motion), var(--m3e-shape-motion) !important;
   }
   &:hover > .urlbar-background {
@@ -1640,7 +1735,7 @@ tab-group {
   min-width: 0 !important;
   width: min(640px, 100vw - 24px) !important;
   /* Half the collapsed height keeps the ends round as the sheet grows. */
-  border-radius: calc(var(--urlbar-height) / 2 + 8px) !important;
+  border-radius: calc((var(--urlbar-height) / 2 + 8px) * var(--m3e-rs)) !important;
   corner-shape: round !important;
   background: var(--m3-surface) !important;
   color: var(--m3-on-surface) !important;
@@ -1735,7 +1830,7 @@ tab-group {
     appearance: none;
     background: transparent;
     border: none;
-    border-radius: 50%;
+    border-radius: var(--m3e-r-circle);
     color: inherit;
     cursor: pointer;
     &::before {
@@ -1883,7 +1978,7 @@ tab-group {
           margin: 0 !important;
           padding: 0 !important;
           background: transparent !important;
-          border-radius: 4px !important;
+          border-radius: calc(4px * var(--m3e-rs)) !important;
           object-fit: contain;
           fill: currentColor !important;
         }
@@ -1935,7 +2030,7 @@ tab-group {
       &[selected][m3e-enter]::after {
         content: attr(m3e-enter);
         padding: 2px 8px;
-        border-radius: 6px;
+        border-radius: calc(6px * var(--m3e-rs));
         background: var(--m3-surface);
         color: var(--m3-on-surface);
         font-size: 12px;
@@ -1961,12 +2056,12 @@ tab-group {
   transition: var(--m3e-color-motion), var(--m3e-shape-motion) !important;
   &:empty {
     background-size: 20px !important;
-    border-radius: 17px !important;
+    border-radius: calc(17px * var(--m3e-rs)) !important;
   }
   &:is(:hover, [selected], [aria-expanded="true"]) {
     color: var(--m3-on-primary) !important;
     background-color: var(--m3-primary) !important;
-    border-radius: 12px !important;
+    border-radius: calc(12px * var(--m3e-rs)) !important;
   }
 }
 
@@ -1975,7 +2070,7 @@ tab-group {
 #urlbar .urlbarView-result-menu {
   padding: 6px !important;
   border: none !important;
-  border-radius: 24px !important;
+  border-radius: calc(24px * var(--m3e-rs)) !important;
   box-shadow: none !important;
   background: var(--m3-surface-container) !important;
   color: var(--m3-on-surface) !important;
@@ -2000,12 +2095,12 @@ tab-group {
     transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
 
     & + & { margin-block-start: 3px !important; }
-    &:first-child { border-start-start-radius: 18px !important; border-start-end-radius: 18px !important; }
-    &:last-child { border-end-start-radius: 18px !important; border-end-end-radius: 18px !important; }
+    &:first-child { border-start-start-radius: calc(18px * var(--m3e-rs)) !important; border-start-end-radius: calc(18px * var(--m3e-rs)) !important; }
+    &:last-child { border-end-start-radius: calc(18px * var(--m3e-rs)) !important; border-end-end-radius: calc(18px * var(--m3e-rs)) !important; }
     &:is(:hover, :focus-within) {
       background: var(--m3-primary-container) !important;
       color: var(--m3-on-primary-container) !important;
-      border-radius: 20px !important;
+      border-radius: calc(20px * var(--m3e-rs)) !important;
     }
     &[data-command="dismiss"] { --panel-item-icon: url("chrome://global/skin/icons/minus.svg") !important; }
     &[data-l10n-id^="urlbar-result-menu-remove-from-history"] { --panel-item-icon: url("chrome://global/skin/icons/delete.svg") !important; }
@@ -2028,12 +2123,12 @@ tab-group {
 #urlbar .searchbar-engine-one-off-item {
   min-width: 40px !important;
   height: 32px !important;
-  border-radius: 16px !important;
+  border-radius: calc(16px * var(--m3e-rs)) !important;
   background: var(--m3e-field) !important;
   margin-inline-end: 4px !important;
   transition: var(--m3e-color-motion), var(--m3e-shape-motion) !important;
   &:hover {
-    border-radius: 10px !important;
+    border-radius: calc(10px * var(--m3e-rs)) !important;
     background: color-mix(in srgb, var(--m3-on-surface) 10%, var(--m3-surface-container-highest)) !important;
   }
   &[selected] {
@@ -2071,11 +2166,11 @@ panel:not([type="arrow"]) {
   --panel-background-color: var(--m3e-popup) !important;
   --panel-text-color: var(--m3-on-surface) !important;
   --panel-border-color: transparent !important;
-  --panel-border-radius: 26px !important;
+  --panel-border-radius: calc(26px * var(--m3e-rs)) !important;
   --panel-padding: 8px !important;
   --panel-box-shadow: none !important;
   --panel-box-shadow-margin: 0px !important;
-  --menuitem-border-radius: 16px !important;
+  --menuitem-border-radius: calc(16px * var(--m3e-rs)) !important;
   --menuitem-padding-block: 0 !important;
   --menuitem-padding-inline: 14px !important;
   --menuitem-margin: 0 !important;
@@ -2096,7 +2191,7 @@ menupopup > :is(menuitem, menu) {
   padding: 0 14px 0 6px !important;
   gap: 10px;
   background: var(--m3e-row) !important;
-  border-radius: 16px !important;
+  border-radius: calc(16px * var(--m3e-rs)) !important;
   font-size: 13px !important;
   font-variation-settings: var(--m3e-type-label) !important;
   transition: var(--m3e-shape-motion), var(--m3e-color-motion), font-variation-settings var(--m3e-d) var(--m3e-spatial) !important;
@@ -2108,7 +2203,7 @@ menupopup > :is(menuitem, menu) {
     color: var(--m3-on-secondary-container) !important;
     --menuitem-icon-fill: var(--m3-on-secondary-container) !important;
     --m3e-icon-bg: color-mix(in srgb, var(--m3-on-secondary-container) 12%, transparent) !important;
-    border-radius: 21px !important;
+    border-radius: calc(21px * var(--m3e-rs)) !important;
     font-variation-settings: var(--m3e-type-strong) !important;
   }
 
@@ -2121,7 +2216,7 @@ menupopup > :is(menuitem, menu) {
     background-color: var(--m3-tertiary-container) !important;
     color: var(--m3-on-tertiary-container) !important;
     --menuitem-icon-fill: var(--m3-on-tertiary-container) !important;
-    border-radius: 21px !important;
+    border-radius: calc(21px * var(--m3e-rs)) !important;
   }
 
   /* The label's width is measured at its resting weight, never the heavier active one:
@@ -2208,7 +2303,7 @@ menupopup > menuitem:is([type="checkbox"], [type="radio"]) > .menu-icon {
   margin: 6px !important;
   padding: 1px !important;
   border: 2px solid var(--m3-on-surface-variant) !important;
-  border-radius: 4px !important;
+  border-radius: calc(4px * var(--m3e-rs)) !important;
   background: transparent !important;
   content: none !important;
   visibility: visible !important;
@@ -2223,10 +2318,10 @@ menupopup > menuitem[type="checkbox"][checked="true"] > .menu-icon {
   content: url("chrome://global/skin/icons/check.svg") !important;
   border-color: var(--m3-primary) !important;
   background: var(--m3-primary) !important;
-  border-radius: 6px !important;
+  border-radius: calc(6px * var(--m3e-rs)) !important;
 }
 menupopup > menuitem[type="radio"] > .menu-icon {
-  border-radius: 9px !important;
+  border-radius: calc(9px * var(--m3e-rs)) !important;
 }
 menupopup > menuitem[type="radio"][checked="true"] > .menu-icon {
   border-color: var(--m3-primary) !important;
@@ -2278,7 +2373,7 @@ menupopup > .recent-chats-header {
     padding: 0 !important;
     justify-content: center;
     background: var(--m3e-row) !important;
-    border-radius: 20px !important;
+    border-radius: calc(20px * var(--m3e-rs)) !important;
     & > .menu-icon {
       background: transparent !important;
       padding: 0 !important;
@@ -2320,7 +2415,7 @@ panel[type="arrow"] {
   --panel-background-color: var(--m3e-popup) !important;
   --panel-text-color: var(--m3-on-surface) !important;
   --panel-border-color: transparent !important;
-  --panel-border-radius: 28px !important;
+  --panel-border-radius: calc(28px * var(--m3e-rs)) !important;
   --panel-padding: 8px !important;
   --panel-box-shadow: none !important;
   --arrowpanel-menuitem-margin: 0 !important;
@@ -2338,7 +2433,7 @@ panelview .subviewbutton:not(#appMenu-zoom-controls, #appMenu-zoom-controls > .s
   padding-inline: 6px 14px !important;
   gap: 10px;
   background: var(--m3e-row) !important;
-  border-radius: 16px !important;
+  border-radius: calc(16px * var(--m3e-rs)) !important;
   font-variation-settings: var(--m3e-type-label) !important;
   transition: var(--m3e-shape-motion), var(--m3e-color-motion), font-variation-settings var(--m3e-d) var(--m3e-spatial) !important;
 
@@ -2354,7 +2449,7 @@ panelview .subviewbutton:not(#appMenu-zoom-controls, #appMenu-zoom-controls > .s
   &:not([disabled]):is(:hover, [open]) {
     background-color: var(--m3-secondary-container) !important;
     color: var(--m3-on-secondary-container) !important;
-    border-radius: 21px !important;
+    border-radius: calc(21px * var(--m3e-rs)) !important;
     font-variation-settings: var(--m3e-type-strong) !important;
   }
   &:not([disabled]):hover:active {
@@ -2396,7 +2491,7 @@ panelview .panel-subview-body {
   border-radius: var(--m3e-r-lg) !important;
   &:hover {
     background: color-mix(in srgb, var(--m3-on-primary-container) 8%, var(--m3-primary-container)) !important;
-    border-radius: 26px !important;
+    border-radius: calc(26px * var(--m3e-rs)) !important;
   }
   &:hover:active {
     background: color-mix(in srgb, var(--m3-on-primary-container) 14%, var(--m3-primary-container)) !important;
@@ -2430,7 +2525,7 @@ toolbarseparator,
   padding: 4px 6px 4px 14px !important;
   gap: 2px;
   background: var(--m3e-row) !important;
-  border-radius: 16px !important;
+  border-radius: calc(16px * var(--m3e-rs)) !important;
   font-variation-settings: var(--m3e-type-label) !important;
 
   & > .subviewbutton {
@@ -2446,14 +2541,14 @@ toolbarseparator,
       margin: 0 !important;
     }
   }
-  & > #appMenu-zoomReduce-button2 { border-radius: 18px var(--m3e-r-join) var(--m3e-r-join) 18px !important; }
-  & > #appMenu-zoomEnlarge-button2 { border-radius: var(--m3e-r-join) 18px 18px var(--m3e-r-join) !important; }
+  & > #appMenu-zoomReduce-button2 { border-radius: calc(18px * var(--m3e-rs)) var(--m3e-r-join) var(--m3e-r-join) calc(18px * var(--m3e-rs)) !important; }
+  & > #appMenu-zoomEnlarge-button2 { border-radius: var(--m3e-r-join) calc(18px * var(--m3e-rs)) calc(18px * var(--m3e-rs)) var(--m3e-r-join) !important; }
   & > #appMenu-fullscreen-button2 {
     margin-inline-start: 8px !important;
-    border-radius: 18px !important;
+    border-radius: calc(18px * var(--m3e-rs)) !important;
   }
   & > .subviewbutton:hover {
-    border-radius: 12px !important;
+    border-radius: calc(12px * var(--m3e-rs)) !important;
     background-color: var(--m3-secondary-container) !important;
     color: var(--m3-on-secondary-container) !important;
   }
@@ -2974,7 +3069,7 @@ zen-library {
     font-variation-settings var(--m3e-d) var(--m3e-spatial);
 
   &::before {
-    border-radius: 20px !important;
+    border-radius: calc(20px * var(--m3e-rs)) !important;
     transition:
       background-color var(--m3e-d-effects) var(--m3e-effects),
       transform var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
@@ -3042,7 +3137,7 @@ zen-library[customizing] .zen-library-tab {
   outline-style: dashed !important;
   outline-width: 1.5px !important;
   outline-offset: -1.5px !important;
-  border-radius: 20px !important;
+  border-radius: calc(20px * var(--m3e-rs)) !important;
 }
 .zen-library-tab-toggle {
   top: -1px !important;
@@ -3064,7 +3159,7 @@ zen-library[customizing] .zen-library-tab {
   -moz-window-dragging: no-drag;
   & > .toolbarbutton-icon {
     padding: 12px !important;              /* 16 + 24: a 40 px circle */
-    border-radius: 20px !important;
+    border-radius: calc(20px * var(--m3e-rs)) !important;
   }
   &:hover > .toolbarbutton-icon {
     border-radius: var(--m3e-r-sm) !important;
@@ -3104,7 +3199,7 @@ zen-library[customizing] .zen-library-tab {
 /* ---------- Search and filters ---------- */
 .zen-library-search-box {
   height: 40px !important;
-  border-radius: 20px !important;
+  border-radius: calc(20px * var(--m3e-rs)) !important;
   padding-inline: 14px !important;
   & input {
     font-variation-settings: var(--m3e-type-label) !important;
@@ -3112,7 +3207,7 @@ zen-library[customizing] .zen-library-tab {
 }
 .zen-library-filter-button {
   height: 40px !important;
-  border-radius: 20px !important;
+  border-radius: calc(20px * var(--m3e-rs)) !important;
   background: var(--m3-secondary-container) !important;
   color: var(--m3-on-secondary-container) !important;
   font-variation-settings: var(--m3e-type-strong) !important;
@@ -3126,7 +3221,7 @@ zen-library[customizing] .zen-library-tab {
   font-variation-settings: var(--m3e-type-display) !important;
 }
 .zen-library-filter-done {
-  border-radius: 18px !important;
+  border-radius: calc(18px * var(--m3e-rs)) !important;
   background: var(--m3-primary) !important;
   color: var(--m3-on-primary) !important;
   font-variation-settings: var(--m3e-type-strong) !important;
@@ -3140,7 +3235,7 @@ zen-library[customizing] .zen-library-tab {
   opacity: 1 !important;
 }
 .zen-library-filter-chip {
-  border-radius: 18px !important;
+  border-radius: calc(18px * var(--m3e-rs)) !important;
   background: transparent !important;
   outline: 1.5px dashed color-mix(in srgb, var(--m3-outline) 70%, transparent);
   outline-offset: -1.5px;
@@ -3181,7 +3276,7 @@ zen-library[customizing] .zen-library-tab {
   transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
   &:hover {
     background: var(--m3-surface-container-high) !important;
-    border-radius: 24px !important;
+    border-radius: calc(24px * var(--m3e-rs)) !important;
   }
   &:hover:active {
     background: var(--m3-secondary-container) !important;
@@ -3241,18 +3336,18 @@ zen-library[customizing] .zen-library-tab {
   border-radius: var(--m3e-r-md) !important;
 }
 .zen-library-media-opt-in-button {
-  border-radius: 20px !important;
+  border-radius: calc(20px * var(--m3e-rs)) !important;
   background: var(--m3-primary) !important;
   color: var(--m3-on-primary) !important;
 }
 
 /* ---------- Footer icon buttons ---------- */
 #zen-library-footer .toolbarbutton-1 > .toolbarbutton-icon {
-  border-radius: 16px !important;
+  border-radius: calc(16px * var(--m3e-rs)) !important;
   transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
 }
 #zen-library-footer .toolbarbutton-1:hover > .toolbarbutton-icon {
-  border-radius: 10px !important;
+  border-radius: calc(10px * var(--m3e-rs)) !important;
   background-color: var(--toolbarbutton-hover-background) !important;
 }
 
@@ -3411,7 +3506,7 @@ zen-library[customizing] .zen-library-tab {
       border: none !important;
       box-shadow: none !important;
       background: var(--m3-surface-container-highest) !important;
-      border-radius: 20px !important;
+      border-radius: calc(20px * var(--m3e-rs)) !important;
       transform: none !important;
       transition: border-radius var(--m3e-d-fast) var(--m3e-morph), var(--m3e-color-motion), scale var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
     }
@@ -3451,14 +3546,14 @@ zen-library[customizing] .zen-library-tab {
   & > label:nth-child(2) {
     opacity: 1 !important;
     padding: 3px 10px !important;
-    border-radius: 12px !important;
+    border-radius: calc(12px * var(--m3e-rs)) !important;
     background: var(--m3-secondary-container) !important;
     color: var(--m3-on-secondary-container) !important;
     font-size: 11px !important;
     font-variation-settings: var(--m3e-type-strong) !important;
     transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
     &:hover {
-      border-radius: 6px !important;
+      border-radius: calc(6px * var(--m3e-rs)) !important;
       background: color-mix(in srgb, var(--m3-on-secondary-container) 10%, var(--m3-secondary-container)) !important;
     }
   }
@@ -3471,7 +3566,7 @@ zen-library[customizing] .zen-library-tab {
   & :is(#overflowed-extensions-list, #unified-extensions-area, .unified-extensions-list, #zen-site-data-new-addon-button-container) > * {
     width: 44px !important;
     height: 44px !important;
-    border-radius: 22px !important;
+    border-radius: calc(22px * var(--m3e-rs)) !important;
     background-color: var(--m3-surface-container-highest) !important;
     transform: none !important;
     transition: border-radius var(--m3e-d-fast) var(--m3e-morph), var(--m3e-color-motion), scale var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
@@ -3480,7 +3575,7 @@ zen-library[customizing] .zen-library-tab {
       border-radius: inherit !important;
     }
     &:hover {
-      border-radius: 14px !important;
+      border-radius: calc(14px * var(--m3e-rs)) !important;
       background-color: color-mix(in srgb, var(--m3-on-surface) 8%, var(--m3-surface-container-highest)) !important;
     }
     &:hover:active {
@@ -3505,11 +3600,11 @@ zen-library[customizing] .zen-library-tab {
 #zen-site-data-settings-list .permission-popup-permission-item {
   min-height: 46px;
   padding: 6px 12px 6px 6px !important;
-  border-radius: 16px !important;
+  border-radius: calc(16px * var(--m3e-rs)) !important;
   background: var(--m3e-row) !important;
   transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
   &:hover {
-    border-radius: 21px !important;
+    border-radius: calc(21px * var(--m3e-rs)) !important;
     background: var(--m3-secondary-container) !important;
     color: var(--m3-on-secondary-container) !important;
   }
@@ -3520,7 +3615,7 @@ zen-library[customizing] .zen-library-tab {
     min-width: 30px !important;
     padding: 7px !important;
     margin-inline-end: 10px !important;
-    border-radius: 50% !important;
+    border-radius: var(--m3e-r-circle) !important;
     background: color-mix(in srgb, currentColor 10%, transparent) !important;
   }
   & .permission-popup-permission-label {
@@ -3554,7 +3649,7 @@ zen-library[customizing] .zen-library-tab {
       background: none !important;
     }
     justify-content: center !important;
-    border-radius: 21px !important;
+    border-radius: calc(21px * var(--m3e-rs)) !important;
     background: var(--m3-surface-container-highest) !important;
     transition: var(--m3e-shape-motion), var(--m3e-color-motion), scale var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
     &:hover {
@@ -3990,7 +4085,7 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
 
   & .toolbarbutton-1 {
     margin: 0 !important;
-    border-radius: 16px !important;
+    border-radius: calc(16px * var(--m3e-rs)) !important;
     transition: var(--m3e-shape-motion), var(--m3e-color-motion), scale var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
     & > .toolbarbutton-icon {
       width: 32px !important;
@@ -4000,7 +4095,7 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
       background: transparent !important;
     }
     &:hover {
-      border-radius: 10px !important;
+      border-radius: calc(10px * var(--m3e-rs)) !important;
       background: color-mix(in srgb, currentColor var(--m3e-tint-hover), transparent) !important;
     }
     &:hover:active {
@@ -4016,7 +4111,7 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
       width: 30px !important;
       height: 30px !important;
       padding: 6px !important;
-      border-radius: 50% !important;
+      border-radius: var(--m3e-r-circle) !important;
       background: color-mix(in srgb, currentColor 12%, transparent) !important;
     }
   }
@@ -4073,7 +4168,7 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
     width: 56px !important;
     height: 56px !important;
     justify-content: center !important;
-    border-radius: 28px !important;
+    border-radius: calc(28px * var(--m3e-rs)) !important;
     background: var(--m3-primary) !important;
     color: var(--m3-on-primary) !important;
     fill: var(--m3-on-primary) !important;
@@ -4083,14 +4178,14 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
       padding: 18px !important;
     }
     &:hover {
-      border-radius: 20px !important;
+      border-radius: calc(20px * var(--m3e-rs)) !important;
       background: color-mix(in srgb, var(--m3-on-primary) 10%, var(--m3-primary)) !important;
     }
   }
   & .zen-media-card.playing .zen-media-playpause-button {
-    border-radius: 18px !important;
+    border-radius: calc(18px * var(--m3e-rs)) !important;
     &:hover {
-      border-radius: 24px !important;
+      border-radius: calc(24px * var(--m3e-rs)) !important;
     }
   }
 
@@ -4112,18 +4207,18 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
 
     &::-moz-range-track {
       height: 4px !important;
-      border-radius: 2px !important;
+      border-radius: calc(2px * var(--m3e-rs)) !important;
       background: color-mix(in srgb, currentColor 22%, transparent) !important;
     }
     &::-moz-range-progress {
       height: 4px !important;
-      border-radius: 2px !important;
+      border-radius: calc(2px * var(--m3e-rs)) !important;
       background: var(--m3-primary) !important;
     }
     &::-moz-range-thumb {
       width: 4px !important;
       height: 16px !important;
-      border-radius: 2px !important;
+      border-radius: calc(2px * var(--m3e-rs)) !important;
       background: var(--m3-primary) !important;
       transform: none !important;
     }
@@ -4249,7 +4344,7 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
   --m3e-ct-pad: 8px;
   --m3e-ct-card: var(--m3e-r-lg);
   /* Concentric with the card: its radius minus its padding. */
-  --m3e-ct-thumb: calc(var(--m3e-ct-card) - var(--m3e-ct-pad));
+  --m3e-ct-thumb: max(0px, var(--m3e-ct-card) - var(--m3e-ct-pad));
   --m3e-ct-badge: 30px;
   font-family: var(--m3e-font) !important;
   font-weight: normal !important;
@@ -4310,7 +4405,7 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
   align-items: center;
   width: var(--m3e-ct-badge);
   height: var(--m3e-ct-badge);
-  border-radius: 50%;
+  border-radius: var(--m3e-r-circle);
   background-color: var(--m3e-row);
   transition: var(--m3e-color-motion);
 }
@@ -4690,4 +4785,310 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
 }
 :root[zen-little-window] .zen-little-window-download-name {
   font-variation-settings: var(--m3e-type-label) !important;
+}
+
+/* ===== 19-designer.css ===== */
+/*
+ * The picker (m3e.uc.js, openDesigner): palettes, light/dark and corners.
+ *
+ *   Palettes and corners                                    ✕
+ *   ( Auto | Light | Dark )        Corners ━━━━━━●━━━ Default
+ *   [ search ]   ● Create from colour   Import JSON  Paste JSON
+ *   ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐
+ *   │ ● ● ●│ │ ● ● ●│ │ ● ● ●│ │ ● ● ●│    the current one fills with primary
+ *   │ name │ │ name │ │ name │ │ name │
+ *   └──────┘ └──────┘ └──────┘ └──────┘
+ * !important throughout: Firefox's own button and input rules are author ones.
+ */
+#m3e-designer {
+  --m3e-d-gap: 10px;
+  box-sizing: border-box !important;
+  width: min(760px, 100vw - 32px) !important;
+  height: min(620px, 100vh - 32px) !important;
+  margin: auto !important;
+  padding: 20px !important;
+  border: none !important;
+  outline: none !important;
+  border-radius: var(--m3e-r-xl) !important;
+  background: var(--m3-surface-container) !important;
+  color: var(--m3-on-surface) !important;
+  color-scheme: var(--m3e-scheme) !important;
+  font-size: 13.5px !important;
+  -moz-window-dragging: no-drag !important;
+
+  &[open] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    animation: m3e-rise-in var(--m3e-d-enter) var(--m3e-decel);
+  }
+  &::backdrop {
+    background: color-mix(in srgb, var(--m3-scrim) 40%, transparent) !important;
+  }
+
+  & [hidden][hidden] {
+    display: none !important;
+  }
+
+  & header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-inline-start: 4px !important;
+  }
+  & h1 {
+    margin: 0 !important;
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+    font-weight: normal !important;
+    font-variation-settings: var(--m3e-type-display) !important;
+  }
+
+  & button {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    border: none !important;
+    border-radius: calc(20px * var(--m3e-rs)) !important;
+    background: var(--m3-surface-container-highest) !important;
+    color: var(--m3-on-surface) !important;
+    font-size: inherit !important;
+    font-variation-settings: var(--m3e-type-label) !important;
+    white-space: nowrap !important;
+    transition: var(--m3e-color-motion), var(--m3e-shape-motion) !important;
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--m3-on-surface) 10%, var(--m3-surface-container-highest)) !important;
+      border-radius: calc(12px * var(--m3e-rs)) !important;
+    }
+  }
+  & :is(button, input):focus-visible {
+    outline: 2px solid var(--m3-primary) !important;
+    outline-offset: 2px !important;
+  }
+
+  & .m3e-d-close,
+  & .m3e-d-remove {
+    display: grid !important;
+    place-items: center !important;
+    padding: 0 !important;
+    &::before {
+      content: "" !important;
+      width: 16px !important;
+      height: 16px !important;
+      background: url("chrome://browser/skin/zen-icons/close.svg") center / contain no-repeat !important;
+      -moz-context-properties: fill, fill-opacity !important;
+      fill: currentColor !important;
+    }
+  }
+  & .m3e-d-close {
+    width: 40px !important;
+  }
+
+  /* Scheme and corners */
+  & .m3e-d-controls,
+  & .m3e-d-tools {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: var(--m3e-d-gap) !important;
+  }
+  & .m3e-d-controls {
+    justify-content: space-between !important;
+  }
+  & .m3e-d-schemes {
+    display: flex !important;
+    gap: 3px !important;
+    & button {
+      min-width: 76px !important;
+      border-radius: var(--m3e-r-join) !important;
+      &:first-child { border-start-start-radius: calc(20px * var(--m3e-rs)) !important; border-end-start-radius: calc(20px * var(--m3e-rs)) !important; }
+      &:last-child { border-start-end-radius: calc(20px * var(--m3e-rs)) !important; border-end-end-radius: calc(20px * var(--m3e-rs)) !important; }
+      &:disabled:not([aria-pressed="true"]) {
+        color: color-mix(in srgb, var(--m3-on-surface) 38%, transparent) !important;
+      }
+      &[aria-pressed="true"],
+      &[aria-pressed="true"]:hover {
+        background: var(--m3-primary) !important;
+        color: var(--m3-on-primary) !important;
+        border-radius: calc(20px * var(--m3e-rs)) !important;
+        font-variation-settings: var(--m3e-type-strong) !important;
+      }
+    }
+  }
+  & .m3e-d-radius {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    font-variation-settings: var(--m3e-type-label) !important;
+    & output {
+      min-width: 54px !important;
+      color: var(--m3-on-surface-variant) !important;
+    }
+    & input {
+      appearance: none !important;
+      width: 200px !important;
+      height: 40px !important;
+      margin: 0 !important;
+      background: transparent !important;
+      &::-moz-range-track {
+        height: 14px !important;
+        border-radius: calc(7px * var(--m3e-rs)) !important;
+        background: var(--m3-secondary-container) !important;
+      }
+      &::-moz-range-progress {
+        height: 14px !important;
+        border-radius: calc(7px * var(--m3e-rs)) !important;
+        background: var(--m3-primary) !important;
+      }
+      &::-moz-range-thumb {
+        width: 6px !important;
+        height: 32px !important;
+        border: none !important;
+        border-radius: calc(3px * var(--m3e-rs)) !important;
+        background: var(--m3-primary) !important;
+        box-shadow: 0 0 0 4px var(--m3-surface-container) !important;
+      }
+    }
+  }
+
+  /* Search and ways to add one */
+  & .m3e-d-search {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    flex: 1 1 160px !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    border: none !important;
+    border-radius: calc(20px * var(--m3e-rs)) !important;
+    background: var(--m3-surface-container-highest) !important;
+    color: var(--m3-on-surface) !important;
+    font-size: inherit !important;
+    &::placeholder {
+      color: var(--m3-on-surface-variant) !important;
+      opacity: 1 !important;
+    }
+  }
+  & .m3e-d-seed {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    & input {
+      appearance: none !important;
+      box-sizing: border-box !important;
+      width: 40px !important;
+      height: 40px !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      border-radius: var(--m3e-r-circle) !important;
+      background: none !important;
+      overflow: clip !important;
+      &::-moz-color-swatch {
+        border: none !important;
+        border-radius: var(--m3e-r-circle) !important;
+      }
+    }
+  }
+  & .m3e-d-note {
+    margin: 0 !important;
+    padding-inline: 4px !important;
+    color: var(--m3-on-surface-variant) !important;
+    &:empty { display: none !important; }
+    &[bad] { color: var(--m3-error) !important; }
+  }
+
+  /* Palettes */
+  & .m3e-d-grid {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)) !important;
+    grid-auto-rows: max-content !important;
+    gap: var(--m3e-d-gap) !important;
+    margin: 0 -8px -8px !important;
+    padding: 4px 8px 8px !important;
+    overflow: hidden auto !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: var(--m3-outline-variant) transparent !important;
+  }
+  & .m3e-d-own {
+    position: relative !important;
+    display: grid !important;
+    min-width: 0 !important;
+  }
+  & .m3e-d-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    padding: 6px 6px 10px !important;
+    border-radius: var(--m3e-r-md) !important;
+    background: var(--m3-surface-container-high) !important;
+    text-align: start !important;
+    &:hover:not(:disabled) {
+      border-radius: var(--m3e-r-md) !important;
+    }
+    &[aria-checked="true"],
+    &[aria-checked="true"]:hover {
+      background: var(--m3-primary) !important;
+      color: var(--m3-on-primary) !important;
+      border-radius: var(--m3e-r-lg) !important;
+      & .m3e-d-swatch { border-radius: var(--m3e-r-md) !important; }
+      & .m3e-d-name { font-variation-settings: var(--m3e-type-strong) !important; }
+    }
+  }
+  & .m3e-d-swatch {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    height: 56px !important;
+    border-radius: calc(11px * var(--m3e-rs)) !important;
+    background: var(--s, var(--m3-surface-container-lowest)) !important;
+    transition: var(--m3e-shape-motion) !important;
+    & i {
+      width: 20px !important;
+      height: 20px !important;
+      border-radius: var(--m3e-r-circle) !important;
+      background: var(--c, var(--m3-primary)) !important;
+      &:first-child { width: 32px !important; border-radius: calc(10px * var(--m3e-rs)) !important; }
+    }
+  }
+  /* Automatic: no colours of its own to show, whatever the source says. */
+  & .m3e-d-card[data-id=""] .m3e-d-swatch {
+    background: conic-gradient(from 45deg, var(--m3-primary), var(--m3-tertiary), var(--m3-secondary), var(--m3-primary)) !important;
+    & i { display: none !important; }
+  }
+  & .m3e-d-name {
+    overflow: hidden !important;
+    padding-inline: 4px !important;
+    font-size: 12.5px !important;
+    text-overflow: ellipsis !important;
+    line-height: 1.3 !important;
+  }
+  & .m3e-d-remove {
+    position: absolute !important;
+    inset-block-start: 10px !important;
+    inset-inline-end: 10px !important;
+    width: 28px !important;
+    min-height: 28px !important;
+    border-radius: var(--m3e-r-circle) !important;
+    opacity: 0 !important;
+    &::before { width: 12px !important; height: 12px !important; }
+  }
+  & .m3e-d-own:is(:hover, :focus-within) .m3e-d-remove {
+    opacity: 1 !important;
+  }
+}
+
+/* The app menu row that opens it. */
+#appMenu-m3e-designer-button {
+  list-style-image: url("chrome://browser/skin/zen-icons/palette.svg") !important;
 }

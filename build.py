@@ -5,9 +5,11 @@ Generates:
   matugen/zen-m3e.css      matugen template (both palettes + shell mode)
   src/00-palette.css       fallback palette (used until matugen has run)
   src/01-shapes.css        polygon shapes with equal vertex counts (morphable)
+  palettes.json            palettes/*.json, X and X_light joined into one entry
   chrome.css               every src/*.css concatenated (Sine loads one file)
   content.css              every src/content/*.css, for about: pages (m3e.uc.js loads it)
 """
+import json
 import math
 import pathlib
 import subprocess
@@ -220,6 +222,37 @@ def menu_icons_block():
     return "\n".join(lines) + "\n"
 
 
+# ---------------------------------------------------------------- presets
+PALETTE_NAMES = {
+    "latte": "Catppuccin Latte", "frappe": "Catppuccin Frappé", "macchiato": "Catppuccin Macchiato",
+    "mocha": "Catppuccin Mocha", "amber_crt": "Amber CRT", "github": "GitHub", "nothing_os": "Nothing OS",
+    "open_code": "OpenCode", "rose_pine": "Rosé Pine", "synthwave84": "Synthwave ’84", "thinkpad": "ThinkPad",
+    "zen_burn": "Zenburn", "orng": "Orng",
+}
+
+
+def is_dark(palette):
+    h = palette["background"].lstrip("#")
+    c = [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    return (max(c) + min(c)) / 510 < 0.5
+
+
+def presets():
+    """One entry per family with a light and/or dark scheme (only the roles in ROLES)."""
+    out = {}
+    for f in sorted((ROOT / "palettes").glob("*.json")):
+        data = json.loads(f.read_text())
+        missing = [r for r in ROLES if r not in data]
+        if missing:
+            sys.exit(f"{f.name}: missing {', '.join(missing)}")
+        family = f.stem.removesuffix("_light")
+        if not (ROOT / "palettes" / f"{family}.json").exists():
+            family = f.stem
+        entry = out.setdefault(family, {"name": PALETTE_NAMES.get(family, family.replace("_", " ").title())})
+        entry.setdefault("dark" if is_dark(data) else "light", {r: data[r].lower() for r in ROLES})
+    return dict(sorted(out.items(), key=lambda kv: kv[1]["name"].lower()))
+
+
 def main():
     tpl = template()
     (ROOT / "matugen").mkdir(exist_ok=True)
@@ -233,6 +266,10 @@ def main():
         )
     (SRC / "01-shapes.css").write_text(shapes_block())
     (SRC / "08-menu-icons.css").write_text(menu_icons_block())
+
+    found = presets()
+    (ROOT / "palettes.json").write_text(json.dumps(found, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print(f"palettes.json: {len(found)} palettes")
 
     header = (
         "/*\n"

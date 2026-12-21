@@ -9,11 +9,11 @@ panel:not([type="arrow"]) {
   --panel-background-color: var(--m3e-popup) !important;
   --panel-text-color: var(--m3-on-surface) !important;
   --panel-border-color: transparent !important;
-  --panel-border-radius: 26px !important;
+  --panel-border-radius: calc(26px * var(--m3e-rs)) !important;
   --panel-padding: 8px !important;
   --panel-box-shadow: none !important;
   --panel-box-shadow-margin: 0px !important;
-  --menuitem-border-radius: 16px !important;
+  --menuitem-border-radius: calc(16px * var(--m3e-rs)) !important;
   --menuitem-padding-block: 0 !important;
   --menuitem-padding-inline: 14px !important;
   --menuitem-margin: 0 !important;
@@ -34,7 +34,7 @@ menupopup > :is(menuitem, menu) {
   padding: 0 14px 0 6px !important;
   gap: 10px;
   background: var(--m3e-row) !important;
-  border-radius: 16px !important;
+  border-radius: calc(16px * var(--m3e-rs)) !important;
   font-size: 13px !important;
   font-variation-settings: var(--m3e-type-label) !important;
   transition: var(--m3e-shape-motion), var(--m3e-color-motion), font-variation-settings var(--m3e-d) var(--m3e-spatial) !important;
@@ -46,7 +46,7 @@ menupopup > :is(menuitem, menu) {
     color: var(--m3-on-secondary-container) !important;
     --menuitem-icon-fill: var(--m3-on-secondary-container) !important;
     --m3e-icon-bg: color-mix(in srgb, var(--m3-on-secondary-container) 12%, transparent) !important;
-    border-radius: 21px !important;
+    border-radius: calc(21px * var(--m3e-rs)) !important;
     font-variation-settings: var(--m3e-type-strong) !important;
   }
 
@@ -59,7 +59,7 @@ menupopup > :is(menuitem, menu) {
     background-color: var(--m3-tertiary-container) !important;
     color: var(--m3-on-tertiary-container) !important;
     --menuitem-icon-fill: var(--m3-on-tertiary-container) !important;
-    border-radius: 21px !important;
+    border-radius: calc(21px * var(--m3e-rs)) !important;
   }
 
   /* The label's width is measured at its resting weight, never the heavier active one:
@@ -146,7 +146,7 @@ menupopup > menuitem:is([type="checkbox"], [type="radio"]) > .menu-icon {
   margin: 6px !important;
   padding: 1px !important;
   border: 2px solid var(--m3-on-surface-variant) !important;
-  border-radius: 4px !important;
+  border-radius: calc(4px * var(--m3e-rs)) !important;
   background: transparent !important;
   content: none !important;
   visibility: visible !important;
@@ -161,10 +161,10 @@ menupopup > menuitem[type="checkbox"][checked="true"] > .menu-icon {
   content: url("chrome://global/skin/icons/check.svg") !important;
   border-color: var(--m3-primary) !important;
   background: var(--m3-primary) !important;
-  border-radius: 6px !important;
+  border-radius: calc(6px * var(--m3e-rs)) !important;
 }
 menupopup > menuitem[type="radio"] > .menu-icon {
-  border-radius: 9px !important;
+  border-radius: calc(9px * var(--m3e-rs)) !important;
 }
 menupopup > menuitem[type="radio"][checked="true"] > .menu-icon {
   border-color: var(--m3-primary) !important;
@@ -216,7 +216,7 @@ menupopup > .recent-chats-header {
     padding: 0 !important;
     justify-content: center;
     background: var(--m3e-row) !important;
-    border-radius: 20px !important;
+    border-radius: calc(20px * var(--m3e-rs)) !important;
     & > .menu-icon {
       background: transparent !important;
       padding: 0 !important;

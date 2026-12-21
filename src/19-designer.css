@@ -1,0 +1,304 @@
+/*
+ * The picker (m3e.uc.js, openDesigner): palettes, light/dark and corners.
+ *
+ *   Palettes and corners                                    ✕
+ *   ( Auto | Light | Dark )        Corners ━━━━━━●━━━ Default
+ *   [ search ]   ● Create from colour   Import JSON  Paste JSON
+ *   ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐
+ *   │ ● ● ●│ │ ● ● ●│ │ ● ● ●│ │ ● ● ●│    the current one fills with primary
+ *   │ name │ │ name │ │ name │ │ name │
+ *   └──────┘ └──────┘ └──────┘ └──────┘
+ * !important throughout: Firefox's own button and input rules are author ones.
+ */
+#m3e-designer {
+  --m3e-d-gap: 10px;
+  box-sizing: border-box !important;
+  width: min(760px, 100vw - 32px) !important;
+  height: min(620px, 100vh - 32px) !important;
+  margin: auto !important;
+  padding: 20px !important;
+  border: none !important;
+  outline: none !important;
+  border-radius: var(--m3e-r-xl) !important;
+  background: var(--m3-surface-container) !important;
+  color: var(--m3-on-surface) !important;
+  color-scheme: var(--m3e-scheme) !important;
+  font-size: 13.5px !important;
+  -moz-window-dragging: no-drag !important;
+
+  &[open] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    animation: m3e-rise-in var(--m3e-d-enter) var(--m3e-decel);
+  }
+  &::backdrop {
+    background: color-mix(in srgb, var(--m3-scrim) 40%, transparent) !important;
+  }
+
+  & [hidden][hidden] {
+    display: none !important;
+  }
+
+  & header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-inline-start: 4px !important;
+  }
+  & h1 {
+    margin: 0 !important;
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+    font-weight: normal !important;
+    font-variation-settings: var(--m3e-type-display) !important;
+  }
+
+  & button {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    border: none !important;
+    border-radius: calc(20px * var(--m3e-rs)) !important;
+    background: var(--m3-surface-container-highest) !important;
+    color: var(--m3-on-surface) !important;
+    font-size: inherit !important;
+    font-variation-settings: var(--m3e-type-label) !important;
+    white-space: nowrap !important;
+    transition: var(--m3e-color-motion), var(--m3e-shape-motion) !important;
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--m3-on-surface) 10%, var(--m3-surface-container-highest)) !important;
+      border-radius: calc(12px * var(--m3e-rs)) !important;
+    }
+  }
+  & :is(button, input):focus-visible {
+    outline: 2px solid var(--m3-primary) !important;
+    outline-offset: 2px !important;
+  }
+
+  & .m3e-d-close,
+  & .m3e-d-remove {
+    display: grid !important;
+    place-items: center !important;
+    padding: 0 !important;
+    &::before {
+      content: "" !important;
+      width: 16px !important;
+      height: 16px !important;
+      background: url("chrome://browser/skin/zen-icons/close.svg") center / contain no-repeat !important;
+      -moz-context-properties: fill, fill-opacity !important;
+      fill: currentColor !important;
+    }
+  }
+  & .m3e-d-close {
+    width: 40px !important;
+  }
+
+  /* Scheme and corners */
+  & .m3e-d-controls,
+  & .m3e-d-tools {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: var(--m3e-d-gap) !important;
+  }
+  & .m3e-d-controls {
+    justify-content: space-between !important;
+  }
+  & .m3e-d-schemes {
+    display: flex !important;
+    gap: 3px !important;
+    & button {
+      min-width: 76px !important;
+      border-radius: var(--m3e-r-join) !important;
+      &:first-child { border-start-start-radius: calc(20px * var(--m3e-rs)) !important; border-end-start-radius: calc(20px * var(--m3e-rs)) !important; }
+      &:last-child { border-start-end-radius: calc(20px * var(--m3e-rs)) !important; border-end-end-radius: calc(20px * var(--m3e-rs)) !important; }
+      &:disabled:not([aria-pressed="true"]) {
+        color: color-mix(in srgb, var(--m3-on-surface) 38%, transparent) !important;
+      }
+      &[aria-pressed="true"],
+      &[aria-pressed="true"]:hover {
+        background: var(--m3-primary) !important;
+        color: var(--m3-on-primary) !important;
+        border-radius: calc(20px * var(--m3e-rs)) !important;
+        font-variation-settings: var(--m3e-type-strong) !important;
+      }
+    }
+  }
+  & .m3e-d-radius {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    font-variation-settings: var(--m3e-type-label) !important;
+    & output {
+      min-width: 54px !important;
+      color: var(--m3-on-surface-variant) !important;
+    }
+    & input {
+      appearance: none !important;
+      width: 200px !important;
+      height: 40px !important;
+      margin: 0 !important;
+      background: transparent !important;
+      &::-moz-range-track {
+        height: 14px !important;
+        border-radius: calc(7px * var(--m3e-rs)) !important;
+        background: var(--m3-secondary-container) !important;
+      }
+      &::-moz-range-progress {
+        height: 14px !important;
+        border-radius: calc(7px * var(--m3e-rs)) !important;
+        background: var(--m3-primary) !important;
+      }
+      &::-moz-range-thumb {
+        width: 6px !important;
+        height: 32px !important;
+        border: none !important;
+        border-radius: calc(3px * var(--m3e-rs)) !important;
+        background: var(--m3-primary) !important;
+        box-shadow: 0 0 0 4px var(--m3-surface-container) !important;
+      }
+    }
+  }
+
+  /* Search and ways to add one */
+  & .m3e-d-search {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    flex: 1 1 160px !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    border: none !important;
+    border-radius: calc(20px * var(--m3e-rs)) !important;
+    background: var(--m3-surface-container-highest) !important;
+    color: var(--m3-on-surface) !important;
+    font-size: inherit !important;
+    &::placeholder {
+      color: var(--m3-on-surface-variant) !important;
+      opacity: 1 !important;
+    }
+  }
+  & .m3e-d-seed {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    & input {
+      appearance: none !important;
+      box-sizing: border-box !important;
+      width: 40px !important;
+      height: 40px !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      border-radius: var(--m3e-r-circle) !important;
+      background: none !important;
+      overflow: clip !important;
+      &::-moz-color-swatch {
+        border: none !important;
+        border-radius: var(--m3e-r-circle) !important;
+      }
+    }
+  }
+  & .m3e-d-note {
+    margin: 0 !important;
+    padding-inline: 4px !important;
+    color: var(--m3-on-surface-variant) !important;
+    &:empty { display: none !important; }
+    &[bad] { color: var(--m3-error) !important; }
+  }
+
+  /* Palettes */
+  & .m3e-d-grid {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)) !important;
+    grid-auto-rows: max-content !important;
+    gap: var(--m3e-d-gap) !important;
+    margin: 0 -8px -8px !important;
+    padding: 4px 8px 8px !important;
+    overflow: hidden auto !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: var(--m3-outline-variant) transparent !important;
+  }
+  & .m3e-d-own {
+    position: relative !important;
+    display: grid !important;
+    min-width: 0 !important;
+  }
+  & .m3e-d-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    padding: 6px 6px 10px !important;
+    border-radius: var(--m3e-r-md) !important;
+    background: var(--m3-surface-container-high) !important;
+    text-align: start !important;
+    &:hover:not(:disabled) {
+      border-radius: var(--m3e-r-md) !important;
+    }
+    &[aria-checked="true"],
+    &[aria-checked="true"]:hover {
+      background: var(--m3-primary) !important;
+      color: var(--m3-on-primary) !important;
+      border-radius: var(--m3e-r-lg) !important;
+      & .m3e-d-swatch { border-radius: var(--m3e-r-md) !important; }
+      & .m3e-d-name { font-variation-settings: var(--m3e-type-strong) !important; }
+    }
+  }
+  & .m3e-d-swatch {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    height: 56px !important;
+    border-radius: calc(11px * var(--m3e-rs)) !important;
+    background: var(--s, var(--m3-surface-container-lowest)) !important;
+    transition: var(--m3e-shape-motion) !important;
+    & i {
+      width: 20px !important;
+      height: 20px !important;
+      border-radius: var(--m3e-r-circle) !important;
+      background: var(--c, var(--m3-primary)) !important;
+      &:first-child { width: 32px !important; border-radius: calc(10px * var(--m3e-rs)) !important; }
+    }
+  }
+  /* Automatic: no colours of its own to show, whatever the source says. */
+  & .m3e-d-card[data-id=""] .m3e-d-swatch {
+    background: conic-gradient(from 45deg, var(--m3-primary), var(--m3-tertiary), var(--m3-secondary), var(--m3-primary)) !important;
+    & i { display: none !important; }
+  }
+  & .m3e-d-name {
+    overflow: hidden !important;
+    padding-inline: 4px !important;
+    font-size: 12.5px !important;
+    text-overflow: ellipsis !important;
+    line-height: 1.3 !important;
+  }
+  & .m3e-d-remove {
+    position: absolute !important;
+    inset-block-start: 10px !important;
+    inset-inline-end: 10px !important;
+    width: 28px !important;
+    min-height: 28px !important;
+    border-radius: var(--m3e-r-circle) !important;
+    opacity: 0 !important;
+    &::before { width: 12px !important; height: 12px !important; }
+  }
+  & .m3e-d-own:is(:hover, :focus-within) .m3e-d-remove {
+    opacity: 1 !important;
+  }
+}
+
+/* The app menu row that opens it. */
+#appMenu-m3e-designer-button {
+  list-style-image: url("chrome://browser/skin/zen-icons/palette.svg") !important;
+}
