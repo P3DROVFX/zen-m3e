@@ -49,13 +49,19 @@ def background():
     glow = field(x, y)
     glow *= 1 - .88 * np.exp(-((x - 1030) / 450)**4 - ((y - 180) / 266)**4)
     glow *= 1 - .84 * np.exp(-((x - 1590) / 460)**4 - ((y - 860) / 185)**4)
+    return halftone(glow)
+
+
+def halftone(glow):
+    """Turn a brightness field (one value per pixel) into the dotted amber backdrop."""
+    h, w = glow.shape
     base = np.array((20, 11, 5))
     rgb = base + (HONEY - base) * (.62 * glow[..., None])
-    rgb += np.random.default_rng(7).normal(0, 1.8, (H, W, 1))
-    img = Image.fromarray(rgb.clip(0, 255).astype("uint8")).resize((W*S, H*S), Image.BICUBIC)
+    rgb += np.random.default_rng(7).normal(0, 1.8, (h, w, 1))
+    img = Image.fromarray(rgb.clip(0, 255).astype("uint8")).resize((w*S, h*S), Image.BICUBIC)
     draw = ImageDraw.Draw(img, "RGBA")
-    for y in range(0, H, 12):
-        for x in range(y % 24 // 2, W, 12):
+    for y in range(0, h, 12):
+        for x in range(y % 24 // 2, w, 12):
             v = glow[y, x]
             if v < .13:
                 continue
