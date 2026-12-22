@@ -1,6 +1,6 @@
 # <img src="assets/logo/zen-m3e-orange-squircle.svg" width="40" alt=""> zen-m3e
 
-[![zen-m3e 1.3.1 — Material 3 Expressive for Zen Browser](assets/releases/zen-m3e-1.3.1.png)](https://github.com/P3DROVFX/zen-m3e/releases/tag/v1.3.1)
+[![zen-m3e 1.3.2 — Material 3 Expressive for Zen Browser](assets/releases/zen-m3e-1.3.2.png)](https://github.com/P3DROVFX/zen-m3e/releases/tag/v1.3.2)
 
 **Material 3 Expressive for [Zen Browser](https://zen-browser.app)**, as a
 [Sine](https://github.com/CosmoCreeper/Sine) mod. Colours come live from
@@ -47,7 +47,7 @@ shell for Hyprland). Quickshell is optional on Linux and unused on Windows.
 
 | | |
 |---|---|
-| **Zen Browser** with **Sine** | tested on Linux with Zen 1.25b and 1.26b |
+| **Zen Browser** with **Sine** | tested on Linux with Zen 1.25b, 1.26b and 1.27b |
 | **matugen** ≥ 4 | optional — without it a built-in amber palette is used |
 | **Google Sans Flex** (variable) | installed for you if missing (SIL OFL 1.1, from google/fonts) |
 | `bash`, `python3`, `fontconfig`, `curl` | for `install.sh` (`curl` only to fetch the font) |

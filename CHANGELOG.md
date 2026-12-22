@@ -1,16 +1,21 @@
 # Changelog
 
-## Unreleased
+## 1.3.2 — 2026-12-22
 
+### New
+
+- **Palettes:** a picker with 51 ready-made palettes (Catppuccin, Gruvbox, Nord, Dracula, Tokyo Night…), light/dark and corners. Open it from the app menu (*Palettes and corners*) or the mod's settings. Add your own from a colour, a JSON file or the clipboard; they live in `chrome/m3e-palettes` in the profile and survive updates. *Automatic* keeps following matugen or the shell. Needs the script.
+- **Corner radius of every component:** `m3e.radius` scales every corner from square to 150%, in the browser and its `about:` pages. The default looks as before. The page's own radius setting is multiplied by it.
 - **Floating search on open pages (#3):** a new *Floating search* setting exposes Zen's `zen.urlbar.behavior`. Choose *Always* to float the search when clicking the address bar with a page open. The default is unchanged.
 - **Browser pages follow the palette (#3):** Settings, Add-ons, `about:config`, `about:support` and most other `about:` pages use the mod's colours and light/dark mode, with live updates. Dialogs in Settings match too.
 - **Glass on browser pages (#3):** with glass and transparent pages both on, `about:` pages show the glass behind tinted cards. Menus, dialogs and headers with content scrolling under them stay opaque.
 - **Selected text (#3):** solid primary in the browser and its pages, and a primary tint on websites. A site's own selection colour wins, and websites can't read the palette's variables.
 - These page styles live in the new `content.css` and need the mod's script (`sine.allow-unsafe-js`). Copy installs need to run the installer again.
-- **Palettes:** a picker with 51 ready-made palettes (Catppuccin, Gruvbox, Nord, Dracula, Tokyo Night…), light/dark and corners. Open it from the app menu (*Palettes and corners*) or the mod's settings. Add your own from a colour, a JSON file or the clipboard; they live in `chrome/m3e-palettes` in the profile and survive updates. *Automatic* keeps following matugen or the shell. Needs the script.
-- **Corner radius of every component:** `m3e.radius` scales every corner from square to 150%, in the browser and its `about:` pages. The default looks as before. The page's own radius setting is multiplied by it.
-- **Spaces:** with many spaces in a narrow sidebar, the others shrink to dots that open into their icon on hover, and the current one keeps its mark. The strip no longer accepts a native background.
 - **Status panel (#3):** the link address and loading text at the page's corner are a small floating pill in the palette. It rises in, fades out and still moves away from the pointer. It is opaque, because Zen can't blur the page under it.
+
+### Fixes
+
+- **Spaces:** with many spaces in a narrow sidebar, the others shrink to dots that open into their icon on hover, and the current one keeps its mark. The strip no longer accepts a native background.
 - **Menu checkboxes and radios (#3):** checked items show their mark again. Current Firefox writes the checked state differently, so every item looked unchecked.
 - **Disabled menu items (#3):** Back, Forward and the other round buttons lose their background and dim their icon when they can't be used. Icons of disabled rows dim with their label.
 - **Glance badge (#3):** the favicon is centred in a round badge that stays inside the tab's row, for regular, pinned and folder tabs. On essentials it sits on the tile's corner.

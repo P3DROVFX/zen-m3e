@@ -20,9 +20,10 @@ W, H, S = 1920, 1000, 2
 CREAM = (255, 240, 220)
 # Material Symbols code points keep the icons independent of ligature support.
 ROWS = [
-    [("e2c7", "Collapsed folders"), ("e94d", "No empty gaps")],
-    [("ebbd", "Nested subfolders"), ("e8f5", "Hidden state fix")],
-    [("e71c", "Clean motion"), ("e86c", "Fix #2")],
+    [("e40a", "51 palettes"), ("e920", "Corner radius"), ("e8b6", "Search on open pages")],
+    [("e051", "Browser pages"), ("e53b", "Glass pages"), ("e262", "Selected text")],
+    [("e88e", "Status panel"), ("e834", "Menu checkmarks"), ("e14b", "Disabled items")],
+    [("e89e", "Glance badges"), ("e3b6", "Album art"), ("e5d3", "Space dots")],
 ]
 
 

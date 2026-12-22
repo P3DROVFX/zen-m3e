@@ -5,7 +5,7 @@ but almost all of it is plain Zen + Sine CSS. This page says what is generic, wh
 tied to that setup, and what was actually tested.
 
 **Tested on:** Zen 1.25b (native tarball build, Firefox 161) with Sine, Fedora, Hyprland
-0.56, matugen 4.1, Google Sans Flex (variable). Zen 1.26b was also checked headlessly on Linux.
+0.56, matugen 4.1, Google Sans Flex (variable). Zen 1.26b and 1.27.1b were also checked headlessly on Linux.
 The [Windows installer](windows.md) was tested with PowerShell 7 on Linux using temporary
 profiles. Native Windows rendering, Windows PowerShell 5.1 and DWM backdrops still need
 a Windows test.
