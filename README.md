@@ -31,7 +31,8 @@ shell for Hyprland). Quickshell is optional on Linux and unused on Windows.
   circular badges (Zen's icon set mapped onto context menus), M3 checkboxes and radios.
 - **Ctrl+Tab switcher** — the tabs as cards on a large sheet: thumbnail, favicon badge and
   title; the tab you're switching to fills with primary and its thumbnail rounds in.
-- **Site panel** (extensions popover), **Library**, **Little Zen** (quick-lookup window), **top-right find popup**, **toasts**, **tooltips**.
+- **Site panel** (extensions popover), **Library**, **Little Zen** (quick-lookup window), **top-right find popup**,
+  **status panel**, **toasts**, **tooltips**.
 - **Translations panel** — the language pair as two pills ("From ⌄" over the language)
   around a cookie-shaped swap button; dashed *Cancel*, primary *Translate*.
 - **Media player** like Android's: album art under a scrim, a big play/pause (rounded

@@ -73,10 +73,10 @@ menupopup[m3e-open]:not([m3e-point]) > :is(menuitem, menu) {
   &:nth-child(n + 6) { animation-delay: 75ms; }
 }
 
-/* Checking a box: the mark pops. */
-menupopup > menuitem[type="checkbox"][checked="true"] > .menu-icon,
-menupopup > menuitem[type="radio"][checked="true"] > .menu-icon {
-  animation: m3e-pop-in var(--m3e-d-fast) var(--m3e-spatial-fast) both;
+/* Checking a box: the mark pops. Backwards, not both: a disabled mark stays at 38%. */
+menupopup > menuitem[type="checkbox"][checked]:not([checked="false"]) > .menu-icon,
+menupopup > menuitem[type="radio"][checked]:not([checked="false"]) > .menu-icon {
+  animation: m3e-pop-in var(--m3e-d-fast) var(--m3e-spatial-fast) backwards;
 }
 
 /* Snackbars rise in on a spring. */

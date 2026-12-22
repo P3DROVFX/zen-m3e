@@ -52,6 +52,7 @@ menupopup > :is(menuitem, menu) {
 
   &[disabled] {
     background: color-mix(in srgb, var(--m3e-row) 50%, transparent) !important;
+    --menuitem-icon-fill: var(--text-color-disabled) !important;
   }
 
   /* An open submenu stays lit in the tertiary voice while you're inside it. */
@@ -136,7 +137,8 @@ menupopup > :is(menuitem, menu):is(.menuitem-iconic, .menu-iconic, [image]) {
 
 /* ---------- M3 checkbox and radio in the badge column ---------- */
 /* An 18px control centred in the 30px slot: outlined when off; filled primary with an
-   on-primary mark when on, its corners easing (shape follows state). */
+   on-primary mark when on, its corners easing (shape follows state). Firefox writes
+   checked="" since it became a boolean attribute; older versions wrote "true". */
 menupopup > menuitem:is([type="checkbox"], [type="radio"]) > .menu-icon {
   appearance: none !important;
   box-sizing: border-box !important;
@@ -157,7 +159,7 @@ menupopup > menuitem:is([type="checkbox"], [type="radio"]) > .menu-icon {
     background-color var(--m3e-d-effects) var(--m3e-effects),
     border-color var(--m3e-d-effects) var(--m3e-effects) !important;
 }
-menupopup > menuitem[type="checkbox"][checked="true"] > .menu-icon {
+menupopup > menuitem[type="checkbox"][checked]:not([checked="false"]) > .menu-icon {
   content: url("chrome://global/skin/icons/check.svg") !important;
   border-color: var(--m3-primary) !important;
   background: var(--m3-primary) !important;
@@ -166,12 +168,12 @@ menupopup > menuitem[type="checkbox"][checked="true"] > .menu-icon {
 menupopup > menuitem[type="radio"] > .menu-icon {
   border-radius: calc(9px * var(--m3e-rs)) !important;
 }
-menupopup > menuitem[type="radio"][checked="true"] > .menu-icon {
+menupopup > menuitem[type="radio"][checked]:not([checked="false"]) > .menu-icon {
   border-color: var(--m3-primary) !important;
   background: radial-gradient(circle closest-side, var(--m3-primary) 0 4px, transparent 4.5px) !important;
 }
 /* On an active (secondary container) row the outline follows the row's content colour. */
-menupopup > menuitem:is([type="checkbox"], [type="radio"])[_moz-menuactive]:not([checked="true"]) > .menu-icon {
+menupopup > menuitem:is([type="checkbox"], [type="radio"])[_moz-menuactive]:is(:not([checked]), [checked="false"]) > .menu-icon {
   border-color: var(--m3-on-secondary-container) !important;
 }
 menupopup > menuitem:is([type="checkbox"], [type="radio"])[disabled] > .menu-icon {
@@ -226,6 +228,11 @@ menupopup > .recent-chats-header {
     }
     &[_moz-menuactive]:not([disabled]) {
       border-radius: var(--m3e-r-sm) !important;
+    }
+    /* No label to dim here: the container goes and the icon drops to 38%. */
+    &[disabled] {
+      background: transparent !important;
+      --menuitem-icon-fill: var(--text-color-disabled) !important;
     }
   }
 }

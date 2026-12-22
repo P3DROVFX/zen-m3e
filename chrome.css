@@ -1079,6 +1079,66 @@ zen-folder > .tab-group-container > .tabbrowser-tab:nth-last-child(1 of .tabbrow
   margin-inline: 0 !important;
 }
 
+/* ---------- Glance: a round badge on the tab it was opened from ---------- */
+/* Zen nests the Glance tab inside its parent's .tab-content, so every row rule above
+   (height, padding, favicon size and margin) reaches it too. The tripled id outranks them
+   and SuperPins' pinned rules. */
+#navigator-toolbox#navigator-toolbox #tabbrowser-tabs .tabbrowser-tab .tabbrowser-tab[zen-glance-tab] {
+  --m3e-glance-badge: 24px;
+  --tab-min-height: var(--m3e-glance-badge) !important;
+  flex: none !important;
+  align-self: center !important;
+  width: var(--m3e-glance-badge) !important;
+  min-width: 0 !important;
+  height: var(--m3e-glance-badge) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  margin-inline-start: 4px !important;
+  padding: 0 !important;
+
+  & > .tab-stack,
+  & > .tab-stack > :is(.tab-background, .tab-content) {
+    box-sizing: border-box !important;
+    width: var(--m3e-glance-badge) !important;
+    min-width: 0 !important;
+    height: var(--m3e-glance-badge) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  & > .tab-stack > .tab-background {
+    background: var(--m3-surface-container-highest) !important;
+    border: none !important;
+    border-radius: var(--m3e-r-full) !important;
+  }
+  &[selected] > .tab-stack > .tab-background {
+    background: var(--m3-primary) !important;
+  }
+  & > .tab-stack > .tab-content {
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  & :is(.tab-icon-stack, .tab-icon-image, .tab-icon-pending, .tab-throbber) {
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+  }
+  & .tab-throbber {
+    transform: none !important;
+  }
+  /* The parent already shows the container's line. */
+  & :is(.tab-label-container, .tab-context-line) {
+    display: none !important;
+  }
+}
+/* Tiles have no room beside the favicon: the badge sits on the corner. (Zen hides the
+   badge in the icons-only sidebar.) */
+#navigator-toolbox#navigator-toolbox #tabbrowser-tabs .tabbrowser-tab[zen-essential] .tabbrowser-tab[zen-glance-tab] {
+  position: absolute !important;
+  inset: -3px -3px auto auto !important;
+  z-index: 1;
+}
+
 /* No "Clear" button, no separator line: the pinned section ends with a gap. */
 .zen-workspace-close-unpinned-tabs-button,
 .pinned-tabs-container-separator > toolbarseparator {
@@ -2209,6 +2269,7 @@ menupopup > :is(menuitem, menu) {
 
   &[disabled] {
     background: color-mix(in srgb, var(--m3e-row) 50%, transparent) !important;
+    --menuitem-icon-fill: var(--text-color-disabled) !important;
   }
 
   /* An open submenu stays lit in the tertiary voice while you're inside it. */
@@ -2293,7 +2354,8 @@ menupopup > :is(menuitem, menu):is(.menuitem-iconic, .menu-iconic, [image]) {
 
 /* ---------- M3 checkbox and radio in the badge column ---------- */
 /* An 18px control centred in the 30px slot: outlined when off; filled primary with an
-   on-primary mark when on, its corners easing (shape follows state). */
+   on-primary mark when on, its corners easing (shape follows state). Firefox writes
+   checked="" since it became a boolean attribute; older versions wrote "true". */
 menupopup > menuitem:is([type="checkbox"], [type="radio"]) > .menu-icon {
   appearance: none !important;
   box-sizing: border-box !important;
@@ -2314,7 +2376,7 @@ menupopup > menuitem:is([type="checkbox"], [type="radio"]) > .menu-icon {
     background-color var(--m3e-d-effects) var(--m3e-effects),
     border-color var(--m3e-d-effects) var(--m3e-effects) !important;
 }
-menupopup > menuitem[type="checkbox"][checked="true"] > .menu-icon {
+menupopup > menuitem[type="checkbox"][checked]:not([checked="false"]) > .menu-icon {
   content: url("chrome://global/skin/icons/check.svg") !important;
   border-color: var(--m3-primary) !important;
   background: var(--m3-primary) !important;
@@ -2323,12 +2385,12 @@ menupopup > menuitem[type="checkbox"][checked="true"] > .menu-icon {
 menupopup > menuitem[type="radio"] > .menu-icon {
   border-radius: calc(9px * var(--m3e-rs)) !important;
 }
-menupopup > menuitem[type="radio"][checked="true"] > .menu-icon {
+menupopup > menuitem[type="radio"][checked]:not([checked="false"]) > .menu-icon {
   border-color: var(--m3-primary) !important;
   background: radial-gradient(circle closest-side, var(--m3-primary) 0 4px, transparent 4.5px) !important;
 }
 /* On an active (secondary container) row the outline follows the row's content colour. */
-menupopup > menuitem:is([type="checkbox"], [type="radio"])[_moz-menuactive]:not([checked="true"]) > .menu-icon {
+menupopup > menuitem:is([type="checkbox"], [type="radio"])[_moz-menuactive]:is(:not([checked]), [checked="false"]) > .menu-icon {
   border-color: var(--m3-on-secondary-container) !important;
 }
 menupopup > menuitem:is([type="checkbox"], [type="radio"])[disabled] > .menu-icon {
@@ -2384,6 +2446,11 @@ menupopup > .recent-chats-header {
     &[_moz-menuactive]:not([disabled]) {
       border-radius: var(--m3e-r-sm) !important;
     }
+    /* No label to dim here: the container goes and the icon drops to 38%. */
+    &[disabled] {
+      background: transparent !important;
+      --menuitem-icon-fill: var(--text-color-disabled) !important;
+    }
   }
 }
 
@@ -2409,7 +2476,7 @@ menupopup > .recent-chats-header {
 /* ===== 07-panels.css ===== */
 /*
  * Arrow panels (app menu, extensions, downloads, site info), the find bar,
- * toasts (snackbars), split-view and glance.
+ * toasts (snackbars), the status panel, split-view and glance.
  */
 panel[type="arrow"] {
   --panel-background-color: var(--m3e-popup) !important;
@@ -2688,6 +2755,49 @@ findbar {
   & button {
     color: var(--m3-inverse-primary) !important;
     background: transparent !important;
+  }
+}
+
+/* ---------- Status panel (link address, page loading) ---------- */
+/* A small floating pill inset from the page's corner. Opaque: Gecko can't blur the page
+   under it (see 13-translucent.css). The panel's own box keeps its spare top padding,
+   which Zen uses to move the pill away from the pointer. */
+#statuspanel#statuspanel:not([hidden]) {
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  padding: 2em 8px 8px !important;
+  &[sizelimit] {
+    max-width: 50% !important;
+  }
+  /* Hug the text, except while Zen holds the width between two loading messages. */
+  &:not([style*="min-width"]) {
+    min-width: 0 !important;
+  }
+}
+#statuspanel#statuspanel > #statuspanel-label {
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 6px 12px !important;
+  color-scheme: inherit !important;
+  color: var(--m3-on-surface) !important;
+  background: var(--m3-surface-container-high) !important;
+  border: none !important;
+  border-radius: var(--m3e-r-pill) !important;
+  outline: 1px solid color-mix(in srgb, var(--m3-outline-variant) 45%, transparent);
+  outline-offset: -1px;
+  font-size: 12px !important;
+  font-variation-settings: var(--m3e-type-label) !important;
+}
+/* It rises in and fades out. Zen hides the panel at the first transitionend while it is
+   inactive, so nothing here may end before the fade does. */
+:root:not([inDOMFullscreen]) #statuspanel#statuspanel {
+  transition: opacity var(--m3e-d-effects) var(--m3e-effects), visibility var(--m3e-d-effects) !important;
+  & > #statuspanel-label {
+    transition: translate var(--m3e-d-fast) var(--m3e-decel);
+  }
+  &[inactive] > #statuspanel-label {
+    translate: 0 8px;
+    transition: translate 0s var(--m3e-d-effects);
   }
 }
 
@@ -3756,10 +3866,10 @@ menupopup[m3e-open]:not([m3e-point]) > :is(menuitem, menu) {
   &:nth-child(n + 6) { animation-delay: 75ms; }
 }
 
-/* Checking a box: the mark pops. */
-menupopup > menuitem[type="checkbox"][checked="true"] > .menu-icon,
-menupopup > menuitem[type="radio"][checked="true"] > .menu-icon {
-  animation: m3e-pop-in var(--m3e-d-fast) var(--m3e-spatial-fast) both;
+/* Checking a box: the mark pops. Backwards, not both: a disabled mark stays at 38%. */
+menupopup > menuitem[type="checkbox"][checked]:not([checked="false"]) > .menu-icon,
+menupopup > menuitem[type="radio"][checked]:not([checked="false"]) > .menu-icon {
+  animation: m3e-pop-in var(--m3e-d-fast) var(--m3e-spatial-fast) backwards;
 }
 
 /* Snackbars rise in on a spring. */

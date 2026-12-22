@@ -284,6 +284,66 @@ zen-folder > .tab-group-container > .tabbrowser-tab:nth-last-child(1 of .tabbrow
   margin-inline: 0 !important;
 }
 
+/* ---------- Glance: a round badge on the tab it was opened from ---------- */
+/* Zen nests the Glance tab inside its parent's .tab-content, so every row rule above
+   (height, padding, favicon size and margin) reaches it too. The tripled id outranks them
+   and SuperPins' pinned rules. */
+#navigator-toolbox#navigator-toolbox #tabbrowser-tabs .tabbrowser-tab .tabbrowser-tab[zen-glance-tab] {
+  --m3e-glance-badge: 24px;
+  --tab-min-height: var(--m3e-glance-badge) !important;
+  flex: none !important;
+  align-self: center !important;
+  width: var(--m3e-glance-badge) !important;
+  min-width: 0 !important;
+  height: var(--m3e-glance-badge) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  margin-inline-start: 4px !important;
+  padding: 0 !important;
+
+  & > .tab-stack,
+  & > .tab-stack > :is(.tab-background, .tab-content) {
+    box-sizing: border-box !important;
+    width: var(--m3e-glance-badge) !important;
+    min-width: 0 !important;
+    height: var(--m3e-glance-badge) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  & > .tab-stack > .tab-background {
+    background: var(--m3-surface-container-highest) !important;
+    border: none !important;
+    border-radius: var(--m3e-r-full) !important;
+  }
+  &[selected] > .tab-stack > .tab-background {
+    background: var(--m3-primary) !important;
+  }
+  & > .tab-stack > .tab-content {
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  & :is(.tab-icon-stack, .tab-icon-image, .tab-icon-pending, .tab-throbber) {
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+  }
+  & .tab-throbber {
+    transform: none !important;
+  }
+  /* The parent already shows the container's line. */
+  & :is(.tab-label-container, .tab-context-line) {
+    display: none !important;
+  }
+}
+/* Tiles have no room beside the favicon: the badge sits on the corner. (Zen hides the
+   badge in the icons-only sidebar.) */
+#navigator-toolbox#navigator-toolbox #tabbrowser-tabs .tabbrowser-tab[zen-essential] .tabbrowser-tab[zen-glance-tab] {
+  position: absolute !important;
+  inset: -3px -3px auto auto !important;
+  z-index: 1;
+}
+
 /* No "Clear" button, no separator line: the pinned section ends with a gap. */
 .zen-workspace-close-unpinned-tabs-button,
 .pinned-tabs-container-separator > toolbarseparator {

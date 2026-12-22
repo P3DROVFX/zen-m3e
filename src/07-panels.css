@@ -1,6 +1,6 @@
 /*
  * Arrow panels (app menu, extensions, downloads, site info), the find bar,
- * toasts (snackbars), split-view and glance.
+ * toasts (snackbars), the status panel, split-view and glance.
  */
 panel[type="arrow"] {
   --panel-background-color: var(--m3e-popup) !important;
@@ -279,6 +279,49 @@ findbar {
   & button {
     color: var(--m3-inverse-primary) !important;
     background: transparent !important;
+  }
+}
+
+/* ---------- Status panel (link address, page loading) ---------- */
+/* A small floating pill inset from the page's corner. Opaque: Gecko can't blur the page
+   under it (see 13-translucent.css). The panel's own box keeps its spare top padding,
+   which Zen uses to move the pill away from the pointer. */
+#statuspanel#statuspanel:not([hidden]) {
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  padding: 2em 8px 8px !important;
+  &[sizelimit] {
+    max-width: 50% !important;
+  }
+  /* Hug the text, except while Zen holds the width between two loading messages. */
+  &:not([style*="min-width"]) {
+    min-width: 0 !important;
+  }
+}
+#statuspanel#statuspanel > #statuspanel-label {
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 6px 12px !important;
+  color-scheme: inherit !important;
+  color: var(--m3-on-surface) !important;
+  background: var(--m3-surface-container-high) !important;
+  border: none !important;
+  border-radius: var(--m3e-r-pill) !important;
+  outline: 1px solid color-mix(in srgb, var(--m3-outline-variant) 45%, transparent);
+  outline-offset: -1px;
+  font-size: 12px !important;
+  font-variation-settings: var(--m3e-type-label) !important;
+}
+/* It rises in and fades out. Zen hides the panel at the first transitionend while it is
+   inactive, so nothing here may end before the fade does. */
+:root:not([inDOMFullscreen]) #statuspanel#statuspanel {
+  transition: opacity var(--m3e-d-effects) var(--m3e-effects), visibility var(--m3e-d-effects) !important;
+  & > #statuspanel-label {
+    transition: translate var(--m3e-d-fast) var(--m3e-decel);
+  }
+  &[inactive] > #statuspanel-label {
+    translate: 0 8px;
+    transition: translate 0s var(--m3e-d-effects);
   }
 }
 

@@ -40,6 +40,7 @@ The guide asks not to repeat a technique. Where each one lives:
 | Language pair (caption-over-value pills around a tertiary cookie swap) | translations panel | the shell's translator; the swap is the panel's one expressive shape |
 | Dashed unselected chip | "New tab", secondary buttons, library filters | an action that is not a state |
 | Wide display face (`wdth 140`) | space name, panel titles | headings only, never body text |
+| Corner badge (24 px circle; primary while its page is open) | Glance tabs | a tab inside a tab, not a row |
 | Pill selection | menu items, subview buttons | keyboard/hover target |
 | Weight change on selection (animated `wght`) | tabs, menu rows | "animate weight, don't swap it" |
 | Slide from the top | floating search sheet, first reveal only | never replayed while typing |

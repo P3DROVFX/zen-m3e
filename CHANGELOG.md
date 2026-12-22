@@ -10,6 +10,10 @@
 - **Palettes:** a picker with 51 ready-made palettes (Catppuccin, Gruvbox, Nord, Dracula, Tokyo Night…), light/dark and corners. Open it from the app menu (*Palettes and corners*) or the mod's settings. Add your own from a colour, a JSON file or the clipboard; they live in `chrome/m3e-palettes` in the profile and survive updates. *Automatic* keeps following matugen or the shell. Needs the script.
 - **Corner radius of every component:** `m3e.radius` scales every corner from square to 150%, in the browser and its `about:` pages. The default looks as before. The page's own radius setting is multiplied by it.
 - **Spaces:** with many spaces in a narrow sidebar, the others shrink to dots that open into their icon on hover, and the current one keeps its mark. The strip no longer accepts a native background.
+- **Status panel (#3):** the link address and loading text at the page's corner are a small floating pill in the palette. It rises in, fades out and still moves away from the pointer. It is opaque, because Zen can't blur the page under it.
+- **Menu checkboxes and radios (#3):** checked items show their mark again. Current Firefox writes the checked state differently, so every item looked unchecked.
+- **Disabled menu items (#3):** Back, Forward and the other round buttons lose their background and dim their icon when they can't be used. Icons of disabled rows dim with their label.
+- **Glance badge (#3):** the favicon is centred in a round badge that stays inside the tab's row, for regular, pinned and folder tabs. On essentials it sits on the tile's corner.
 - **Album art:** cards also match by site icon and update when a site sends its artwork late. On Windows, art was usually missing because Sine doesn't run local mods' scripts by default: `install.ps1` now says so, and `-EnableScript` turns them on.
 
 ## 1.3.1 — 2026-12-18
