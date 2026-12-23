@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <circle cx="64" cy="64" r="64" fill="#FFCD82"/>
-  <g transform="translate(20 20) scale(.6875)">
-    <path d="M64 15V113M20 89L108 39M20 39L64 64" fill="none" stroke="#281604" stroke-linecap="round" stroke-width="24"/>
-    <circle cx="105" cy="90" r="13" fill="#281604"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><circle cx="64" cy="64" r="64" fill="#FFCD82"/><g transform="translate(20 20) scale(.6875)"><path fill="none" stroke="#281604" stroke-linecap="round" stroke-width="24" d="M64 15V113M20 89L108 39M20 39L64 64"/><circle cx="105" cy="90" r="13" fill="#281604"/></g></svg>
