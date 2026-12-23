@@ -828,6 +828,30 @@ findbar,
       outline: 1px solid color-mix(in srgb, var(--m3-outline-variant) 45%, transparent);
       outline-offset: -1px;
     }
+
+    /* Blur the page under the floating sidebar. Gecko does this itself: the compositor
+       only sees the window's own pixels here. */
+    @media (not -moz-pref("m3e.compact-solid")) and (not (prefers-reduced-transparency: reduce)) and (not (forced-colors: active)) {
+      --m3e-compact-tint: 60%;
+      --m3e-compact-blur: blur(24px);
+
+      & .zen-toolbar-background {
+        background: color-mix(in srgb, var(--m3-surface) var(--m3e-compact-tint), transparent) !important;
+        backdrop-filter: var(--m3e-compact-blur) !important;
+      }
+      @media -moz-pref("m3e.compact-tint", "30") { --m3e-compact-tint: 30%; }
+      @media -moz-pref("m3e.compact-tint", "45") { --m3e-compact-tint: 45%; }
+      @media -moz-pref("m3e.compact-tint", "75") { --m3e-compact-tint: 75%; }
+      @media -moz-pref("m3e.compact-tint", "90") { --m3e-compact-tint: 90%; }
+
+      /* A transparent page's blurred copy is translucent, so its sharp text would show
+         below it. Unblurred, unshifted shadows fill in the copy's alpha (each one squares
+         what still shows through) until it covers the original. */
+      @media -moz-pref("m3e.translucent") and -moz-pref("browser.tabs.allow_transparent_browser") {
+        --m3e-compact-fill: drop-shadow(0 0 0 var(--m3-surface));
+        --m3e-compact-blur: blur(24px) var(--m3e-compact-fill) var(--m3e-compact-fill) var(--m3e-compact-fill);
+      }
+    }
   }
 }
 
@@ -2759,8 +2783,8 @@ findbar {
 }
 
 /* ---------- Status panel (link address, page loading) ---------- */
-/* A small floating pill inset from the page's corner. Opaque: Gecko can't blur the page
-   under it (see 13-translucent.css). The panel's own box keeps its spare top padding,
+/* A small floating pill inset from the page's corner. Opaque, so a short
+   address stays readable over any page. The panel's own box keeps its spare top padding,
    which Zen uses to move the pill away from the pointer. */
 #statuspanel#statuspanel:not([hidden]) {
   box-sizing: border-box !important;
@@ -3909,11 +3933,11 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
  * may ask for transparency itself — that's how Zen Internet's per-site styles let the
  * glass through, as on Windows — so nothing opaque is painted behind pages then.
  *
- * Surfaces that float over the page inside the window (search overlay, compact sidebar,
- * find bar) can't get compositor blur — they sit over our own pixels — and Gecko's
- * backdrop-filter can't sample web content (it renders in another process; tested on
- * Hyprland: the page stays sharp under it). So they stay nearly opaque instead of
- * showing a sharp page through, as Zen does on Windows.
+ * Surfaces that float over the page inside the window can't get compositor blur: they
+ * sit over our own pixels. Gecko's backdrop-filter does blur web content (tested on Zen
+ * 1.27.1b, Wayland), and the compact sidebar uses it (04-sidebar.css). A
+ * transparent page's blurred copy has to be made opaque there, or its sharp text shows.
+ * The search overlay and find bar stay opaque or nearly so.
  *
  * One rule: exactly one translucent layer paints the window. Stacked translucent
  * backgrounds would darken unevenly, so every other window-level layer is transparent.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Compact sidebar:** the floating sidebar blurs the page under it, with or without glass, also over pages made transparent by Zen Internet. *Compact sidebar tint* (`m3e.compact-tint`) goes from 30% to 90%, and *Solid compact sidebar* (`m3e.compact-solid`) brings the old look back. It also stays solid when the system asks for reduced transparency.
+
 ## 1.3.2 — 2026-12-22
 
 ### New

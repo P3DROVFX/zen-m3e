@@ -283,8 +283,8 @@ findbar {
 }
 
 /* ---------- Status panel (link address, page loading) ---------- */
-/* A small floating pill inset from the page's corner. Opaque: Gecko can't blur the page
-   under it (see 13-translucent.css). The panel's own box keeps its spare top padding,
+/* A small floating pill inset from the page's corner. Opaque, so a short
+   address stays readable over any page. The panel's own box keeps its spare top padding,
    which Zen uses to move the pill away from the pointer. */
 #statuspanel#statuspanel:not([hidden]) {
   box-sizing: border-box !important;

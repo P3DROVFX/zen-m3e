@@ -207,6 +207,41 @@
   },
   {
     "type": "checkbox",
+    "property": "m3e.compact-solid",
+    "label": "Solid compact sidebar instead of blurring the page under it (works with or without glass)",
+    "defaultValue": false
+  },
+  {
+    "type": "dropdown",
+    "property": "m3e.compact-tint",
+    "label": "Compact sidebar tint (lower shows more of the blurred page)",
+    "defaultValue": "60",
+    "placeholder": false,
+    "options": [
+      {
+        "label": "Very light (30%)",
+        "value": "30"
+      },
+      {
+        "label": "Light (45%)",
+        "value": "45"
+      },
+      {
+        "label": "Medium (60%, default)",
+        "value": "60"
+      },
+      {
+        "label": "Strong (75%)",
+        "value": "75"
+      },
+      {
+        "label": "Very strong (90%)",
+        "value": "90"
+      }
+    ]
+  },
+  {
+    "type": "checkbox",
     "property": "browser.tabs.allow_transparent_browser",
     "label": "Let web pages be transparent (needed by Zen Internet; restart Zen)"
   },

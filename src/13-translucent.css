@@ -8,11 +8,11 @@
  * may ask for transparency itself — that's how Zen Internet's per-site styles let the
  * glass through, as on Windows — so nothing opaque is painted behind pages then.
  *
- * Surfaces that float over the page inside the window (search overlay, compact sidebar,
- * find bar) can't get compositor blur — they sit over our own pixels — and Gecko's
- * backdrop-filter can't sample web content (it renders in another process; tested on
- * Hyprland: the page stays sharp under it). So they stay nearly opaque instead of
- * showing a sharp page through, as Zen does on Windows.
+ * Surfaces that float over the page inside the window can't get compositor blur: they
+ * sit over our own pixels. Gecko's backdrop-filter does blur web content (tested on Zen
+ * 1.27.1b, Wayland), and the compact sidebar uses it (04-sidebar.css). A
+ * transparent page's blurred copy has to be made opaque there, or its sharp text shows.
+ * The search overlay and find bar stay opaque or nearly so.
  *
  * One rule: exactly one translucent layer paints the window. Stacked translucent
  * backgrounds would darken unevenly, so every other window-level layer is transparent.

@@ -33,6 +33,30 @@
       outline: 1px solid color-mix(in srgb, var(--m3-outline-variant) 45%, transparent);
       outline-offset: -1px;
     }
+
+    /* Blur the page under the floating sidebar. Gecko does this itself: the compositor
+       only sees the window's own pixels here. */
+    @media (not -moz-pref("m3e.compact-solid")) and (not (prefers-reduced-transparency: reduce)) and (not (forced-colors: active)) {
+      --m3e-compact-tint: 60%;
+      --m3e-compact-blur: blur(24px);
+
+      & .zen-toolbar-background {
+        background: color-mix(in srgb, var(--m3-surface) var(--m3e-compact-tint), transparent) !important;
+        backdrop-filter: var(--m3e-compact-blur) !important;
+      }
+      @media -moz-pref("m3e.compact-tint", "30") { --m3e-compact-tint: 30%; }
+      @media -moz-pref("m3e.compact-tint", "45") { --m3e-compact-tint: 45%; }
+      @media -moz-pref("m3e.compact-tint", "75") { --m3e-compact-tint: 75%; }
+      @media -moz-pref("m3e.compact-tint", "90") { --m3e-compact-tint: 90%; }
+
+      /* A transparent page's blurred copy is translucent, so its sharp text would show
+         below it. Unblurred, unshifted shadows fill in the copy's alpha (each one squares
+         what still shows through) until it covers the original. */
+      @media -moz-pref("m3e.translucent") and -moz-pref("browser.tabs.allow_transparent_browser") {
+        --m3e-compact-fill: drop-shadow(0 0 0 var(--m3-surface));
+        --m3e-compact-blur: blur(24px) var(--m3e-compact-fill) var(--m3e-compact-fill) var(--m3e-compact-fill);
+      }
+    }
   }
 }
 

@@ -24,7 +24,7 @@ shell for Hyprland). Quickshell is optional on Linux and unused on Windows.
   with a favicon preview and a count) · **TABS**. Every list is a grouped shape whose
   current row becomes a primary pill while its neighbours round towards it. The current
   space is a chip in the foot that expands with its name. Lists fade at their edges
-  instead of drawing lines. Compact mode floats the sidebar inside the window edge. A collapsed
+  instead of drawing lines. Compact mode floats the sidebar inside the window edge and blurs the page under it. A collapsed
   (icons-only) variant keeps every icon centred.
 - **Search overlay** — a single field slides down from the top. Typing expands the
   sheet with localised section headings, two-line links, relative history dates and
@@ -240,6 +240,8 @@ All in **Settings → Sine → M3 Expressive**.
 | `m3e.radius` | corners of every component, 0 to 1.5 (default 1) |
 | `m3e.colors-path` | another palette file (empty = the mod's `colors.css`) |
 | `m3e.translucent`, `m3e.translucent-strength`, `m3e.translucent-popups` | glass |
+| `m3e.compact-solid` | solid compact sidebar instead of blurring the page under it (off by default) |
+| `m3e.compact-tint` | compact sidebar tint: 30, 45, 60 (default), 75 or 90% |
 | `zen.urlbar.behavior` | when search floats: on shortcuts and new tabs (Zen's default), always (also when clicking the address bar), or never |
 | `m3e.search-dim-background` | replace the default search blur with a 28% dim layer |
 | `m3e.search-show-suggestions` | show Zen’s suggestions immediately on open and after clearing the field (off by default) |
@@ -258,9 +260,9 @@ All in **Settings → Sine → M3 Expressive**.
 - **Glass needs a blurring compositor.** On KDE (KWin), GNOME, sway or niri the window
   turns translucent but unblurred — keep glass off there. Per-compositor details in
   [`docs/compatibility.md`](docs/compatibility.md).
-- **Nothing floating over a page is see-through.** Gecko's `backdrop-filter` can't blur
-  web content (it renders in another process), so the search overlay, compact sidebar
-  and find bar stay nearly opaque.
+- **The compact sidebar's blur covers the page, not the desktop.** Under a transparent page
+  (Zen Internet) it shows the palette's surface instead of your wallpaper. The search
+  overlay and find bar stay opaque or nearly so.
 - **The library button is placed in the top bar by CSS**, anchored right after the top
   bar's last button; its recent-downloads hover stack is off while it's up there. In
   compact mode with a separate top toolbar Zen moves that bar out of the sidebar, so the

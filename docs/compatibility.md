@@ -89,8 +89,12 @@ your compositor**, which must blur behind translucent windows on its own:
 
 Without blur the desktop shows through sharp; keep glass off (or use the *strong* tint).
 
-Always true, any compositor: Gecko's `backdrop-filter` can't blur web content, so things
-that float over the page (search overlay, compact sidebar, find bar) stay nearly opaque.
+The compact sidebar's blur doesn't need any of this: Gecko blurs the page under it with
+`backdrop-filter`, on any compositor and without glass (tested on Zen 1.27.1b, Wayland and
+X11). When glass and `browser.tabs.allow_transparent_browser` are both on, the blurred copy is
+filled with the palette's surface, or a transparent page's sharp text would show below it.
+`m3e.compact-tint` sets the tint and `m3e.compact-solid` turns the blur off. The search overlay and find bar stay opaque or
+nearly so.
 
 Zen Internet works the same everywhere once transparent pages are allowed.
 
