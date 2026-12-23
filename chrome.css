@@ -3975,10 +3975,20 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
       :root { --m3e-glass: 70%; }
     }
   }
-  @media -moz-pref("m3e.translucent-popups") and ((not (-moz-platform: windows)) or (-moz-windows-mica-popups)) {
+  @media (-moz-pref("m3e.menu-tint", "65") or -moz-pref("m3e.menu-tint", "75") or -moz-pref("m3e.menu-tint", "85")) and ((not (-moz-platform: windows)) or (-moz-windows-mica-popups)) {
+    /* Keep the tint above Hyprland's popups_ignorealpha (often 0.6): less opaque pixels
+       aren't blurred, and the page would show sharp between the rows. */
     :root {
-      --m3e-popup: color-mix(in srgb, var(--m3-surface-container) 70%, transparent);
-      --m3e-row: color-mix(in srgb, var(--m3-surface-container-high) 60%, transparent);
+      --m3e-menu-tint: 65%;
+      --m3e-menu-row-tint: 35%;
+      --m3e-popup: color-mix(in srgb, var(--m3-surface-container) var(--m3e-menu-tint), transparent);
+      --m3e-row: color-mix(in srgb, var(--m3-surface-container-high) var(--m3e-menu-row-tint), transparent);
+    }
+    @media -moz-pref("m3e.menu-tint", "75") {
+      :root { --m3e-menu-tint: 75%; --m3e-menu-row-tint: 45%; }
+    }
+    @media -moz-pref("m3e.menu-tint", "85") {
+      :root { --m3e-menu-tint: 85%; --m3e-menu-row-tint: 60%; }
     }
   }
 

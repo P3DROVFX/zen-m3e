@@ -209,8 +209,8 @@ as `*.bak-zen-m3e`).
   site's background so the glass shows through, as on Windows.
 - **Tint** — *Glass tint* light / medium / strong in the mod's settings.
 - **Menus** are separate popups and stay nearly opaque unless your compositor blurs
-  popups (Hyprland: `decoration { blur { popups = true } }`); then tick *Translucent
-  menus too*.
+  popups (Hyprland: `decoration { blur { popups = true } }`); then lower
+  *Menu tint*.
 
 ## Palettes and corners
 
@@ -239,8 +239,9 @@ All in **Settings → Sine → M3 Expressive**.
 | `m3e.palette` | set by the picker: a preset, your own, or empty for automatic |
 | `m3e.radius` | corners of every component, 0 to 1.5 (default 1) |
 | `m3e.colors-path` | another palette file (empty = the mod's `colors.css`) |
-| `m3e.translucent`, `m3e.translucent-strength`, `m3e.translucent-popups` | glass |
+| `m3e.translucent`, `m3e.translucent-strength` | glass |
 | `m3e.compact-solid` | solid compact sidebar instead of blurring the page under it (off by default) |
+| `m3e.menu-tint` | menu tint: nearly solid (default), 85, 75 or 65% |
 | `m3e.compact-tint` | compact sidebar tint: 30, 45, 60 (default), 75 or 90% |
 | `zen.urlbar.behavior` | when search floats: on shortcuts and new tabs (Zen's default), always (also when clicking the address bar), or never |
 | `m3e.search-dim-background` | replace the default search blur with a 28% dim layer |

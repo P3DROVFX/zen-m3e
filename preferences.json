@@ -202,14 +202,34 @@
   },
   {
     "type": "checkbox",
-    "property": "m3e.translucent-popups",
-    "label": "Translucent menus too (turn on decoration:blur:popups in Hyprland first)"
-  },
-  {
-    "type": "checkbox",
     "property": "m3e.compact-solid",
     "label": "Solid compact sidebar instead of blurring the page under it (works with or without glass)",
     "defaultValue": false
+  },
+  {
+    "type": "dropdown",
+    "property": "m3e.menu-tint",
+    "label": "Menu tint (below solid, turn on decoration:blur:popups in Hyprland first)",
+    "defaultValue": "solid",
+    "placeholder": false,
+    "options": [
+      {
+        "label": "Nearly solid (94%, default)",
+        "value": "solid"
+      },
+      {
+        "label": "Strong (85%)",
+        "value": "85"
+      },
+      {
+        "label": "Medium (75%)",
+        "value": "75"
+      },
+      {
+        "label": "Light (65%)",
+        "value": "65"
+      }
+    ]
   },
   {
     "type": "dropdown",

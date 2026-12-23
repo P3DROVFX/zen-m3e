@@ -81,7 +81,7 @@ your compositor**, which must blur behind translucent windows on its own:
 
 | Compositor | Result | Notes |
 |---|---|---|
-| Hyprland | ✅ tested | `decoration:blur:enabled`; popups need `blur:popups` |
+| Hyprland | ✅ tested | `decoration:blur:enabled`; popups need `blur:popups`, and `popups_ignorealpha` below the *Menu tint* (65% at its lightest). The ii shell sets both from its own blur settings, over `general.lua` |
 | SwayFX, Wayfire (blur plugin), picom (X11) | likely ✅ | they blur behind translucent windows; untested |
 | KDE Plasma (KWin) | translucent, **no blur** | KWin only blurs windows that ask for it; Firefox doesn't. A "force blur" KWin script can help. Untested |
 | GNOME (Mutter) | translucent, **no blur** | Mutter doesn't blur app windows. Prefer glass off |

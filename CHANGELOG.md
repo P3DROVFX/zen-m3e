@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Compact sidebar:** the floating sidebar blurs the page under it, with or without glass, also over pages made transparent by Zen Internet. *Compact sidebar tint* (`m3e.compact-tint`) goes from 30% to 90%, and *Solid compact sidebar* (`m3e.compact-solid`) brings the old look back. It also stays solid when the system asks for reduced transparency.
+- **Menu tint:** `m3e.menu-tint` replaces the *Translucent menus too* checkbox: nearly solid (the default), 85%, 75% or 65%. Rows are lighter too, so more of the blur shows. If you had the checkbox on, choose a tint.
 
 ## 1.3.2 — 2026-12-22
 

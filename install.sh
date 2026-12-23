@@ -294,7 +294,7 @@ glass on for $profile
     blurs behind translucent windows: Hyprland, SwayFX, picom… — see
     docs/compatibility.md); pages and video stay opaque. Tint: settings > Glass tint.
   * Menus stay nearly opaque. For translucent menus your compositor must blur popups
-    (Hyprland: decoration { blur { popups = true } }); then tick "Translucent menus too".
+    (Hyprland: decoration { blur { popups = true } }); then lower "Menu tint".
   * Undo: restore the *.bak-zen-m3e files.
 EOT
     exit 0

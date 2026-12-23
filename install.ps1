@@ -171,7 +171,7 @@ try {
                 }
                 'm3e.page-radius' { $pref.label = 'Page corner radius, multiplied by the setting above' }
                 'm3e.translucent' { $pref.label = 'Show the Windows 11 backdrop (choose Mica, Mica Alt or Acrylic in Zen Appearance)' }
-                'm3e.translucent-popups' { $pref.label = 'Translucent menus when native popup backdrops are available' }
+                'm3e.menu-tint' { $pref.label = 'Menu tint (when native popup backdrops are available)' }
             }
         }
         [IO.File]::WriteAllText((Join-Path $stage 'preferences.json'), (ConvertTo-Json -InputObject $prefs -Depth 20), $utf8)
